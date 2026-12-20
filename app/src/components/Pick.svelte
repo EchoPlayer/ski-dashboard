@@ -24,7 +24,7 @@
   {:else}
     <h1 id="pick-name-{dayIdx}" class="name narrow">{resort.name}</h1>
     <p class="where muted">
-      {resort.area ? `${resort.area}, ` : ''}{resort.massif?.name} massif, {drive(resort.drive?.minutes)} from Annecy
+      {resort.area && resort.area !== resort.massif?.name ? `${resort.area}, ` : ''}{resort.massif?.name} massif, {drive(resort.drive?.minutes)} from Annecy
     </p>
 
     <div class="score">
@@ -80,7 +80,7 @@
       </div>
     {/if}
 
-    <button type="button" class="details" onclick={() => onShow(resort.id)}>Show all conditions for {resort.name}</button>
+    <a class="details" href="#/resort/{encodeURIComponent(resort.id)}/{date}">Charts and all conditions for {resort.name}</a>
   {/if}
 </section>
 
@@ -205,6 +205,9 @@
     font-size: 0.85rem;
   }
   .details {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
     margin-top: 0.9rem;
     min-height: var(--tap);
     padding: 0 1rem;

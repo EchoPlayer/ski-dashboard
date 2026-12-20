@@ -330,6 +330,7 @@ export function bestDay(scored, i, dates, cfg, ids = null, firstUsable = 0) {
     better: {
       date: dates[best.k],
       value: t.value,
+      topScore: t.topScore,
       delta: best.delta,
       bestResort: { id: t.top.id, name: t.top.name },
       confidence: t.confidence,

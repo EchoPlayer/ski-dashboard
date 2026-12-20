@@ -144,6 +144,7 @@
       </section>
 
       <section class="links">
+        <a class="full" href="#/resort/{encodeURIComponent(resort.id)}/{data.dates[dayIdx]}">Charts and full page</a>
         {#if resort.links?.snow_report}<a href={resort.links.snow_report} target="_blank" rel="noopener">Snow report</a>{/if}
         {#if resort.links?.skiradar}<a href={resort.links.skiradar} target="_blank" rel="noopener">Webcams and details (skiradar.fr)</a>{/if}
         {#if resort.links?.official && resort.links.official !== resort.links.snow_report}<a href={resort.links.official} target="_blank" rel="noopener">Official site</a>{/if}
@@ -362,6 +363,13 @@
     gap: 0.4rem 1.1rem;
     align-items: center;
     font-size: 0.9rem;
+  }
+  .links .full {
+    color: var(--paper);
+    background: var(--ink);
+    padding: 0 0.9rem;
+    border-radius: 2px;
+    text-decoration: none;
   }
   .links a {
     min-height: var(--tap);

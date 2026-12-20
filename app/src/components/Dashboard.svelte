@@ -7,24 +7,20 @@
   import BestDayNote from './BestDayNote.svelte';
   import Filters from './Filters.svelte';
   import { relativeDay, dayShort, dayLong } from '../lib/format.js';
-  import { recommend, bestDayFor, firstUsable, weekendIndexes, filteredIds, parisToday, DEFAULT_FILTERS, load, loadList, save } from '../lib/rank.js';
+  import { recommend, bestDayFor, firstUsable, weekendIndexes, filteredIds, parisToday } from '../lib/rank.js';
+  import { prefs, toggleFavourite } from '../lib/prefs.svelte.js';
 
   let { data, now } = $props();
 
   const today = $derived(parisToday(new Date(now)));
   const start = $derived(firstUsable(data, new Date(now)));
 
-  let view = $state(load('ski.view', { v: 'next' }).v); // 'next' | 'weekend' | 'pick'
   let pickedIdx = $state(null);
   let openId = $state(null);
-  let favourites = $state(loadList('ski.favourites'));
-  let filters = $state(load('ski.filters', { ...DEFAULT_FILTERS }));
+  const view = $derived(prefs.view); // 'next' | 'weekend' | 'pick'
+  const favourites = $derived(prefs.favourites);
 
-  $effect(() => save('ski.favourites', favourites));
-  $effect(() => save('ski.filters', $state.snapshot(filters)));
-  $effect(() => save('ski.view', { v: view }));
-
-  const ids = $derived(filteredIds(data, filters, favourites));
+  const ids = $derived(filteredIds(data, prefs.filters, prefs.favourites));
   const shownCount = $derived(ids ? ids.length : data.resorts.length);
 
   // "Next ski day": today until 16:00 (and only before 10:00 by default), else tomorrow.
@@ -60,18 +56,16 @@
   });
 
   function setView(v) {
-    view = v;
+    prefs.view = v;
     openId = null;
   }
   function goDay(date) {
     pickedIdx = data.dates.indexOf(date);
-    view = 'pick';
+    prefs.view = 'pick';
     openId = null;
     scrollTo({ top: 0, behavior: 'smooth' });
   }
-  function toggleFav(id) {
-    favourites = favourites.includes(id) ? favourites.filter((x) => x !== id) : [...favourites, id];
-  }
+  const toggleFav = toggleFavourite;
   function show(id) {
     openId = id;
     requestAnimationFrame(() => document.getElementById(`resort-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
@@ -89,7 +83,7 @@
   <DayStrip {data} {start} selected={dayIdx} {ids} onPick={(i) => { pickedIdx = i; openId = null; }} />
 {/if}
 
-<Filters {data} bind:filters favouriteCount={favourites.length} shown={shownCount} total={data.resorts.length} />
+<Filters {data} bind:filters={prefs.filters} favouriteCount={favourites.length} shown={shownCount} total={data.resorts.length} />
 
 <main class="layout">
   <div class="left">

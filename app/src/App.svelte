@@ -4,6 +4,8 @@
   import { ago, staleness } from './lib/format.js';
   import Dashboard from './components/Dashboard.svelte';
   import Status from './components/Status.svelte';
+  import ResortPage from './components/ResortPage.svelte';
+  import MapView from './components/MapView.svelte';
 
   let data = $state(null);
   let error = $state(null);
@@ -35,15 +37,27 @@
     };
   });
 
+  // Routes: #/ list, #/map, #/resort/<id>[/<date>], #/status
+  const parts = $derived(route.replace(/^#\/?/, '').split('/').map(decodeURIComponent));
+  const page = $derived(parts[0] || 'list');
+  $effect(() => {
+    page;
+    if (page === 'resort') scrollTo(0, 0);
+  });
+
   const age = $derived(data ? staleness(data.generatedAt, { amber: data.staleHours?.whole_dataset_banner ?? 6, red: 24 }, now) : 'unknown');
   const failing = $derived(data ? Object.values(data.sources).filter((s) => !s.ok && !s.reused).length : 0);
 </script>
 
 <header class="top">
   <a class="brand narrow" href="#/">Where to ski</a>
+  <nav class="nav" aria-label="Screens">
+    <a href="#/" aria-current={page === 'list' ? 'page' : undefined}>List</a>
+    <a href="#/map" aria-current={page === 'map' ? 'page' : undefined}>Map</a>
+  </nav>
   {#if data}
     <a class="updated stale-{age}" href="#/status">
-      Updated {ago(data.generatedAt, now)}{failing ? `, ${failing} source${failing > 1 ? 's' : ''} failing` : ''}
+      <span class="lbl">Updated </span>{ago(data.generatedAt, now)}{failing ? `, ${failing} failing` : ''}
     </a>
   {/if}
 </header>
@@ -55,8 +69,12 @@
   </main>
 {:else if !data}
   <main class="message"><p class="muted">Loading conditions…</p></main>
-{:else if route === '#/status'}
+{:else if page === 'status'}
   <main><Status {data} /></main>
+{:else if page === 'resort'}
+  <main><ResortPage {data} id={parts[1]} date={parts[2] ?? null} {now} /></main>
+{:else if page === 'map'}
+  <main><MapView {data} {now} /></main>
 {:else}
   {#if age === 'red' || age === 'amber'}
     <p class="banner">This data is from {ago(data.generatedAt, now)}. The scheduled update may have stopped: see <a href="#/status">data status</a>.</p>
@@ -87,9 +105,41 @@
     text-decoration: none;
     font-weight: 800;
     font-size: 1.2rem;
+    white-space: nowrap;
+  }
+  @media (max-width: 430px) {
+    .top {
+      gap: 0.4rem;
+    }
+    .brand {
+      font-size: 1.05rem;
+    }
+    .lbl {
+      display: none;
+    }
+  }
+  .nav {
+    display: flex;
+    gap: 0.1rem;
+    margin-right: auto;
+    margin-left: 0.4rem;
+  }
+  .nav a {
+    color: #c9d6e4;
+    text-decoration: none;
+    font-weight: 650;
+    min-height: var(--tap);
+    display: inline-flex;
+    align-items: center;
+    padding: 0 0.55rem;
+  }
+  .nav a[aria-current='page'] {
+    color: #fff;
+    box-shadow: inset 0 -3px 0 #6aa9ff;
   }
   .updated {
     color: inherit;
+    white-space: nowrap;
     font-size: 0.85rem;
     text-decoration: none;
     min-height: var(--tap);
