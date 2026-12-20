@@ -1,0 +1,43 @@
+name: Build resort list
+
+# Run by hand when you want to refresh the candidate resort list.
+# Results go to the "bootstrap" branch (candidates.yaml + candidates.md);
+# resorts/resorts.yaml is only changed by hand.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build candidate list
+        env:
+          METEOFRANCE_API_KEY: ${{ secrets.METEOFRANCE_API_KEY }}
+        run: node pipeline/bootstrap-resorts.mjs out
+
+      - name: Show summary
+        if: always()
+        run: cat out/candidates.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Save to the bootstrap branch
+        run: |
+          cd out
+          git init -q -b bootstrap
+          git add -A
+          git -c user.name="ski-dashboard bot" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Candidate resorts $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" bootstrap

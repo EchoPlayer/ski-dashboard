@@ -1,0 +1,51 @@
+# Data fetching settings. The powder score settings are in scoring.yaml.
+
+home:
+  name: Annecy
+  lat: 45.8992
+  lon: 6.1294
+
+# Resorts further than this by road (OSRM estimate, no traffic) are left out
+# when the resort list is rebuilt.
+max_drive_minutes: 195
+
+forecast:
+  past_days: 7                 # needed for "last 24h / 48h / 7 days"
+  forecast_days: 7             # today + 6 days
+  # Summit points get three models so we can measure how much they disagree.
+  summit_models: [meteofrance_seamless, ecmwf_ifs, icon_seamless]
+  base_models: [meteofrance_seamless, ecmwf_ifs]
+  primary: meteofrance_seamless    # Météo-France AROME/ARPEGE, used wherever it has data (about 4.5 days)
+  fallback: ecmwf_ifs              # ECMWF 9 km fills the later days and the variables Météo-France lacks
+  freezing_level_model: icon_seamless
+  batch_size: 40                   # points per request
+  # Download again only when a model has a new run, or after this many hours anyway.
+  refetch_after_hours: 3
+
+# Open-Meteo adjusts temperature to the altitude we ask for, but not the rain/snow
+# split, so we split precipitation ourselves from the altitude-adjusted temperature.
+# Checked on 20 Dec 2026 against Météo-France's measured 25–30 cm at 1800 m (Aravis):
+# this method gave 29–33 cm, the raw model snowfall 5–17 cm.
+snow_split:
+  all_snow_below_c: 0.0
+  all_rain_above_c: 2.0
+  # cm of snow per mm of water, by temperature (colder snow is fluffier)
+  cm_per_mm: [[-15, 1.5], [-8, 1.2], [-3, 1.0], [0, 0.8], [2, 0.7]]
+
+ensemble:
+  model: ecmwf_ifs025              # 51 members, used for forecast confidence
+  refetch_after_hours: 10
+
+avalanche:
+  # Météo-France bulletin API; key in the METEOFRANCE_API_KEY secret.
+  base_url: https://public-api.meteofrance.fr/public/DPBRA/v1
+  pause_between_massifs_ms: 1500   # stays well under the portal's rate limit
+
+resort_feeds:
+  skiradar_url: https://api.skiradar.fr/api/v1/geo-feed?niche=montagne&limit=500
+  openpiste_url: https://open-piste.raed.workers.dev
+
+holidays:
+  school_url: https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-calendrier-scolaire/records
+  public_url: https://calendrier.api.gouv.fr/jours-feries/metropole.json
+  refetch_after_days: 7

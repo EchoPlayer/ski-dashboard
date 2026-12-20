@@ -1,0 +1,197 @@
+// Builds a candidate resort list: every French resort within the drive limit of
+// Annecy, with summit and base points taken from the real top and bottom lift
+// stations (OpenStreetMap), altitudes from a terrain model, ski area, avalanche
+// massif and drive time. The result is reviewed by hand and copied into
+// resorts/resorts.yaml, which is what the daily job reads.
+//
+// Usage: node pipeline/bootstrap-resorts.mjs <output-folder>
+// Needs METEOFRANCE_API_KEY (for the massif outlines).
+
+import { mkdir, writeFile } from 'node:fs/promises';
+import YAML from 'yaml';
+import { loadConfig } from './lib/config.mjs';
+import { getJson } from './lib/http.mjs';
+import { haversineKm, pointInGeometry, distanceToGeometryKm } from './lib/geo.mjs';
+
+const OUT = process.argv[2] || 'out';
+const KEY = process.env.METEOFRANCE_API_KEY || '';
+const redact = (s) => (KEY ? String(s).split(KEY).join('***') : String(s));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+const LIFT_TYPES = new Set(['cable_car', 'gondola', 'mixed_lift', 'chair_lift', 'drag_lift', 't-bar', 'j-bar', 'platter', 'rope_tow', 'magic_carpet']);
+const ASSIGN_RADIUS_KM = 8;
+
+const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+async function main() {
+  const { pipeline: cfg } = await loadConfig();
+  const home = cfg.home;
+  await mkdir(OUT, { recursive: true });
+
+  // 1. Every French resort from SkiRadar.
+  console.log('SkiRadar…');
+  const sr = await getJson(cfg.resort_feeds.skiradar_url, { timeoutMs: 90_000 });
+  const stations = sr.stations.filter((s) => ['alpes-du-nord', 'alpes-du-sud'].includes(s.massif) && s.geo?.lat);
+  const near = stations
+    .map((s) => ({ s, km: haversineKm(home.lat, home.lon, s.geo.lat, s.geo.lng) }))
+    .filter(({ s, km }) => km <= 220 && (s.pistes?.remontees ?? 0) >= 2);
+  console.log(`  ${stations.length} Alpine resorts, ${near.length} within 220 km straight line`);
+
+  // 2. Drive times (public OSRM demo server, no traffic) in chunks.
+  console.log('Drive times…');
+  for (let i = 0; i < near.length; i += 80) {
+    const chunk = near.slice(i, i + 80);
+    const coords = [`${home.lon},${home.lat}`, ...chunk.map(({ s }) => `${s.geo.lng},${s.geo.lat}`)].join(';');
+    const j = await getJson(`https://router.project-osrm.org/table/v1/driving/${coords}?sources=0&annotations=duration,distance`, { timeoutMs: 60_000 });
+    chunk.forEach((c, k) => {
+      c.minutes = j.durations?.[0]?.[k + 1] != null ? Math.round(j.durations[0][k + 1] / 60) : null;
+      c.roadKm = j.distances?.[0]?.[k + 1] != null ? Math.round(j.distances[0][k + 1] / 1000) : null;
+    });
+    await sleep(1500);
+  }
+  const kept = near.filter((c) => c.minutes != null && c.minutes <= cfg.max_drive_minutes);
+  const justOut = near.filter((c) => c.minutes != null && c.minutes > cfg.max_drive_minutes && c.minutes <= cfg.max_drive_minutes + 40);
+  console.log(`  ${kept.length} within ${cfg.max_drive_minutes} min`);
+
+  // 3. Avalanche massif outlines.
+  console.log('Massif outlines…');
+  let massifs = [];
+  if (KEY) {
+    const gj = await getJson(`${cfg.avalanche.base_url}/liste-massifs`, { headers: { apikey: KEY }, redact, timeoutMs: 60_000 });
+    massifs = gj.features.filter((f) => String(f.properties.mountain).startsWith('Alpes'));
+  } else {
+    console.log('  no METEOFRANCE_API_KEY: massifs left empty');
+  }
+
+  // 4. All lifts in the area from OpenStreetMap (one request).
+  console.log('OpenStreetMap lifts…');
+  const lats = kept.map((c) => c.s.geo.lat);
+  const lons = kept.map((c) => c.s.geo.lng);
+  const bbox = [Math.min(...lats) - 0.1, Math.min(...lons) - 0.1, Math.max(...lats) + 0.1, Math.max(...lons) + 0.1].map((x) => x.toFixed(3)).join(',');
+  const query = `[out:json][timeout:240];way["aerialway"](${bbox});out geom;`;
+  const osm = await getJson('https://overpass-api.de/api/interpreter', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: 'data=' + encodeURIComponent(query),
+    timeoutMs: 300_000,
+    retries: 2,
+  });
+  const ways = osm.elements.filter((e) => e.type === 'way' && LIFT_TYPES.has(e.tags?.aerialway) && e.geometry?.length >= 2);
+  console.log(`  ${ways.length} lifts`);
+
+  // 5. Lift end points, each given to the nearest resort centre within the radius.
+  const endpoints = [];
+  for (const w of ways) {
+    for (const p of [w.geometry[0], w.geometry.at(-1)]) {
+      let best = null;
+      for (const c of kept) {
+        const d = haversineKm(p.lat, p.lon, c.s.geo.lat, c.s.geo.lng);
+        if (d <= ASSIGN_RADIUS_KM && (!best || d < best.d)) best = { c, d };
+      }
+      if (best) endpoints.push({ lat: p.lat, lon: p.lon, resort: best.c.s.id, lift: w.tags.name || w.tags.aerialway, type: w.tags.aerialway });
+    }
+  }
+
+  // 6. Terrain altitude of every end point (Open-Meteo elevation API, 100 per call).
+  console.log(`Altitudes for ${endpoints.length} lift ends…`);
+  for (let i = 0; i < endpoints.length; i += 100) {
+    const chunk = endpoints.slice(i, i + 100);
+    const j = await getJson(`https://api.open-meteo.com/v1/elevation?latitude=${chunk.map((e) => e.lat.toFixed(5)).join(',')}&longitude=${chunk.map((e) => e.lon.toFixed(5)).join(',')}`);
+    chunk.forEach((e, k) => (e.alt = j.elevation[k]));
+    await sleep(300);
+  }
+
+  // 7. open-piste slugs, to cross-check lift counts.
+  let opSlugs = [];
+  try {
+    const op = await getJson(`${cfg.resort_feeds.openpiste_url}/resorts`);
+    opSlugs = op.map((r) => ({ slug: r.slug, key: norm(r.name) }));
+  } catch (err) {
+    console.log('  open-piste list failed:', err.message);
+  }
+
+  // 8. Assemble.
+  const resorts = [];
+  const notes = [];
+  for (const c of kept.sort((a, b) => a.minutes - b.minutes)) {
+    const s = c.s;
+    const mine = endpoints.filter((e) => e.resort === s.id && Number.isFinite(e.alt));
+    const top = s.altitudes?.sommet;
+    const bottom = s.altitudes?.bas ?? s.altitudes?.village;
+    let summit = null;
+    let base = null;
+    if (mine.length) {
+      const capped = top ? mine.filter((e) => e.alt <= top + 150) : mine;
+      summit = (capped.length ? capped : mine).reduce((a, b) => (b.alt > a.alt ? b : a));
+      const floored = bottom ? mine.filter((e) => e.alt >= bottom - 200) : mine;
+      base = (floored.length ? floored : mine).reduce((a, b) => (b.alt < a.alt ? b : a));
+    }
+    const village = { lat: +s.geo.lat.toFixed(5), lon: +s.geo.lng.toFixed(5), alt: s.altitudes?.village ?? null };
+    const point = (p, fallbackAlt) => (p ? { lat: +p.lat.toFixed(5), lon: +p.lon.toFixed(5), alt: Math.round(p.alt) } : { lat: village.lat, lon: village.lon, alt: fallbackAlt ?? village.alt });
+
+    const summitPt = point(summit, top);
+    const basePt = point(base, bottom);
+
+    let massif = null;
+    for (const p of [summitPt, basePt, village]) {
+      const hit = massifs.find((m) => pointInGeometry(p.lon, p.lat, m.geometry));
+      if (hit) { massif = { id: hit.properties.code, name: hit.properties.title }; break; }
+    }
+    if (!massif && massifs.length) {
+      const nearest = massifs
+        .map((m) => ({ m, d: distanceToGeometryKm(summitPt.lon, summitPt.lat, m.geometry) }))
+        .sort((a, b) => a.d - b.d)[0];
+      if (nearest && nearest.d <= 15) massif = { id: nearest.m.properties.code, name: nearest.m.properties.title, nearest_km: +nearest.d.toFixed(1) };
+    }
+
+    const op = opSlugs.find((o) => o.slug === s.id) || opSlugs.find((o) => o.key === norm(s.name));
+
+    const entry = {
+      id: s.id,
+      name: s.name,
+      area: s.pistes?.domaineRelie || s.domaine || null,
+      massif,
+      drive: { minutes: c.minutes, km: c.roadKm },
+      village,
+      summit: summitPt,
+      base: basePt,
+      lifts: s.pistes?.remontees ?? null,
+      piste_km: s.pistes?.km ?? null,
+      area_km: s.pistes?.kmDomaineRelie ?? null,
+      links: { official: s.siteOfficiel || null, skiradar: s.url },
+      feeds: { skiradar: s.id, openpiste: op?.slug || null },
+    };
+    resorts.push(entry);
+
+    const flags = [];
+    if (!mine.length) flags.push('no OSM lifts found: village point used');
+    if (top && summit && Math.abs(summit.alt - top) > 250) flags.push(`summit DEM ${Math.round(summit.alt)} m vs listed ${top} m`);
+    if (bottom && base && Math.abs(base.alt - bottom) > 250) flags.push(`base DEM ${Math.round(base.alt)} m vs listed ${bottom} m`);
+    if (!massif) flags.push('no massif');
+    if (massif?.nearest_km) flags.push(`massif by nearest outline (${massif.nearest_km} km)`);
+    if (!op) flags.push('not in open-piste');
+    if (!s.neige) flags.push('no live bulletin in SkiRadar');
+    notes.push({ id: s.id, name: s.name, minutes: c.minutes, massif: massif?.name, lifts: s.pistes?.remontees, liftsFound: mine.length / 2, summit: summitPt.alt, listedTop: top, base: basePt.alt, listedBottom: bottom, flags });
+  }
+
+  const header = `# Candidate resorts generated ${new Date().toISOString()} by pipeline/bootstrap-resorts.mjs.\n# Review, then copy the entries you want into resorts/resorts.yaml.\n`;
+  await writeFile(`${OUT}/candidates.yaml`, header + YAML.stringify({ resorts }, { lineWidth: 0 }));
+  const md = [
+    `# Candidate resorts (${resorts.length} within ${cfg.max_drive_minutes} min)`,
+    '',
+    '| Resort | Drive | Massif | Lifts (OSM found) | Summit / listed | Base / listed | Flags |',
+    '|---|---|---|---|---|---|---|',
+    ...notes.map((n) => `| ${n.name} | ${n.minutes} min | ${n.massif ?? '–'} | ${n.lifts ?? '?'} (${n.liftsFound}) | ${n.summit} / ${n.listedTop ?? '?'} | ${n.base} / ${n.listedBottom ?? '?'} | ${n.flags.join('; ')} |`),
+    '',
+    `## Just outside the limit (up to +40 min)`,
+    '',
+    ...justOut.sort((a, b) => a.minutes - b.minutes).map((c) => `- ${c.s.name}: ${c.minutes} min`),
+  ].join('\n');
+  await writeFile(`${OUT}/candidates.md`, md + '\n');
+  console.log(md);
+}
+
+main().catch((err) => {
+  console.error(redact(String(err?.stack || err)));
+  process.exit(1);
+});
