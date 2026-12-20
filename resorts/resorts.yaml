@@ -1,0 +1,452 @@
+# TEMPORARY test list (stage 1). Replaced by the reviewed list.
+resorts:
+- id: semnoz
+  name: Semnoz
+  area: null
+  massif:
+    id: 4
+    name: Bauges
+  drive:
+    minutes: 23
+    km: 17
+  village:
+    lat: 45.80337
+    lon: 6.09754
+    alt: 1475
+  summit:
+    lat: 45.79691
+    lon: 6.10421
+    alt: 1666
+  base:
+    lat: 45.78184
+    lon: 6.10763
+    alt: 1418
+  lifts: 12
+  piste_km: 16
+  area_km: null
+  links:
+    official: https://www.semnoz.fr/
+    skiradar: https://skiradar.fr/stations/semnoz
+  feeds:
+    skiradar: semnoz
+    openpiste: null
+- id: la-clusaz
+  name: La Clusaz
+  area: Aravis
+  massif:
+    id: 2
+    name: Aravis
+  drive:
+    minutes: 41
+    km: 31
+  village:
+    lat: 45.90417
+    lon: 6.42306
+    alt: 1100
+  summit:
+    lat: 45.88794
+    lon: 6.46236
+    alt: 2002
+  base:
+    lat: 45.90377
+    lon: 6.42293
+    alt: 1027
+  lifts: 33
+  piste_km: 89
+  area_km: 210
+  links:
+    official: http://www.laclusaz.org
+    skiradar: https://skiradar.fr/stations/la-clusaz
+  feeds:
+    skiradar: la-clusaz
+    openpiste: la-clusaz
+- id: le-grand-bornand
+  name: Le Grand-Bornand
+  area: Aravis
+  massif:
+    id: 2
+    name: Aravis
+  drive:
+    minutes: 42
+    km: 32
+  village:
+    lat: 45.94194
+    lon: 6.42528
+    alt: 1300
+  summit:
+    lat: 45.94932
+    lon: 6.45099
+    alt: 1371
+  base:
+    lat: 45.94474
+    lon: 6.43541
+    alt: 940
+  lifts: 24
+  piste_km: 77
+  area_km: null
+  links:
+    official: https://www.mairielegrandbornand.com
+    skiradar: https://skiradar.fr/stations/le-grand-bornand
+  feeds:
+    skiradar: le-grand-bornand
+    openpiste: grandbornand
+- id: les-houches
+  name: Les Houches
+  area: Les Houches – Saint-Gervais
+  massif:
+    id: 3
+    name: Mont-Blanc
+  drive:
+    minutes: 70
+    km: 92
+  village:
+    lat: 45.88988
+    lon: 6.79812
+    alt: 1000
+  summit:
+    lat: 45.88374
+    lon: 6.75094
+    alt: 1857
+  base:
+    lat: 45.8896
+    lon: 6.78887
+    alt: 997
+  lifts: 14
+  piste_km: 16
+  area_km: null
+  links:
+    official: https://www.chamonix.com/la-vallee/les-stations-villages/les-houches
+    skiradar: https://skiradar.fr/stations/les-houches
+  feeds:
+    skiradar: les-houches
+    openpiste: les-houches
+- id: megeve
+  name: Megève
+  area: Évasion Mont-Blanc
+  massif:
+    id: 3
+    name: Mont-Blanc
+  drive:
+    minutes: 73
+    km: 59
+  village:
+    lat: 45.85694
+    lon: 6.6175
+    alt: null
+  summit:
+    lat: 45.82023
+    lon: 6.62029
+    alt: 1870
+  base:
+    lat: 45.8455
+    lon: 6.61559
+    alt: 1210
+  lifts: 39
+  piste_km: null
+  area_km: null
+  links:
+    official: https://mairie.megeve.fr/
+    skiradar: https://skiradar.fr/stations/megeve
+  feeds:
+    skiradar: megeve
+    openpiste: megeve
+- id: les-saisies
+  name: Les Saisies
+  area: Espace Diamant
+  massif:
+    id: 5
+    name: Beaufortain
+  drive:
+    minutes: 77
+    km: 60
+  village:
+    lat: 45.75722
+    lon: 6.53917
+    alt: 1650
+  summit:
+    lat: 45.78079
+    lon: 6.58388
+    alt: 1981
+  base:
+    lat: 45.75017
+    lon: 6.58116
+    alt: 1206
+  lifts: 30
+  piste_km: 74
+  area_km: 192
+  links:
+    official: https://www.lessaisies.com
+    skiradar: https://skiradar.fr/stations/les-saisies
+  feeds:
+    skiradar: les-saisies
+    openpiste: les-saisies
+- id: flaine
+  name: Flaine
+  area: Grand Massif
+  massif:
+    id: 1
+    name: Chablais
+  drive:
+    minutes: 80
+    km: 87
+  village:
+    lat: 46.00694
+    lon: 6.69194
+    alt: 1600
+  summit:
+    lat: 45.98484
+    lon: 6.72248
+    alt: 2465
+  base:
+    lat: 46.01996
+    lon: 6.67137
+    alt: 1455
+  lifts: 24
+  piste_km: null
+  area_km: 265
+  links:
+    official: https://www.flaine.com/
+    skiradar: https://skiradar.fr/stations/flaine
+  feeds:
+    skiradar: flaine
+    openpiste: flaine
+- id: avoriaz
+  name: Avoriaz
+  area: Portes du Soleil
+  massif:
+    id: 1
+    name: Chablais
+  drive:
+    minutes: 95
+    km: 97
+  village:
+    lat: 46.19562
+    lon: 6.76789
+    alt: null
+  summit:
+    lat: 46.1916
+    lon: 6.81516
+    alt: 2243
+  base:
+    lat: 46.23526
+    lon: 6.79055
+    alt: 1281
+  lifts: 39
+  piste_km: null
+  area_km: 600
+  links:
+    official: https://www.avoriaz.com/
+    skiradar: https://skiradar.fr/stations/avoriaz
+  feeds:
+    skiradar: avoriaz
+    openpiste: avoriaz
+- id: chamrousse
+  name: Chamrousse
+  area: Chamrousse
+  massif:
+    id: 8
+    name: Belledonne
+  drive:
+    minutes: 105
+    km: 130
+  village:
+    lat: 45.11167
+    lon: 5.875
+    alt: 1650
+  summit:
+    lat: 45.1257
+    lon: 5.90389
+    alt: 2247
+  base:
+    lat: 45.13982
+    lon: 5.88825
+    alt: 1420
+  lifts: 14
+  piste_km: 81
+  area_km: 90
+  links:
+    official: http://www.mairiechamrousse.com/
+    skiradar: https://skiradar.fr/stations/chamrousse
+  feeds:
+    skiradar: chamrousse
+    openpiste: chamrousse
+- id: val-thorens
+  name: Val Thorens
+  area: Les 3 Vallées
+  massif:
+    id: 10
+    name: Vanoise
+  drive:
+    minutes: 111
+    km: 108
+  village:
+    lat: 45.29806
+    lon: 6.58
+    alt: 2299
+  summit:
+    lat: 45.25559
+    lon: 6.59993
+    alt: 3211
+  base:
+    lat: 45.29507
+    lon: 6.56146
+    alt: 2048
+  lifts: 23
+  piste_km: 150
+  area_km: 600
+  links:
+    official: https://www.valthorens.com/
+    skiradar: https://skiradar.fr/stations/val-thorens
+  feeds:
+    skiradar: val-thorens
+    openpiste: val-thorens
+- id: villard-de-lans
+  name: Villard-de-Lans
+  area: Villard-Corrençon
+  massif:
+    id: 14
+    name: Vercors
+  drive:
+    minutes: 123
+    km: 144
+  village:
+    lat: 45.04497
+    lon: 5.55952
+    alt: 1143
+  summit:
+    lat: 45.01549
+    lon: 5.57195
+    alt: 2011
+  base:
+    lat: 45.06632
+    lon: 5.55041
+    alt: 995
+  lifts: 17
+  piste_km: null
+  area_km: 125
+  links:
+    official: https://www.villarddelans-correnconenvercors.com/
+    skiradar: https://skiradar.fr/stations/villard-de-lans
+  feeds:
+    skiradar: villard-de-lans
+    openpiste: villard-de-lans
+- id: tignes
+  name: Tignes
+  area: Tignes – Val d’Isère
+  massif:
+    id: 10
+    name: Vanoise
+  drive:
+    minutes: 137
+    km: 129
+  village:
+    lat: 45.46972
+    lon: 6.90944
+    alt: 2100
+  summit:
+    lat: 45.41358
+    lon: 6.87456
+    alt: 3408
+  base:
+    lat: 45.50624
+    lon: 6.92114
+    alt: 1560
+  lifts: 35
+  piste_km: 80
+  area_km: 300
+  links:
+    official: http://www.tignes.net
+    skiradar: https://skiradar.fr/stations/tignes
+  feeds:
+    skiradar: tignes
+    openpiste: tignes
+- id: alpe-d-huez
+  name: Alpe d'Huez
+  area: Alpe d'Huez Grand Domaine Ski
+  massif:
+    id: 12
+    name: Grandes Rousses
+  drive:
+    minutes: 142
+    km: 172
+  village:
+    lat: 45.09
+    lon: 6.07
+    alt: 1860
+  summit:
+    lat: 45.10696
+    lon: 6.12577
+    alt: 2758
+  base:
+    lat: 45.07879
+    lon: 6.08467
+    alt: 1688
+  lifts: 68
+  piste_km: 143
+  area_km: 250
+  links:
+    official: https://www.alpedhuez.com/
+    skiradar: https://skiradar.fr/stations/alpe-d-huez
+  feeds:
+    skiradar: alpe-d-huez
+    openpiste: alpe-d-huez
+- id: les-deux-alpes
+  name: Les Deux Alpes
+  area: null
+  massif:
+    id: 15
+    name: Oisans
+  drive:
+    minutes: 147
+    km: 176
+  village:
+    lat: 45.00722
+    lon: 6.12167
+    alt: 1650
+  summit:
+    lat: 44.99772
+    lon: 6.22204
+    alt: 3393
+  base:
+    lat: 45.03307
+    lon: 6.12704
+    alt: 1275
+  lifts: 36
+  piste_km: 220
+  area_km: null
+  links:
+    official: http://www.les2alpes.com
+    skiradar: https://skiradar.fr/stations/les-deux-alpes
+  feeds:
+    skiradar: les-deux-alpes
+    openpiste: deux-alpes
+- id: la-grave
+  name: La Grave
+  area: null
+  massif:
+    id: 15
+    name: Oisans
+  drive:
+    minutes: 149
+    km: 189
+  village:
+    lat: 45.04611
+    lon: 6.30583
+    alt: null
+  summit:
+    lat: 44.99722
+    lon: 6.25046
+    alt: 3529
+  base:
+    lat: 45.04433
+    lon: 6.30317
+    alt: 1478
+  lifts: 3
+  piste_km: 55
+  area_km: null
+  links:
+    official: https://lagrave-lameije.fr
+    skiradar: https://skiradar.fr/stations/la-grave
+  feeds:
+    skiradar: la-grave
+    openpiste: null
