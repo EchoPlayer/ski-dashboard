@@ -63,21 +63,28 @@ async function main() {
     console.log('  no METEOFRANCE_API_KEY: massifs left empty');
   }
 
-  // 4. All lifts in the area from OpenStreetMap (one request).
+  // 4. All lifts in the area from OpenStreetMap, in tiles, with backup servers.
   console.log('OpenStreetMap lifts…');
   const lats = kept.map((c) => c.s.geo.lat);
   const lons = kept.map((c) => c.s.geo.lng);
-  const bbox = [Math.min(...lats) - 0.1, Math.min(...lons) - 0.1, Math.max(...lats) + 0.1, Math.max(...lons) + 0.1].map((x) => x.toFixed(3)).join(',');
-  const query = `[out:json][timeout:240];way["aerialway"](${bbox});out geom;`;
-  const osm = await getJson('https://overpass-api.de/api/interpreter', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: 'data=' + encodeURIComponent(query),
-    timeoutMs: 300_000,
-    retries: 2,
-  });
-  const ways = osm.elements.filter((e) => e.type === 'way' && LIFT_TYPES.has(e.tags?.aerialway) && e.geometry?.length >= 2);
-  console.log(`  ${ways.length} lifts`);
+  const [s0, w0, n0, e0] = [Math.min(...lats) - 0.1, Math.min(...lons) - 0.1, Math.max(...lats) + 0.1, Math.max(...lons) + 0.1];
+  const tiles = [];
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+    tiles.push([s0 + ((n0 - s0) * i) / 3, w0 + ((e0 - w0) * j) / 3, s0 + ((n0 - s0) * (i + 1)) / 3, w0 + ((e0 - w0) * (j + 1)) / 3].map((x) => x.toFixed(4)).join(','));
+  }
+  const seen = new Set();
+  const ways = [];
+  for (const [t, bbox] of tiles.entries()) {
+    const els = await overpass(`[out:json][timeout:180];way["aerialway"](${bbox});out geom;`);
+    for (const e of els) {
+      if (e.type === 'way' && LIFT_TYPES.has(e.tags?.aerialway) && e.geometry?.length >= 2 && !seen.has(e.id)) {
+        seen.add(e.id);
+        ways.push(e);
+      }
+    }
+    console.log(`  tile ${t + 1}/9: ${ways.length} lifts so far`);
+    await sleep(2000);
+  }
 
   // 5. Lift end points, each given to the nearest resort centre within the radius.
   const endpoints = [];
@@ -189,6 +196,31 @@ async function main() {
   ].join('\n');
   await writeFile(`${OUT}/candidates.md`, md + '\n');
   console.log(md);
+}
+
+// Public Overpass servers are often busy: try several, waiting longer each round.
+const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
+async function overpass(query) {
+  let lastErr;
+  for (let round = 0; round < 4; round++) {
+    for (const url of OVERPASS) {
+      try {
+        const j = await getJson(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: 'data=' + encodeURIComponent(query),
+          timeoutMs: 240_000,
+          retries: 0,
+        });
+        return j.elements || [];
+      } catch (err) {
+        lastErr = err;
+        console.log(`  ${new URL(url).host} failed (${String(err.message).slice(0, 80)})`);
+      }
+    }
+    await sleep(15_000 * 2 ** round);
+  }
+  throw lastErr;
 }
 
 main().catch((err) => {
