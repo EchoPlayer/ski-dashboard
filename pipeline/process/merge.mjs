@@ -130,6 +130,8 @@ export function buildResorts({ resorts, dates, nowLabel, blends, ensembles, mass
       pisteKm: r.piste_km ?? null,
       areaKm: r.area_km ?? null,
       links: r.links ?? {},
+      includes: r.includes ?? [],
+      feedNote: r.feed_note ?? null,
       location: { lat: r.village?.lat ?? r.base.lat, lon: r.village?.lon ?? r.base.lon },
       report,
       snowDepth: depth,

@@ -199,6 +199,7 @@ async function main() {
     views,
     recommendations: byDate,
     scoringProfile: scoring.profile,
+    staleHours: scoring.stale_hours,
     today,
     nowLabel,
     dates,

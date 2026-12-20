@@ -1,0 +1,114 @@
+/* Tokens: a printed snow report on IGN-map colours. Colour always carries meaning:
+   blue = snow, the European danger-scale colours = avalanche risk, amber/red = stale data. */
+:root {
+  --paper: #ffffff;
+  --ink: #0b2239;
+  --muted: #4a5b6b;
+  --hairline: #d5dce3;
+  --glacier: #e8f1fb;
+  --snow: #1460c7;
+  --snow-2: #4b8fe0;
+  --snow-3: #9cc3f0;
+  --slate: #5b6b7a;
+  --slate-2: #94a3b1;
+  --slate-3: #c4cdd6;
+  --amber: #9a5200;
+  --red: #b00020;
+  /* European avalanche danger scale */
+  --risk-1: #ccff66;
+  --risk-2: #ffff00;
+  --risk-3: #ff9900;
+  --risk-4: #ff0000;
+  --risk-5: #000000;
+
+  --font: 'Archivo Variable', system-ui, sans-serif;
+  --narrow: 68%;
+  --gap: 1rem;
+  --tap: 44px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #071624;
+    --ink: #eef4fa;
+    --muted: #a9b8c6;
+    --hairline: #24384c;
+    --glacier: #0e2740;
+    --snow: #6aa9ff;
+    --snow-2: #3f7fd6;
+    --snow-3: #2a5a99;
+    --slate: #8fa0b0;
+    --slate-2: #63778a;
+    --slate-3: #3d5266;
+    --amber: #ffb35c;
+    --red: #ff6b7f;
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+a {
+  color: var(--snow);
+  text-underline-offset: 0.15em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--snow);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.narrow {
+  font-stretch: var(--narrow);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.stale-amber {
+  color: var(--amber);
+}
+.stale-red {
+  color: var(--red);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

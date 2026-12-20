@@ -80,7 +80,7 @@ export function crowdPenalty(day, cfg) {
   let p = 0;
   const reasons = [];
   if (day.weekday === 0 || day.weekday === 6) { p += c.weekend_day; reasons.push('weekend'); }
-  if (day.zones?.length) { p += c.per_zone_on_holiday * day.zones.length; reasons.push(`school holidays (zone${day.zones.length > 1 ? 's' : ''} ${day.zones.join(', ')})`); }
+  if (day.zones?.length) { p += c.per_zone_on_holiday * day.zones.length; reasons.push(day.zones.length === 3 ? 'school holidays in all zones' : `school holidays in zone${day.zones.length > 1 ? 's' : ''} ${day.zones.join(' and ')}`); }
   if (day.publicHoliday) { p += c.public_holiday; reasons.push(day.publicHoliday); }
   return { points: Math.min(p, c.max_penalty), reasons };
 }
@@ -125,7 +125,7 @@ export function scoreResortDay(resort, i, ctx) {
   comp.fresh_snow = {
     score: curve(cfg.fresh_snow.curve, fresh.cm),
     value: fresh.cm,
-    label: `${fresh.cm} cm counted (${round(s.windows.overnight)} cm overnight, ${round(s.windows.dayBefore)} cm the day before, ${round(s.windows.twoDaysBefore + s.windows.threeDaysBefore)} cm earlier, ${round(s.windows.duringTheDay)} cm during the morning)`,
+    label: `${Math.round(fresh.cm)} cm counted: ${Math.round(s.windows.overnight)} cm overnight, ${Math.round(s.windows.dayBefore)} cm the day before, ${Math.round(s.windows.twoDaysBefore + s.windows.threeDaysBefore)} cm earlier, ${Math.round(s.windows.duringTheDay)} cm during the morning`,
   };
   // Wind
   const gust = summitGust(day, resort.summitAlt, cfg);
@@ -140,7 +140,7 @@ export function scoreResortDay(resort, i, ctx) {
   comp.visibility = {
     score: clamp(v.sunshine_share * sun + (1 - v.sunshine_share) * cloud - snowing),
     value: s.sunHours,
-    label: `${s.sunHours ?? '?'} h of sun, ${s.cloudPct ?? '?'}% low/mid cloud${s.windows.skiHours >= 1 ? `, ${round(s.windows.skiHours)} cm falling during ski hours` : ''}`,
+    label: `${s.sunHours ?? '?'} h of sun, ${s.cloudPct ?? '?'}% low/mid cloud${s.windows.skiHours >= 1 ? `, ${Math.round(s.windows.skiHours)} cm falling during ski hours` : ''}`,
   };
   // Avalanche
   const av = avalancheLevel(resort, i, cfg);
@@ -153,7 +153,13 @@ export function scoreResortDay(resort, i, ctx) {
   const top = resort.snowDepth?.top?.cm != null ? resort.snowDepth.top.cm + added : null;
   const bottom = resort.snowDepth?.bottom?.cm != null ? resort.snowDepth.bottom.cm + added * 0.5 : null;
   comp.snow_depth = top != null
-    ? { score: d.top_share * curve(d.top_curve, top) + (1 - d.top_share) * curve(d.bottom_curve, bottom ?? top * 0.3), value: Math.round(top), label: `${Math.round(top)} cm at the top, ${bottom != null ? Math.round(bottom) : '?'} cm at the bottom (${resort.snowDepth.top.source})` }
+    ? {
+        score: d.top_share * curve(d.top_curve, top) + (1 - d.top_share) * curve(d.bottom_curve, bottom ?? top * 0.3),
+        value: Math.round(top),
+        label: added >= 1
+          ? `about ${Math.round(top)} cm at the top and ${bottom != null ? Math.round(bottom) : '?'} cm at the bottom by then (${Math.round(resort.snowDepth.top.cm)} cm now, plus settled new snow)`
+          : `${Math.round(top)} cm at the top, ${bottom != null ? Math.round(bottom) : '?'} cm at the bottom`,
+      }
     : { score: null, value: null, label: 'no snow depth' };
   // Open terrain
   const o = cfg.open_terrain;

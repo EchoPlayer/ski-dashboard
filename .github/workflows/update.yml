@@ -1,9 +1,29 @@
 name: Update ski data
 
-# Fetches every source, keeps the last good value when one fails, and saves the
-# result to the "data" branch (one commit, replaced each run, so history stays small).
-# The schedule is switched on in stage 3, together with the website deploy.
+# Fetches every source, keeps the last good value when one fails, saves the data to
+# the "data" branch (one commit, replaced each run), builds the app around it and
+# publishes both to GitHub Pages.
+#
+# Schedule (cron is in UTC; Paris is UTC+1 in winter, UTC+2 from late March):
+#   05:37 06:37 07:37 08:37  early morning: overnight snow and lift openings
+#   11:07 14:07 17:07        daytime; 17:07 picks up the 16:00 avalanche bulletin
+#   20:37                    tomorrow's lift openings
+# GitHub may start scheduled runs late or skip one when busy; the app shows the age.
 on:
+  schedule:
+    - cron: '37 4-7 * * *'
+    - cron: '7 10,13,16 * * *'
+    - cron: '37 19 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'pipeline/**'
+      - 'config/**'
+      - 'resorts/**'
+      - 'package*.json'
+      - 'vite.config.js'
+      - '.github/workflows/update.yml'
   workflow_dispatch:
     inputs:
       force:
@@ -18,6 +38,8 @@ on:
 permissions:
   contents: write
   actions: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: ski-data-job
@@ -26,7 +48,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
 
@@ -37,12 +59,14 @@ jobs:
 
       - run: npm ci
 
+      - name: Test
+        run: npm test
+
       - name: Get the last published data
         run: |
           git fetch --depth=1 origin data:data 2>/dev/null && git worktree add prev data || mkdir -p prev
-          ls prev | head
 
-      - name: Fetch, combine, write
+      - name: Fetch, combine, score
         env:
           METEOFRANCE_API_KEY: ${{ secrets.METEOFRANCE_API_KEY }}
           FORCE_REFRESH: ${{ inputs.force && '1' || '0' }}
@@ -62,11 +86,32 @@ jobs:
               commit -qm "Data $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
 
-      - name: Start again on another runner if Open-Meteo refused this one
-        if: hashFiles('retry.txt') != '' && inputs.retry < 2
+      - name: Build the app with this data
+        run: |
+          rm -rf app/public/data
+          mkdir -p app/public/data
+          cp -r out/latest.json out/status.json out/resorts app/public/data/
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+      - name: Start again on another runner if Open-Meteo failed on this one
+        if: hashFiles('retry.txt') != '' && (inputs.retry || 0) < 2
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat retry.txt
           sleep 120
           gh workflow run update.yml --repo "${{ github.repository }}" -f retry=$(( ${{ inputs.retry || 0 }} + 1 ))
+
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
