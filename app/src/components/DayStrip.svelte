@@ -42,7 +42,7 @@
     padding: 0.35rem 0.2rem 0.3rem;
     background: none;
     border: 1px solid transparent;
-    border-radius: 2px;
+    border-radius: 3px;
     cursor: pointer;
   }
   button[aria-pressed='true'] {
@@ -82,7 +82,7 @@
     background: var(--snow);
   }
   .low .bar span {
-    background: var(--snow-3);
+    background: var(--snow-soft);
   }
   .legend {
     font-size: 0.75rem;

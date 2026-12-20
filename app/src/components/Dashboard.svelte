@@ -4,7 +4,6 @@
   import Pick from './Pick.svelte';
   import ResortRow from './ResortRow.svelte';
   import DayStrip from './DayStrip.svelte';
-  import BestDayNote from './BestDayNote.svelte';
   import Filters from './Filters.svelte';
   import { relativeDay, dayShort, dayLong } from '../lib/format.js';
   import { recommend, bestDayFor, firstUsable, weekendIndexes, filteredIds, parisToday } from '../lib/rank.js';
@@ -22,6 +21,8 @@
 
   const ids = $derived(filteredIds(data, prefs.filters, prefs.favourites));
   const shownCount = $derived(ids ? ids.length : data.resorts.length);
+  // Name the selection when filters narrow it.
+  const scope = $derived(ids ? (prefs.filters.favouritesOnly ? `Best of your ${ids.length} favourite${ids.length === 1 ? '' : 's'}` : `Best of ${ids.length} matching resort${ids.length === 1 ? '' : 's'}`) : null);
 
   // "Next ski day": today until 16:00 (and only before 10:00 by default), else tomorrow.
   const nextIdx = $derived.by(() => {
@@ -73,41 +74,40 @@
   const dayLabel = (i) => relativeDay(data.dates[i], today);
 </script>
 
-<nav class="views" aria-label="Which day">
-  <button type="button" aria-pressed={view === 'next'} onclick={() => setView('next')}>{dayLabel(nextIdx)}</button>
-  <button type="button" aria-pressed={view === 'weekend'} onclick={() => setView('weekend')} disabled={!weekend.length}>This weekend</button>
-  <button type="button" aria-pressed={view === 'pick'} onclick={() => { pickedIdx ??= nextIdx; setView('pick'); }}>Pick a day</button>
-</nav>
-
-{#if view === 'pick'}
-  <DayStrip {data} {start} selected={dayIdx} {ids} onPick={(i) => { pickedIdx = i; openId = null; }} />
-{/if}
-
-<Filters {data} bind:filters={prefs.filters} favouriteCount={favourites.length} shown={shownCount} total={data.resorts.length} />
-
 <main class="layout">
   <div class="left">
+    <nav class="views" aria-label="Which day">
+      <button type="button" aria-pressed={view === 'next'} onclick={() => setView('next')}>{dayLabel(nextIdx)}</button>
+      <button type="button" aria-pressed={view === 'weekend'} onclick={() => setView('weekend')} disabled={!weekend.length}>This weekend</button>
+      <button type="button" aria-pressed={view === 'pick'} onclick={() => { pickedIdx ??= nextIdx; setView('pick'); }}>Pick a day</button>
+    </nav>
+
+    {#if view === 'pick'}
+      <DayStrip {data} {start} selected={dayIdx} {ids} onPick={(i) => { pickedIdx = i; openId = null; }} />
+    {/if}
+
     {#if view === 'weekend'}
       {#if !weekend.length}
         <p class="empty">No weekend day left within the 7-day forecast.</p>
       {/if}
       {#each weekend as i (i)}
-        <BestDayNote best={bests[i]} {today} onGo={goDay} />
-        <Pick {data} dayIdx={i} rec={recs[i]} {today} onShow={show} compact />
+        <Pick {data} dayIdx={i} rec={recs[i]} best={bests[i]} {today} {scope} onShow={show} onGo={goDay} compact />
       {/each}
       {#if weekend.length === 1}
         <p class="note muted">{data.days[weekend[0]].weekday === 6 ? 'Sunday is beyond the 7-day forecast: check again on Monday or Tuesday.' : 'Only Sunday is left this weekend.'}</p>
       {/if}
     {:else}
-      <BestDayNote best={bests[dayIdx]} {today} onGo={goDay} />
-      <Pick {data} {dayIdx} rec={recs[dayIdx]} {today} onShow={show} />
+      <Pick {data} {dayIdx} rec={recs[dayIdx]} best={bests[dayIdx]} {today} {scope} onShow={show} onGo={goDay} />
     {/if}
   </div>
 
   <div class="right">
+    <div class="list-head">
     <h2 class="list-title">
       {ids ? 'Matching resorts' : 'All resorts'}{#if view === 'weekend'} this weekend, on their better day{:else}, {['Today', 'Tomorrow'].includes(dayLabel(dayIdx)) ? `${dayLabel(dayIdx).toLowerCase()} (${dayLong(data.dates[dayIdx])})` : dayLong(data.dates[dayIdx])}{/if}
     </h2>
+    <Filters {data} bind:filters={prefs.filters} favouriteCount={favourites.length} shown={shownCount} total={data.resorts.length} />
+    </div>
     {#if !rows.length}
       <p class="empty">No resort matches these filters.</p>
     {/if}
@@ -133,28 +133,35 @@
   .views {
     display: flex;
     border-bottom: 1px solid var(--hairline);
+    background: var(--paper);
   }
   .views button {
-    flex: 1;
+    flex: 1 1 auto;
+    padding: 0 0.5rem;
+    white-space: nowrap;
     min-height: var(--tap);
     background: none;
     border: 0;
-    border-bottom: 3px solid transparent;
-    font-weight: 650;
+    box-shadow: inset 0 -3px 0 transparent;
+    font-weight: 600;
+    color: var(--muted);
     cursor: pointer;
   }
   .views button[aria-pressed='true'] {
-    border-bottom-color: var(--snow);
-    color: var(--snow);
+    box-shadow: inset 0 -3px 0 var(--snow);
+    color: var(--ink);
   }
   .views button:disabled {
-    color: var(--muted);
+    opacity: 0.55;
     cursor: default;
+  }
+  .list-head {
+    border-bottom: 1px solid var(--hairline);
   }
   .list-title {
     font-size: 1rem;
-    padding: 1rem var(--gap) 0.4rem;
-    border-bottom: 1px solid var(--hairline);
+    font-weight: 600;
+    padding: 1.2rem var(--gap) 0;
   }
   .list {
     list-style: none;
@@ -171,18 +178,21 @@
   @media (min-width: 960px) {
     .layout {
       display: grid;
-      grid-template-columns: minmax(22rem, 2fr) 3fr;
+      grid-template-columns: minmax(23rem, 2fr) 3fr;
       align-items: start;
     }
     .left {
       position: sticky;
-      top: 3.2rem;
-      max-height: calc(100dvh - 3.2rem);
+      top: var(--head-h);
+      max-height: calc(100dvh - var(--head-h));
       overflow-y: auto;
+      overscroll-behavior: contain;
       border-right: 1px solid var(--hairline);
+      background: var(--glacier);
     }
-    .views {
-      max-width: 36rem;
+    .left,
+    .right {
+      --gap: 1.5rem;
     }
   }
 </style>

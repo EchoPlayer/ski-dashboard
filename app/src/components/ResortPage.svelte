@@ -1,12 +1,12 @@
 <script>
   // Everything about one resort: score for each day, forecast charts, the avalanche
   // bulletin, snow and lift reports with their ages, and links.
-  import ScoreBar from './ScoreBar.svelte';
+  import FactorRows from './FactorRows.svelte';
   import RiskChip from './RiskChip.svelte';
   import BestDayNote from './BestDayNote.svelte';
   import LineChart from './LineChart.svelte';
   import ColumnChart from './ColumnChart.svelte';
-  import { FACTORS, ago, staleness, dayShort, dayLong, drive, cm, clock, RISK_NAMES } from '../lib/format.js';
+  import { ago, staleness, dayShort, dayLong, drive, cm, clock, RISK_NAMES, sentence } from '../lib/format.js';
   import { bestDayFor, firstUsable, parisToday } from '../lib/rank.js';
   import { prefs, toggleFavourite } from '../lib/prefs.svelte.js';
 
@@ -87,7 +87,6 @@
   const sunDays = $derived(resort ? resort.days.map((d) => ({ key: d.date, label: dayShort(d.date), value: d.summit?.sunHours ?? 0 })) : []);
   let tableOpen = $state(false);
   const SOURCE_NAMES = { resort: 'resort report', 'avalanche-bulletin': 'Météo-France bulletin', model: 'weather model' };
-  const breakdown = $derived(s ? FACTORS.map((f) => ({ ...f, c: s.components[f.key] })) : []);
   const fc = $derived(data.sources.forecast);
   const scoreDays = $derived(resort ? resort.scores.map((sc, i) => ({ sc, i, date: data.dates[i] })).filter((x) => x.i >= start) : []);
 </script>
@@ -125,16 +124,12 @@
     <section class="score">
       <p class="when">{dayLong(data.dates[dayIdx])}</p>
       {#if s.closed}<p class="closed">Closed: {s.closed}. Conditions score {s.conditions}.</p>{/if}
-      <div class="big"><span class="num narrow">{s.score ?? s.conditions}</span><span class="muted">out of 100</span></div>
-      <ScoreBar components={s.components} height={16} legend />
-      {#if s.reasons.length}<ul class="reasons">{#each s.reasons.slice(0, 3) as r}<li>{r}</li>{/each}</ul>{/if}
-      <table class="breakdown">
-        <tbody>
-          {#each breakdown as { key, name, c } (key)}
-            <tr><th scope="row">{name}</th><td class="pts">{c?.points != null ? Math.round(c.points) : '–'}<span class="muted">/{c?.weight}</span></td><td class="muted">{c?.label}</td></tr>
-          {/each}
-        </tbody>
-      </table>
+      <div class="verdict">
+        <p class="big"><span class="num narrow">{s.score ?? s.conditions}</span><span class="muted of">out of 100</span></p>
+        {#if s.reasons.length}<p class="why">{sentence(s.reasons.slice(0, 3))}</p>{/if}
+      </div>
+      <h2 class="sub">How the {s.score ?? s.conditions} is made</h2>
+      <FactorRows components={s.components} explain />
       {#each s.warnings as w}<p class={['warn', { alert: w.kind === 'avalanche' }]}>{w.text}</p>{/each}
       <p class="muted small">Forecast confidence {s.confidence.level}{s.confidence.reasons.length ? `: ${s.confidence.reasons.join(', ')}` : ''}.</p>
     </section>
@@ -271,9 +266,10 @@
     align-items: flex-start;
   }
   h1 {
-    font-size: clamp(2.4rem, 11vw, 3.8rem);
-    line-height: 0.95;
+    font-size: clamp(2.7rem, 13vw, 4.4rem);
+    line-height: 0.92;
     font-weight: 800;
+    letter-spacing: -0.015em;
   }
   .head p {
     margin-top: 0.4rem;
@@ -281,7 +277,8 @@
   }
   h2 {
     font-size: 1.15rem;
-    margin: 1.6rem 0 0.6rem;
+    font-weight: 650;
+    margin: 2rem 0 0.6rem;
   }
   .fav {
     display: inline-flex;
@@ -291,7 +288,7 @@
     padding: 0 0.8rem;
     background: none;
     border: 1px solid var(--hairline);
-    border-radius: 2px;
+    border-radius: 3px;
     font-weight: 600;
     cursor: pointer;
   }
@@ -316,15 +313,15 @@
     display: grid;
     justify-items: center;
     min-height: var(--tap);
-    padding: 0.3rem 0;
+    padding: 0.35rem 0 0.45rem;
     background: none;
-    border: 1px solid transparent;
-    border-radius: 2px;
+    border: 0;
+    border-radius: 3px 3px 0 0;
     cursor: pointer;
   }
   .days button[aria-pressed='true'] {
-    border-color: var(--snow);
     background: var(--glacier);
+    box-shadow: inset 0 -3px 0 var(--snow);
   }
   .days .wd {
     font-size: 0.75rem;
@@ -339,46 +336,40 @@
   .when {
     font-weight: 600;
   }
+  .verdict {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.9rem;
+    margin-top: 0.5rem;
+  }
   .big {
-    display: flex;
-    align-items: baseline;
-    gap: 0.45rem;
-    margin: 0.3rem 0 0.4rem;
+    display: grid;
+    justify-items: start;
   }
   .num {
-    font-size: 3rem;
+    font-size: 3.6rem;
     font-weight: 800;
     color: var(--snow);
-    line-height: 1;
+    line-height: 0.85;
+  }
+  .of {
+    font-size: 0.75rem;
+    margin-top: 0.3rem;
+  }
+  .why {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .sub {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 1.3rem 0 0.2rem;
   }
   .closed {
     color: var(--red);
     font-weight: 600;
-  }
-  .reasons {
-    margin: 0.8rem 0 0;
-    padding-left: 1.1rem;
-    font-weight: 550;
-  }
-  .breakdown {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.85rem;
-    margin-top: 0.8rem;
-  }
-  .breakdown th,
-  .breakdown td {
-    text-align: left;
-    vertical-align: top;
-    padding: 0.3rem 0.6rem 0.3rem 0;
-    border-top: 1px solid var(--hairline);
-  }
-  .breakdown th {
-    white-space: nowrap;
-  }
-  .pts {
-    font-weight: 700;
-    white-space: nowrap;
   }
   .warn {
     margin-top: 0.4rem;
@@ -390,6 +381,9 @@
   }
   .small {
     font-size: 0.82rem;
+  }
+  .score .small {
+    margin-top: 0.7rem;
   }
   .charts {
     display: grid;

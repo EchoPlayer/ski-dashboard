@@ -56,6 +56,13 @@ export function drive(minutes) {
 
 export const cm = (x) => (x == null ? '–' : `${Math.round(x)}`);
 
+/** ["21 cm fresh overnight", "light wind"] -> "21 cm fresh overnight, light wind." */
+export function sentence(parts) {
+  if (!parts?.length) return '';
+  const s = parts.join(', ');
+  return `${s[0].toUpperCase()}${s.slice(1)}.`;
+}
+
 export const FACTORS = [
   { key: 'fresh_snow', name: 'Fresh snow' },
   { key: 'snow_depth', name: 'Snow depth' },

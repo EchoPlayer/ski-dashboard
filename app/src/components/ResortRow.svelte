@@ -1,8 +1,8 @@
 <script>
   // One resort in the ranking. Tap to open everything behind its score.
-  import ScoreBar from './ScoreBar.svelte';
+  import FactorRows from './FactorRows.svelte';
   import RiskChip from './RiskChip.svelte';
-  import { FACTORS, ago, staleness, dayShort, cm, drive, clock } from '../lib/format.js';
+  import { ago, staleness, dayShort, cm, drive, clock } from '../lib/format.js';
 
   let { resort, dayIdx, rank = null, data, open = false, onToggle, fav = false, onFav, dayTag = null } = $props();
 
@@ -14,7 +14,6 @@
   const depthAge = $derived(staleness(resort.snowDepth?.top?.at, resort.snowDepth?.top?.source === 'resort' ? lim.resort_snow : lim.avalanche));
   const fcSource = $derived(data.sources.forecast);
   const bulletin = $derived(resort.massif ? data.massifs?.[resort.massif.id] : null);
-  const breakdown = $derived(FACTORS.map((f) => ({ ...f, c: s.components[f.key] })));
   const lastBulletin = $derived(resort.recent.bulletin?.days?.filter((d) => !d.forecast).at(-1) ?? null);
   const outlook = $derived(resort.days.map((d, i) => ({ d, sc: resort.scores[i], i })));
   const SOURCE_NAMES = { resort: 'resort report', 'avalanche-bulletin': 'Météo-France bulletin', model: 'weather model' };
@@ -40,7 +39,7 @@
     <span class="score">
       {#if s.score != null}
         <span class="num narrow">{s.score}</span>
-        <ScoreBar components={s.components} height={6} />
+        <span class="meter" aria-hidden="true"><span style="width: {s.score}%"></span></span>
       {:else}
         <span class="muted">–</span>
       {/if}
@@ -48,7 +47,7 @@
     <span class="figs">
       <span><span class="v"><b class="narrow">{cm(day.summit?.windows?.overnight)}</b> cm</span><small>overnight</small></span>
       <span><span class="v"><b class="narrow">{day.summit?.sunHours ?? '–'}</b> h</span><small>sun</small></span>
-      <span><span class="v"><b class="narrow">{s.components.wind?.value ?? '–'}</b></span><small>gusts km/h</small></span>
+      <span><span class="v"><b class="narrow">{s.components.wind?.value ?? '–'}</b><span class="kmh">km/h</span></span><small>gusts<span class="kmh-lbl">&nbsp;km/h</span></small></span>
       <span><span class="v"><RiskChip level={s.components.avalanche?.value} estimated={s.components.avalanche?.label?.includes('estimated')} /></span><small>avalanche</small></span>
       <span class="stale-{liftsAge}">
         <span class="v">{#if rep.liftsOpen != null}<b class="narrow">{rep.liftsOpen}</b>/{rep.liftsTotal}{:else}–{/if}</span><small>lifts</small>
@@ -60,17 +59,7 @@
     <div class="details">
       <section>
         <h3>How the score of {s.score ?? s.conditions} is made</h3>
-        <table class="breakdown">
-          <tbody>
-            {#each breakdown as { key, name, c } (key)}
-              <tr>
-                <th scope="row">{name}</th>
-                <td class="pts">{c?.points != null ? Math.round(c.points) : '–'}<span class="muted">/{c?.weight}</span></td>
-                <td class="lbl">{c?.label}</td>
-              </tr>
-            {/each}
-          </tbody>
-        </table>
+        <FactorRows components={s.components} explain />
         {#if s.crowd?.points}<p class="note muted">When comparing days, {s.crowd.points} points come off for crowds: {s.crowd.reasons.join(', ')}.</p>{/if}
         {#each s.warnings as w}<p class={['note', { alert: w.kind === 'avalanche' }]}>{w.text}</p>{/each}
       </section>
@@ -182,14 +171,12 @@
     stroke: var(--snow);
   }
   .daytag {
-    margin-left: 0.5rem;
-    padding: 0.05rem 0.35rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    vertical-align: middle;
+    margin-left: 0.45rem;
+    font-family: var(--font);
+    font-stretch: normal;
+    font-size: 0.85rem;
+    font-weight: 600;
     color: var(--snow);
-    border: 1px solid var(--snow);
-    border-radius: 2px;
   }
   .head {
     width: 100%;
@@ -209,9 +196,9 @@
   }
   .rank {
     grid-area: rank;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--muted);
-    padding-top: 0.2rem;
+    padding-top: 0.25rem;
   }
   .title {
     grid-area: title;
@@ -235,18 +222,33 @@
   }
   .num {
     display: block;
-    font-size: 1.7rem;
+    font-size: 1.8rem;
     font-weight: 800;
     color: var(--snow);
     line-height: 1;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.3rem;
+  }
+  .score .meter {
+    height: 4px;
   }
   .figs {
     grid-area: figs;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    /* Sized for the labels underneath, so the columns line up from row to row. */
+    grid-template-columns: 1.15fr 0.85fr 1.1fr 1.1fr 0.9fr;
     gap: 0.25rem;
     font-size: 0.82rem;
+  }
+  .kmh-lbl {
+    display: none;
+  }
+  @media (max-width: 380px) {
+    .kmh {
+      display: none;
+    }
+    .kmh-lbl {
+      display: inline;
+    }
   }
   .figs {
     max-width: 30rem;
@@ -264,7 +266,7 @@
   }
   .figs small {
     display: block;
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     color: var(--muted);
   }
   .details {
@@ -283,28 +285,6 @@
     border-collapse: collapse;
     width: 100%;
     font-size: 0.85rem;
-  }
-  .breakdown th {
-    text-align: left;
-    font-weight: 600;
-    white-space: nowrap;
-    padding: 0.3rem 0.6rem 0.3rem 0;
-    vertical-align: top;
-  }
-  .breakdown td {
-    padding: 0.3rem 0.6rem 0.3rem 0;
-    vertical-align: top;
-    border-top: 1px solid var(--hairline);
-  }
-  .breakdown th {
-    border-top: 1px solid var(--hairline);
-  }
-  .pts {
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  .lbl {
-    color: var(--muted);
   }
   .note {
     font-size: 0.82rem;
@@ -368,7 +348,7 @@
     color: var(--paper);
     background: var(--ink);
     padding: 0 0.9rem;
-    border-radius: 2px;
+    border-radius: 3px;
     text-decoration: none;
   }
   .links a {
@@ -376,6 +356,19 @@
     display: inline-flex;
     align-items: center;
     font-weight: 600;
+  }
+  /* Wide screens: one line per resort, figures between the name and the score. */
+  @media (min-width: 1340px) {
+    .head {
+      grid-template-columns: 1.6rem minmax(11rem, 1fr) minmax(0, 24rem) 4.6rem;
+      grid-template-areas: 'rank title figs score';
+      align-items: start;
+      min-height: 5.6rem;
+      column-gap: 1rem;
+    }
+    .figs {
+      margin-top: -0.2rem;
+    }
   }
   @media (max-width: 420px) {
     .details {

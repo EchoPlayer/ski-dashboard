@@ -50,9 +50,6 @@
 </div>
 
 <style>
-  .filters {
-    border-bottom: 1px solid var(--hairline);
-  }
   .bar {
     display: flex;
     align-items: center;
@@ -99,7 +96,7 @@
     min-height: var(--tap);
     padding: 0 0.75rem;
     border: 1px solid var(--hairline);
-    border-radius: 2px;
+    border-radius: 3px;
     cursor: pointer;
     font-size: 0.9rem;
   }
@@ -137,7 +134,7 @@
     font-weight: 400;
     padding: 0 0.5rem;
     border: 1px solid var(--hairline);
-    border-radius: 2px;
+    border-radius: 3px;
     background: var(--paper);
     color: var(--ink);
   }

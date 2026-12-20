@@ -143,7 +143,7 @@
   .legend span {
     width: 0.8rem;
     height: 0.8rem;
-    border-radius: 2px;
+    border-radius: 3px;
   }
   .map {
     height: min(70dvh, 640px);

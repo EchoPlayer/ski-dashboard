@@ -70,7 +70,7 @@
   </nav>
   {#if data}
     <a class="updated stale-{age}" href="#/status">
-      <span class="lbl">Updated </span>{ago(data.generatedAt, now)}{failing ? `, ${failing} failing` : ''}
+      <span class="lbl">Updated&nbsp;</span>{ago(data.generatedAt, now)}{failing ? `, ${failing} failing` : ''}
     </a>
   {/if}
 </header>
@@ -116,12 +116,13 @@
     padding: calc(0.5rem + env(safe-area-inset-top)) var(--gap) 0.5rem;
     background: #0b2239;
     color: #fff;
-    border-bottom: 1px solid var(--hairline);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
   }
   .brand {
     color: inherit;
     text-decoration: none;
     font-weight: 800;
+    letter-spacing: -0.01em;
     font-size: 1.2rem;
     white-space: nowrap;
   }
@@ -188,11 +189,11 @@
     min-height: var(--tap);
     margin-bottom: 1rem;
     padding: 0 1rem;
-    background: var(--ink);
-    color: var(--paper);
-    border: 0;
-    border-radius: 2px;
-    font-weight: 650;
+    background: none;
+    color: var(--ink);
+    border: 1px solid var(--hairline);
+    border-radius: 3px;
+    font-weight: 600;
     cursor: pointer;
   }
   .foot {

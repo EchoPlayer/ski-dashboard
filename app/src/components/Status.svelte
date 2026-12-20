@@ -186,7 +186,7 @@
     background: var(--ink);
     color: var(--paper);
     border: 0;
-    border-radius: 2px;
+    border-radius: 3px;
     font-weight: 650;
     cursor: pointer;
   }
