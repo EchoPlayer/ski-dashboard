@@ -9,9 +9,14 @@ const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 const ENSEMBLE_URL = 'https://ensemble-api.open-meteo.com/v1/ensemble';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// 10 variables: more than 10 counts as extra calls against the free limit.
+// Visibility is left out: ECMWF's value at a summit point reports valley fog
+// (a sea of clouds below the summit read as 100 m visibility on a sunny day).
+// Free-air wind at 850 hPa (~1500 m) and 700 hPa (~3000 m) is fetched because
+// the 10 m model wind over smoothed terrain is far too light for ridges.
 export const HOURLY_VARS = [
-  'temperature_2m', 'precipitation', 'wind_gusts_10m', 'wind_speed_10m', 'cloud_cover_low',
-  'cloud_cover_mid', 'sunshine_duration', 'visibility', 'freezing_level_height', 'snow_depth',
+  'temperature_2m', 'precipitation', 'wind_gusts_10m', 'cloud_cover_low', 'cloud_cover_mid',
+  'sunshine_duration', 'freezing_level_height', 'snow_depth', 'wind_speed_850hPa', 'wind_speed_700hPa',
 ];
 
 // Folders that publish each model's last run time (checked on 20 Dec 2026).

@@ -1,0 +1,58 @@
+name: Update ski data
+
+# Fetches every source, keeps the last good value when one fails, and saves the
+# result to the "data" branch (one commit, replaced each run, so history stays small).
+# The schedule is switched on in stage 3, together with the website deploy.
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Download everything even if unchanged
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Get the last published data
+        run: |
+          git fetch --depth=1 origin data:data 2>/dev/null && git worktree add prev data || mkdir -p prev
+          ls prev | head
+
+      - name: Fetch, combine, write
+        env:
+          METEOFRANCE_API_KEY: ${{ secrets.METEOFRANCE_API_KEY }}
+          FORCE_REFRESH: ${{ inputs.force && '1' || '0' }}
+        run: node pipeline/run.mjs out prev
+
+      - name: Report
+        if: always()
+        run: cat out/report.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Save to the data branch
+        run: |
+          cd out
+          git init -q -b data
+          git add -A
+          git -c user.name="ski-dashboard bot" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data

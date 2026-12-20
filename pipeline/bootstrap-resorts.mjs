@@ -64,7 +64,7 @@ async function main() {
   }
 
   // 4. All lifts in the area from OpenStreetMap, in tiles, with backup servers.
-  console.log('OpenStreetMap lifts…');
+  console.log('Lifts (OpenSkiData / OpenStreetMap)…');
   const lats = kept.map((c) => c.s.geo.lat);
   const lons = kept.map((c) => c.s.geo.lng);
   const [s0, w0, n0, e0] = [Math.min(...lats) - 0.1, Math.min(...lons) - 0.1, Math.max(...lats) + 0.1, Math.max(...lons) + 0.1];
@@ -72,9 +72,26 @@ async function main() {
   for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
     tiles.push([s0 + ((n0 - s0) * i) / 3, w0 + ((e0 - w0) * j) / 3, s0 + ((n0 - s0) * (i + 1)) / 3, w0 + ((e0 - w0) * (j + 1)) / 3].map((x) => x.toFixed(4)).join(','));
   }
-  const seen = new Set();
   let ways = [];
   try {
+    // OpenSkiData (OpenStreetMap lifts, pre-processed by OpenSkiMap; ODbL). One file,
+    // automated downloads allowed once a day, which is all this one-off job needs.
+    const gj = await getJson('https://tiles.openskimap.org/geojson/lifts.geojson', { timeoutMs: 600_000, retries: 2 });
+    const inBox = ([lon, lat]) => lat >= s0 && lat <= n0 && lon >= w0 && lon <= e0;
+    ways = gj.features
+      .filter((f) => f.geometry?.type === 'LineString' && f.geometry.coordinates.length >= 2 && inBox(f.geometry.coordinates[0]))
+      .map((f) => ({
+        type: 'way',
+        tags: { aerialway: String(f.properties?.liftType || ''), name: f.properties?.name || null },
+        geometry: f.geometry.coordinates.map(([lon, lat]) => ({ lat, lon })),
+      }))
+      .filter((w) => LIFT_TYPES.has(w.tags.aerialway));
+    console.log(`  ${ways.length} lifts from OpenSkiData`);
+    if (!ways.length) throw new Error('no lifts in the area');
+  } catch (err) {
+    console.log(`  OpenSkiData unavailable (${String(err.message).slice(0, 80)}); trying Overpass`);
+    const seen = new Set();
+    ways = [];
     for (const [t, bbox] of tiles.entries()) {
       const els = await overpass(`[out:json][timeout:180];way["aerialway"](${bbox});out geom;`);
       for (const e of els) {
@@ -86,20 +103,6 @@ async function main() {
       console.log(`  tile ${t + 1}/9: ${ways.length} lifts so far`);
       await sleep(2000);
     }
-  } catch (err) {
-    // Same OpenStreetMap data, pre-processed by OpenSkiMap and served as one file.
-    console.log(`  Overpass unavailable (${String(err.message).slice(0, 80)}); using OpenSkiMap lifts.geojson`);
-    const gj = await getJson('https://tiles.skimap.org/geojson/lifts.geojson', { timeoutMs: 600_000, retries: 2 });
-    const inBox = ([lon, lat]) => lat >= s0 && lat <= n0 && lon >= w0 && lon <= e0;
-    ways = gj.features
-      .filter((f) => f.geometry?.type === 'LineString' && f.geometry.coordinates.length >= 2 && inBox(f.geometry.coordinates[0]))
-      .map((f) => ({
-        type: 'way',
-        tags: { aerialway: String(f.properties?.liftType || 'chair_lift'), name: f.properties?.name || null },
-        geometry: f.geometry.coordinates.map(([lon, lat]) => ({ lat, lon })),
-      }))
-      .filter((w) => LIFT_TYPES.has(w.tags.aerialway));
-    console.log(`  ${ways.length} lifts from OpenSkiMap`);
   }
 
   // 5. Lift end points, each given to the nearest resort centre within the radius.
