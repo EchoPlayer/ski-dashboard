@@ -1,7 +1,26 @@
 <script>
   // Data health: every source, when it last worked, and when the Météo-France key expires.
   import { ago, staleness, dayShort, clock } from '../lib/format.js';
+  import { prefs } from '../lib/prefs.svelte.js';
   let { data } = $props();
+
+  // Where to edit the alert settings: the repository this site is published from.
+  const repoUrl = (() => {
+    const host = location.hostname;
+    if (host.endsWith('.github.io')) return `https://github.com/${host.replace('.github.io', '')}/${location.pathname.split('/')[1]}`;
+    return 'https://github.com/EchoPlayer/ski-dashboard';
+  })();
+  const al = $derived(data.alerts || {});
+  const favYaml = $derived(`follow:\n${prefs.favourites.map((id) => `  - ${id}`).join('\n')}\n`);
+  let copied = $state('');
+  async function copyFavourites() {
+    try {
+      await navigator.clipboard.writeText(favYaml);
+      copied = 'Copied. Paste it over the follow: list in alerts.yaml.';
+    } catch {
+      copied = 'Copying is blocked here: select the text below and copy it.';
+    }
+  }
 
   const NAMES = {
     forecast: ['Weather forecast', 'Open-Meteo: Météo-France AROME/ARPEGE, ECMWF, ICON'],
@@ -48,6 +67,34 @@
       </li>
     {/each}
   </ul>
+
+  <h2>Phone alerts</h2>
+  {#if !al.configured}
+    <p class="stale-amber">Not sending yet: the NTFY_TOPIC secret is not set in the GitHub repository.</p>
+  {/if}
+  {#if al.error}<p class="stale-red">Last attempt to send failed: {al.error}</p>{/if}
+  <p>Following: {(al.follow || []).map((f) => f.name).join(', ') || 'no resort'}.</p>
+  {#if al.thresholds}
+    <p class="muted small">
+      Alerts when {al.thresholds.fresh_snow_24h_cm} cm or more fell in 24 h, {al.thresholds.forecast_overnight_cm} cm or more is forecast overnight, or a day's score
+      rises by {al.thresholds.score_jump} or more to at least {al.thresholds.score_jump_min_score}. Nothing between {al.quietHours?.[0]} and {al.quietHours?.[1]}.
+    </p>
+  {/if}
+  {#if al.held}<p class="muted small">{al.held} alert{al.held > 1 ? 's' : ''} waiting for the next update.</p>{/if}
+  <div class="actions">
+    <button type="button" onclick={copyFavourites} disabled={!prefs.favourites.length}>Copy my favourites for alerts</button>
+    <a href="{repoUrl}/edit/main/config/alerts.yaml" target="_blank" rel="noopener">Edit alerts.yaml on GitHub</a>
+  </div>
+  {#if !prefs.favourites.length}<p class="muted small">Star resorts in the list to use them here.</p>{/if}
+  {#if copied}<p class="small">{copied}</p><pre>{favYaml}</pre>{/if}
+  {#if al.recent?.length}
+    <h3>Recent alerts</h3>
+    <ul class="recent">
+      {#each al.recent as a (a.at + a.title)}
+        <li><span class="muted small">{ago(a.at)}</span> <b>{a.title}</b><span class="msg">{a.message}</span></li>
+      {/each}
+    </ul>
+  {/if}
 
   <h2>Météo-France key</h2>
   {#if keyDays == null}
@@ -121,5 +168,57 @@
   }
   .credits {
     padding-left: 1.1rem;
+  }
+  h3 {
+    font-size: 0.95rem;
+    margin-top: 1rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    margin-top: 0.6rem;
+  }
+  .actions button {
+    min-height: var(--tap);
+    padding: 0 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: 0;
+    border-radius: 2px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .actions button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .actions a {
+    min-height: var(--tap);
+    display: inline-flex;
+    align-items: center;
+    font-weight: 650;
+  }
+  pre {
+    background: var(--glacier);
+    padding: 0.6rem;
+    font-size: 0.85rem;
+    overflow-x: auto;
+  }
+  .recent {
+    list-style: none;
+    padding: 0;
+    margin: 0.4rem 0 0;
+  }
+  .recent li {
+    padding: 0.4rem 0;
+    border-top: 1px solid var(--hairline);
+    display: grid;
+    gap: 0.1rem;
+  }
+  .msg {
+    font-size: 0.85rem;
+    white-space: pre-line;
   }
 </style>

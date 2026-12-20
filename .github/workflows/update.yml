@@ -34,6 +34,10 @@ on:
         description: Retry number (set automatically)
         type: number
         default: 0
+      test_alert:
+        description: Send a test notification to the phone
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -69,7 +73,9 @@ jobs:
       - name: Fetch, combine, score
         env:
           METEOFRANCE_API_KEY: ${{ secrets.METEOFRANCE_API_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           FORCE_REFRESH: ${{ inputs.force && '1' || '0' }}
+          TEST_ALERT: ${{ inputs.test_alert && '1' || '0' }}
         run: node pipeline/run.mjs out prev
 
       - name: Report
@@ -96,6 +102,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
+
+      - name: Tell the phone if this update crashed
+        if: failure()
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          [ -n "$NTFY_TOPIC" ] || exit 0
+          curl -s -o /dev/null \
+            -H "Title: Ski dashboard: update failed" -H "Tags: warning" \
+            -H "Click: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            -d "A data update failed. The last good data stays online. Tap to see what happened." \
+            "https://ntfy.sh/$NTFY_TOPIC"
 
       - name: Start again on another runner if Open-Meteo failed on this one
         if: hashFiles('retry.txt') != '' && (inputs.retry || 0) < 2

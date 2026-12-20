@@ -18,6 +18,8 @@ import { blendPoint, ensembleDaily, packBlend } from './process/weather.mjs';
 import { buildResorts, massifsByDate } from './process/merge.mjs';
 import { writeReport } from './report.mjs';
 import { scoreAll } from './scoring/score.mjs';
+import { runAlerts } from './alerts.mjs';
+import { loadYaml } from './lib/config.mjs';
 
 const OUT = process.argv[2] || 'out';
 const PREV = process.argv[3] || 'prev';
@@ -218,6 +220,17 @@ async function main() {
       'Map and lift data: © OpenStreetMap contributors (ODbL), OpenSkiData / OpenSkiMap.org',
     ],
   };
+  // 10. Phone alerts (never blocks publishing).
+  const alertsCfg = await loadYaml('config/alerts.yaml').catch(() => ({ follow: [] }));
+  const repo = process.env.GITHUB_REPOSITORY || 'EchoPlayer/ski-dashboard';
+  const siteUrl = process.env.SITE_URL || `https://${repo.split('/')[0].toLowerCase()}.github.io/${repo.split('/')[1]}/`;
+  const prevAlertState = (await readJson(path.join(PREV, 'alerts-state.json'))) || {};
+  const { state: alertState, summary: alertSummary } = OFFLINE
+    ? { state: prevAlertState, summary: { configured: false, follow: alertsCfg.follow || [], recent: prevAlertState.log || [], offline: true } }
+    : await runAlerts({ latest, state: prevAlertState, cfg: alertsCfg, topic: process.env.NTFY_TOPIC || '', siteUrl, test: process.env.TEST_ALERT === '1' });
+  latest.alerts = alertSummary;
+  await writeFile(path.join(OUT, 'alerts-state.json'), JSON.stringify(alertState));
+
   await writeFile(path.join(OUT, 'latest.json'), JSON.stringify(latest));
   await writeFile(
     path.join(OUT, 'cache.json'),

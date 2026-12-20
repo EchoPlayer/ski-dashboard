@@ -1,0 +1,27 @@
+# Phone alerts (ntfy). Edit on github.com; the next scheduled run uses it.
+# The topic name is NOT here (this repository is public): it is the NTFY_TOPIC secret.
+
+# Resorts you follow, by id (the id is in the resort page address: #/resort/<id>).
+# The app's Data status page has a button that copies your favourites in this format.
+follow:
+  - la-clusaz
+  - le-grand-bornand
+  - flaine
+  - chamonix-grands-montets
+
+# When to alert (each one at most once per resort and day):
+fresh_snow_24h_cm: 20        # snow that fell at the summit in the last 24 hours
+forecast_overnight_cm: 20    # snow forecast for the night before tomorrow or the day after
+score_jump: 15               # a day's score rose by this much in about 24 hours…
+score_jump_min_score: 60     # …and is now at least this
+score_jump_days: [1, 2]      # which days to watch: 1 = tomorrow, 2 = the day after
+
+# No notifications between these times (Paris). Alerts wait for the next run after.
+quiet_hours: ['22:00', '06:30']
+
+# Data problems worth knowing about.
+health:
+  key_expiry_warning_days: 30     # Météo-France key expiring soon
+  forecast_stale_hours: 12        # forecast downloads failing for this long
+
+ntfy_server: https://ntfy.sh
