@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update-data
+  group: ski-data-job
   cancel-in-progress: false
 
 jobs:

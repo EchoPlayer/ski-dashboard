@@ -83,10 +83,11 @@ async function main() {
       .map((f) => ({
         type: 'way',
         tags: { aerialway: String(f.properties?.liftType || ''), name: f.properties?.name || null },
-        geometry: f.geometry.coordinates.map(([lon, lat]) => ({ lat, lon })),
+        // OpenSkiData coordinates may carry the altitude as a third value.
+        geometry: f.geometry.coordinates.map(([lon, lat, ele]) => ({ lat, lon, ele: Number.isFinite(ele) ? ele : undefined })),
       }))
       .filter((w) => LIFT_TYPES.has(w.tags.aerialway));
-    console.log(`  ${ways.length} lifts from OpenSkiData`);
+    console.log(`  ${ways.length} lifts from OpenSkiData; sample coordinate: ${JSON.stringify(gj.features.find((f) => f.geometry?.type === 'LineString')?.geometry.coordinates[0])}`);
     if (!ways.length) throw new Error('no lifts in the area');
   } catch (err) {
     console.log(`  OpenSkiData unavailable (${String(err.message).slice(0, 80)}); trying Overpass`);
@@ -114,14 +115,17 @@ async function main() {
         const d = haversineKm(p.lat, p.lon, c.s.geo.lat, c.s.geo.lng);
         if (d <= ASSIGN_RADIUS_KM && (!best || d < best.d)) best = { c, d };
       }
-      endpoints.push({ lat: p.lat, lon: p.lon, resort: best?.c.s.id ?? null, lift: w.tags.name || w.tags.aerialway, type: w.tags.aerialway });
+      // Only lift ends near one of our resorts are needed.
+      if (!best && !kept.some((c) => haversineKm(p.lat, p.lon, c.s.geo.lat, c.s.geo.lng) <= ASSIGN_RADIUS_KM)) continue;
+      endpoints.push({ lat: p.lat, lon: p.lon, alt: p.ele, resort: best?.c.s.id ?? null, lift: w.tags.name || w.tags.aerialway, type: w.tags.aerialway });
     }
   }
 
   // 6. Terrain altitude of every end point (Open-Meteo elevation API, 100 per call).
-  console.log(`Altitudes for ${endpoints.length} lift ends…`);
-  for (let i = 0; i < endpoints.length; i += 100) {
-    const chunk = endpoints.slice(i, i + 100);
+  const missing = endpoints.filter((e) => !Number.isFinite(e.alt));
+  console.log(`Altitudes: ${endpoints.length - missing.length} lift ends already have one, ${missing.length} to look up…`);
+  for (let i = 0; i < missing.length; i += 100) {
+    const chunk = missing.slice(i, i + 100);
     const j = await getJson(`https://api.open-meteo.com/v1/elevation?latitude=${chunk.map((e) => e.lat.toFixed(5)).join(',')}&longitude=${chunk.map((e) => e.lon.toFixed(5)).join(',')}`);
     chunk.forEach((e, k) => (e.alt = j.elevation[k]));
     await sleep(300);
