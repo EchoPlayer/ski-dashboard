@@ -1,0 +1,4898 @@
+{
+  "ranAt": "2026-12-20T18:40:40.722Z",
+  "results": [
+    {
+      "name": "om_model_best_match",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Csnow_depth%2Cfreezing_level_height%2Cwind_speed_10m%2Cwind_gusts_10m%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Csunshine_duration%2Cvisibility%2Cweather_code&models=best_match&past_days=2&forecast_days=8&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 281,
+      "bytes": 21453,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "598.6",
+        "date": "Sun, 20 Dec 2026 18:39:33 GMT"
+      },
+      "file": "om_model_best_match.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 45.89013,
+        "longitude": 6.446502,
+        "generationtime_ms": 2.206087112426758,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "snowfall": "cm",
+          "snow_depth": "m",
+          "freezing_level_height": "m",
+          "wind_speed_10m": "km/h",
+          "wind_gusts_10m": "km/h",
+          "cloud_cover": "%",
+          "cloud_cover_low": "%",
+          "cloud_cover_mid": "%",
+          "sunshine_duration": "s",
+          "visibility": "m",
+          "weather_code": "wmo code"
+        },
+        "hourly": {
+          "time": "[240 × string; non-null 240; e.g. \"2026-12-18T00:00\"]",
+          "temperature_2m": "[240 × number; non-null 240; e.g. -0.7]",
+          "precipitation": "[240 × number; non-null 240; e.g. 0]",
+          "rain": "[240 × number; non-null 240; e.g. 0]",
+          "snowfall": "[240 × number; non-null 240; e.g. 0]",
+          "snow_depth": "[240 × number; non-null 240; e.g. 0.23]",
+          "freezing_level_height": "[240 × number; non-null 240; e.g. 2320]",
+          "wind_speed_10m": "[240 × number; non-null 240; e.g. 21.3]",
+          "wind_gusts_10m": "[240 × number; non-null 240; e.g. 34.2]",
+          "cloud_cover": "[240 × number; non-null 240; e.g. 100]",
+          "cloud_cover_low": "[240 × number; non-null 240; e.g. 0]",
+          "cloud_cover_mid": "[240 × number; non-null 240; e.g. 100]",
+          "sunshine_duration": "[240 × number; non-null 240; e.g. 0]",
+          "visibility": "[240 × number; non-null 240; e.g. 70800]",
+          "weather_code": "[240 × number; non-null 240; e.g. 3]"
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 2400,
+          "lat": 45.89013,
+          "lon": 6.446502,
+          "firstTime": "2026-12-18T00:00",
+          "lastTime": "2026-12-27T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": -1168.8
+            },
+            "precipitation": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 66.54
+            },
+            "rain": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 12.56
+            },
+            "snowfall": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 36.65
+            },
+            "snow_depth": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 95.82
+            },
+            "freezing_level_height": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 489860
+            },
+            "wind_speed_10m": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 1958.8
+            },
+            "wind_gusts_10m": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 6270.6
+            },
+            "cloud_cover": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 18202
+            },
+            "cloud_cover_low": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 12712
+            },
+            "cloud_cover_mid": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 12589
+            },
+            "sunshine_duration": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 123917.96
+            },
+            "visibility": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 4399240
+            },
+            "weather_code": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 7189
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_model_meteofrance_seamless",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Csnow_depth%2Cfreezing_level_height%2Cwind_speed_10m%2Cwind_gusts_10m%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Csunshine_duration%2Cvisibility%2Cweather_code&models=meteofrance_seamless&past_days=2&forecast_days=8&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 166,
+      "bytes": 20819,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "597.2",
+        "date": "Sun, 20 Dec 2026 18:39:33 GMT"
+      },
+      "file": "om_model_meteofrance_seamless.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 45.89,
+        "longitude": 6.41,
+        "generationtime_ms": 112.11681365966797,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "snowfall": "cm",
+          "snow_depth": "undefined",
+          "freezing_level_height": "undefined",
+          "wind_speed_10m": "km/h",
+          "wind_gusts_10m": "km/h",
+          "cloud_cover": "%",
+          "cloud_cover_low": "%",
+          "cloud_cover_mid": "%",
+          "sunshine_duration": "s",
+          "visibility": "undefined",
+          "weather_code": "wmo code"
+        },
+        "hourly": {
+          "time": "[240 × string; non-null 240; e.g. \"2026-12-18T00:00\"]",
+          "temperature_2m": "[240 × number; non-null 164; e.g. -3.2]",
+          "precipitation": "[240 × number; non-null 164; e.g. 0]",
+          "rain": "[240 × number; non-null 164; e.g. 0]",
+          "snowfall": "[240 × number; non-null 164; e.g. 0]",
+          "snow_depth": "[240 × object; non-null 0; e.g. null]",
+          "freezing_level_height": "[240 × object; non-null 0; e.g. null]",
+          "wind_speed_10m": "[240 × number; non-null 164; e.g. 18.4]",
+          "wind_gusts_10m": "[240 × number; non-null 164; e.g. 21.6]",
+          "cloud_cover": "[240 × number; non-null 164; e.g. 100]",
+          "cloud_cover_low": "[240 × number; non-null 164; e.g. 0]",
+          "cloud_cover_mid": "[240 × number; non-null 164; e.g. 100]",
+          "sunshine_duration": "[240 × number; non-null 164; e.g. 0]",
+          "visibility": "[240 × object; non-null 0; e.g. null]",
+          "weather_code": "[240 × number; non-null 164; e.g. 3]"
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 2400,
+          "lat": 45.89,
+          "lon": 6.41,
+          "firstTime": "2026-12-18T00:00",
+          "lastTime": "2026-12-27T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": -1086.9
+            },
+            "precipitation": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 68.4
+            },
+            "rain": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 38.18
+            },
+            "snowfall": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 22.32
+            },
+            "snow_depth": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "freezing_level_height": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "wind_speed_10m": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 1168
+            },
+            "wind_gusts_10m": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 2956.4
+            },
+            "cloud_cover": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 13903
+            },
+            "cloud_cover_low": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 8610
+            },
+            "cloud_cover_mid": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 8066
+            },
+            "sunshine_duration": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 111015.49
+            },
+            "visibility": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "weather_code": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 4831
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_model_meteofrance_arome_france_hd",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Csnow_depth%2Cfreezing_level_height%2Cwind_speed_10m%2Cwind_gusts_10m%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Csunshine_duration%2Cvisibility%2Cweather_code&models=meteofrance_arome_france_hd&past_days=2&forecast_days=8&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 52,
+      "bytes": 21702,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "595.8",
+        "date": "Sun, 20 Dec 2026 18:39:33 GMT"
+      },
+      "file": "om_model_meteofrance_arome_france_hd.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 45.89,
+        "longitude": 6.41,
+        "generationtime_ms": 0.16748905181884766,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "snowfall": "cm",
+          "snow_depth": "undefined",
+          "freezing_level_height": "undefined",
+          "wind_speed_10m": "km/h",
+          "wind_gusts_10m": "km/h",
+          "cloud_cover": "%",
+          "cloud_cover_low": "%",
+          "cloud_cover_mid": "%",
+          "sunshine_duration": "s",
+          "visibility": "undefined",
+          "weather_code": "wmo code"
+        },
+        "hourly": {
+          "time": "[240 × string; non-null 240; e.g. \"2026-12-18T00:00\"]",
+          "temperature_2m": "[240 × number; non-null 113; e.g. -2.8]",
+          "precipitation": "[240 × number; non-null 113; e.g. 0]",
+          "rain": "[240 × object; non-null 0; e.g. null]",
+          "snowfall": "[240 × object; non-null 0; e.g. null]",
+          "snow_depth": "[240 × object; non-null 0; e.g. null]",
+          "freezing_level_height": "[240 × object; non-null 0; e.g. null]",
+          "wind_speed_10m": "[240 × number; non-null 113; e.g. 7.1]",
+          "wind_gusts_10m": "[240 × number; non-null 113; e.g. 18.7]",
+          "cloud_cover": "[240 × object; non-null 0; e.g. null]",
+          "cloud_cover_low": "[240 × number; non-null 113; e.g. 1]",
+          "cloud_cover_mid": "[240 × number; non-null 113; e.g. 100]",
+          "sunshine_duration": "[240 × object; non-null 0; e.g. null]",
+          "visibility": "[240 × object; non-null 0; e.g. null]",
+          "weather_code": "[240 × object; non-null 0; e.g. null]"
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 2400,
+          "lat": 45.89,
+          "lon": 6.41,
+          "firstTime": "2026-12-18T00:00",
+          "lastTime": "2026-12-27T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": -646.1
+            },
+            "precipitation": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 61.4
+            },
+            "rain": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "snowfall": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "snow_depth": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "freezing_level_height": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "wind_speed_10m": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 779.9
+            },
+            "wind_gusts_10m": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 2245.6
+            },
+            "cloud_cover": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "cloud_cover_low": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 7795
+            },
+            "cloud_cover_mid": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 9276
+            },
+            "sunshine_duration": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "visibility": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "weather_code": {
+              "nonNull": "0/240",
+              "lastTime": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_model_meteofrance_arome_france",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Csnow_depth%2Cfreezing_level_height%2Cwind_speed_10m%2Cwind_gusts_10m%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Csunshine_duration%2Cvisibility%2Cweather_code&models=meteofrance_arome_france&past_days=2&forecast_days=8&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 51,
+      "bytes": 21386,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "594.4",
+        "date": "Sun, 20 Dec 2026 18:39:34 GMT"
+      },
+      "file": "om_model_meteofrance_arome_france.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 45.875,
+        "longitude": 6.450001,
+        "generationtime_ms": 0.2224445343017578,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "snowfall": "cm",
+          "snow_depth": "undefined",
+          "freezing_level_height": "undefined",
+          "wind_speed_10m": "km/h",
+          "wind_gusts_10m": "km/h",
+          "cloud_cover": "%",
+          "cloud_cover_low": "%",
+          "cloud_cover_mid": "%",
+          "sunshine_duration": "s",
+          "visibility": "undefined",
+          "weather_code": "wmo code"
+        },
+        "hourly": {
+          "time": "[240 × string; non-null 240; e.g. \"2026-12-18T00:00\"]",
+          "temperature_2m": "[240 × number; non-null 113; e.g. -1.5]",
+          "precipitation": "[240 × number; non-null 113; e.g. 0]",
+          "rain": "[240 × number; non-null 113; e.g. 0]",
+          "snowfall": "[240 × number; non-null 113; e.g. 0]",
+          "snow_depth": "[240 × object; non-null 0; e.g. null]",
+          "freezing_level_height": "[240 × object; non-null 0; e.g. null]",
+          "wind_speed_10m": "[240 × number; non-null 113; e.g. 17.7]",
+          "wind_gusts_10m": "[240 × number; non-null 113; e.g. 38.9]",
+          "cloud_cover": "[240 × number; non-null 113; e.g. 100]",
+          "cloud_cover_low": "[240 × number; non-null 113; e.g. 0]",
+          "cloud_cover_mid": "[240 × number; non-null 113; e.g. 100]",
+          "sunshine_duration": "[240 × number; non-null 113; e.g. 0]",
+          "visibility": "[240 × object; non-null 0; e.g. null]",
+          "weather_code": "[240 × number; non-null 113; e.g. 3]"
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 2400,
+          "lat": 45.875,
+          "lon": 6.450001,
+          "firstTime": "2026-12-18T00:00",
+          "lastTime": "2026-12-27T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": -594.9
+            },
+            "precipitation": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 64.7
+            },
+            "rain": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 24.8
+            },
+            "snowfall": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 27.93
+            },
+            "snow_depth": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "freezing_level_height": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "wind_speed_10m": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 1045.6
+            },
+            "wind_gusts_10m": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 2636
+            },
+            "cloud_cover": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 10469
+            },
+            "cloud_cover_low": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 7739
+            },
+            "cloud_cover_mid": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 8567
+            },
+            "sunshine_duration": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 62184.24
+            },
+            "visibility": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "weather_code": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 4457
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_model_meteofrance_arpege_europe",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Csnow_depth%2Cfreezing_level_height%2Cwind_speed_10m%2Cwind_gusts_10m%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Csunshine_duration%2Cvisibility%2Cweather_code&models=meteofrance_arpege_europe&past_days=2&forecast_days=8&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 51,
+      "bytes": 20734,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "593.0",
+        "date": "Sun, 20 Dec 2026 18:39:34 GMT"
+      },
+      "file": "om_model_meteofrance_arpege_europe.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 45.9,
+        "longitude": 6.5,
+        "generationtime_ms": 0.2288818359375,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "snowfall": "cm",
+          "snow_depth": "undefined",
+          "freezing_level_height": "undefined",
+          "wind_speed_10m": "km/h",
+          "wind_gusts_10m": "km/h",
+          "cloud_cover": "%",
+          "cloud_cover_low": "%",
+          "cloud_cover_mid": "%",
+          "sunshine_duration": "s",
+          "visibility": "undefined",
+          "weather_code": "wmo code"
+        },
+        "hourly": {
+          "time": "[240 × string; non-null 240; e.g. \"2026-12-18T00:00\"]",
+          "temperature_2m": "[240 × number; non-null 164; e.g. -3.9]",
+          "precipitation": "[240 × number; non-null 164; e.g. 0]",
+          "rain": "[240 × number; non-null 164; e.g. 0]",
+          "snowfall": "[240 × number; non-null 164; e.g. 0]",
+          "snow_depth": "[240 × object; non-null 0; e.g. null]",
+          "freezing_level_height": "[240 × object; non-null 0; e.g. null]",
+          "wind_speed_10m": "[240 × number; non-null 164; e.g. 7.2]",
+          "wind_gusts_10m": "[240 × number; non-null 164; e.g. 28.4]",
+          "cloud_cover": "[240 × number; non-null 164; e.g. 100]",
+          "cloud_cover_low": "[240 × number; non-null 164; e.g. 4]",
+          "cloud_cover_mid": "[240 × number; non-null 164; e.g. 100]",
+          "sunshine_duration": "[240 × number; non-null 164; e.g. 0]",
+          "visibility": "[240 × object; non-null 0; e.g. null]",
+          "weather_code": "[240 × number; non-null 164; e.g. 3]"
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 2400,
+          "lat": 45.9,
+          "lon": 6.5,
+          "firstTime": "2026-12-18T00:00",
+          "lastTime": "2026-12-27T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": -1149.6
+            },
+            "precipitation": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 51.7
+            },
+            "rain": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 3.7
+            },
+            "snowfall": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 33.6
+            },
+            "snow_depth": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "freezing_level_height": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "wind_speed_10m": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 835.9
+            },
+            "wind_gusts_10m": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 3341.8
+            },
+            "cloud_cover": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 13363
+            },
+            "cloud_cover_low": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 7968
+            },
+            "cloud_cover_mid": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 9028
+            },
+            "sunshine_duration": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 99496.76
+            },
+            "visibility": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "weather_code": {
+              "nonNull": "164/240",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 5576
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_model_ecmwf_ifs025",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Csnow_depth%2Cfreezing_level_height%2Cwind_speed_10m%2Cwind_gusts_10m%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Csunshine_duration%2Cvisibility%2Cweather_code&models=ecmwf_ifs025&past_days=2&forecast_days=8&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 51,
+      "bytes": 20030,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "591.6",
+        "date": "Sun, 20 Dec 2026 18:39:34 GMT"
+      },
+      "file": "om_model_ecmwf_ifs025.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 46,
+        "longitude": 6.5,
+        "generationtime_ms": 0.25832653045654297,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "snowfall": "cm",
+          "snow_depth": "m",
+          "freezing_level_height": "undefined",
+          "wind_speed_10m": "km/h",
+          "wind_gusts_10m": "km/h",
+          "cloud_cover": "%",
+          "cloud_cover_low": "%",
+          "cloud_cover_mid": "%",
+          "sunshine_duration": "s",
+          "visibility": "undefined",
+          "weather_code": "wmo code"
+        },
+        "hourly": {
+          "time": "[240 × string; non-null 240; e.g. \"2026-12-18T00:00\"]",
+          "temperature_2m": "[240 × number; non-null 240; e.g. -7.3]",
+          "precipitation": "[240 × number; non-null 240; e.g. 0]",
+          "rain": "[240 × number; non-null 240; e.g. 0]",
+          "snowfall": "[240 × number; non-null 240; e.g. 0]",
+          "snow_depth": "[240 × number; non-null 240; e.g. 0.21]",
+          "freezing_level_height": "[240 × object; non-null 0; e.g. null]",
+          "wind_speed_10m": "[240 × number; non-null 240; e.g. 1.1]",
+          "wind_gusts_10m": "[240 × number; non-null 240; e.g. 23]",
+          "cloud_cover": "[240 × number; non-null 240; e.g. 99]",
+          "cloud_cover_low": "[240 × number; non-null 240; e.g. 0]",
+          "cloud_cover_mid": "[240 × number; non-null 240; e.g. 92]",
+          "sunshine_duration": "[240 × number; non-null 240; e.g. 0]",
+          "visibility": "[240 × object; non-null 0; e.g. null]",
+          "weather_code": "[240 × number; non-null 240; e.g. 3]"
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 2400,
+          "lat": 46,
+          "lon": 6.5,
+          "firstTime": "2026-12-18T00:00",
+          "lastTime": "2026-12-27T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": -2009.5
+            },
+            "precipitation": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 61.26
+            },
+            "rain": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 18.57
+            },
+            "snowfall": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 29.96
+            },
+            "snow_depth": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 75.07
+            },
+            "freezing_level_height": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "wind_speed_10m": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 739
+            },
+            "wind_gusts_10m": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 4979.2
+            },
+            "cloud_cover": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 19726
+            },
+            "cloud_cover_low": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 12911
+            },
+            "cloud_cover_mid": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 11299
+            },
+            "sunshine_duration": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 155992.94
+            },
+            "visibility": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "weather_code": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 7521
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_model_ecmwf_ifs",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Csnow_depth%2Cfreezing_level_height%2Cwind_speed_10m%2Cwind_gusts_10m%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Csunshine_duration%2Cvisibility%2Cweather_code&models=ecmwf_ifs&past_days=2&forecast_days=8&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 51,
+      "bytes": 20892,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "590.2",
+        "date": "Sun, 20 Dec 2026 18:39:35 GMT"
+      },
+      "file": "om_model_ecmwf_ifs.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 45.940243,
+        "longitude": 6.418383,
+        "generationtime_ms": 0.2614259719848633,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "snowfall": "cm",
+          "snow_depth": "m",
+          "freezing_level_height": "undefined",
+          "wind_speed_10m": "km/h",
+          "wind_gusts_10m": "km/h",
+          "cloud_cover": "%",
+          "cloud_cover_low": "%",
+          "cloud_cover_mid": "%",
+          "sunshine_duration": "s",
+          "visibility": "m",
+          "weather_code": "wmo code"
+        },
+        "hourly": {
+          "time": "[240 × string; non-null 240; e.g. \"2026-12-18T00:00\"]",
+          "temperature_2m": "[240 × number; non-null 240; e.g. -7.6]",
+          "precipitation": "[240 × number; non-null 240; e.g. 0]",
+          "rain": "[240 × number; non-null 240; e.g. 0]",
+          "snowfall": "[240 × number; non-null 240; e.g. 0]",
+          "snow_depth": "[240 × number; non-null 240; e.g. 0.74]",
+          "freezing_level_height": "[240 × object; non-null 0; e.g. null]",
+          "wind_speed_10m": "[240 × number; non-null 240; e.g. 2.5]",
+          "wind_gusts_10m": "[240 × number; non-null 240; e.g. 16.6]",
+          "cloud_cover": "[240 × number; non-null 240; e.g. 99]",
+          "cloud_cover_low": "[240 × number; non-null 240; e.g. 9]",
+          "cloud_cover_mid": "[240 × number; non-null 240; e.g. 91]",
+          "sunshine_duration": "[240 × number; non-null 240; e.g. 0]",
+          "visibility": "[240 × number; non-null 240; e.g. 70800]",
+          "weather_code": "[240 × number; non-null 240; e.g. 3]"
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 2400,
+          "lat": 45.940243,
+          "lon": 6.418383,
+          "firstTime": "2026-12-18T00:00",
+          "lastTime": "2026-12-27T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": -1819.2
+            },
+            "precipitation": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 60.6
+            },
+            "rain": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 3.1
+            },
+            "snowfall": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 38.36
+            },
+            "snow_depth": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 218.61
+            },
+            "freezing_level_height": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "wind_speed_10m": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 759.8
+            },
+            "wind_gusts_10m": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 4505.8
+            },
+            "cloud_cover": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 20444
+            },
+            "cloud_cover_low": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 14841
+            },
+            "cloud_cover_mid": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 10336
+            },
+            "sunshine_duration": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 161742.76
+            },
+            "visibility": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 4399240
+            },
+            "weather_code": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 9642
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_model_ecmwf_aifs025_single",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Csnow_depth%2Cfreezing_level_height%2Cwind_speed_10m%2Cwind_gusts_10m%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Csunshine_duration%2Cvisibility%2Cweather_code&models=ecmwf_aifs025_single&past_days=2&forecast_days=8&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 51,
+      "bytes": 20103,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "588.8",
+        "date": "Sun, 20 Dec 2026 18:39:35 GMT"
+      },
+      "file": "om_model_ecmwf_aifs025_single.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 46,
+        "longitude": 6.5,
+        "generationtime_ms": 0.2503395080566406,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "snowfall": "cm",
+          "snow_depth": "undefined",
+          "freezing_level_height": "undefined",
+          "wind_speed_10m": "km/h",
+          "wind_gusts_10m": "undefined",
+          "cloud_cover": "%",
+          "cloud_cover_low": "%",
+          "cloud_cover_mid": "%",
+          "sunshine_duration": "s",
+          "visibility": "undefined",
+          "weather_code": "wmo code"
+        },
+        "hourly": {
+          "time": "[240 × string; non-null 240; e.g. \"2026-12-18T00:00\"]",
+          "temperature_2m": "[240 × number; non-null 240; e.g. -4.5]",
+          "precipitation": "[240 × number; non-null 240; e.g. 0.07]",
+          "rain": "[240 × number; non-null 240; e.g. 0.03]",
+          "snowfall": "[240 × number; non-null 240; e.g. 0.01]",
+          "snow_depth": "[240 × object; non-null 0; e.g. null]",
+          "freezing_level_height": "[240 × object; non-null 0; e.g. null]",
+          "wind_speed_10m": "[240 × number; non-null 240; e.g. 1.8]",
+          "wind_gusts_10m": "[240 × object; non-null 0; e.g. null]",
+          "cloud_cover": "[240 × number; non-null 240; e.g. 100]",
+          "cloud_cover_low": "[240 × number; non-null 240; e.g. 3]",
+          "cloud_cover_mid": "[240 × number; non-null 240; e.g. 94]",
+          "sunshine_duration": "[240 × number; non-null 240; e.g. 0]",
+          "visibility": "[240 × object; non-null 0; e.g. null]",
+          "weather_code": "[240 × number; non-null 240; e.g. 85]"
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 2400,
+          "lat": 46,
+          "lon": 6.5,
+          "firstTime": "2026-12-18T00:00",
+          "lastTime": "2026-12-27T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": -1880.7
+            },
+            "precipitation": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 55.7
+            },
+            "rain": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 3.72
+            },
+            "snowfall": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 33.26
+            },
+            "snow_depth": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "freezing_level_height": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "wind_speed_10m": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 692.3
+            },
+            "wind_gusts_10m": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "cloud_cover": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 19652
+            },
+            "cloud_cover_low": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 13694
+            },
+            "cloud_cover_mid": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 12633
+            },
+            "sunshine_duration": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 145492.83
+            },
+            "visibility": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "weather_code": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 13631
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_model_icon_seamless",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Csnow_depth%2Cfreezing_level_height%2Cwind_speed_10m%2Cwind_gusts_10m%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Csunshine_duration%2Cvisibility%2Cweather_code&models=icon_seamless&past_days=2&forecast_days=8&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 55,
+      "bytes": 20786,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "587.4",
+        "date": "Sun, 20 Dec 2026 18:39:35 GMT"
+      },
+      "file": "om_model_icon_seamless.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 45.89013,
+        "longitude": 6.446502,
+        "generationtime_ms": 1.584172248840332,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "snowfall": "cm",
+          "snow_depth": "m",
+          "freezing_level_height": "m",
+          "wind_speed_10m": "km/h",
+          "wind_gusts_10m": "km/h",
+          "cloud_cover": "%",
+          "cloud_cover_low": "%",
+          "cloud_cover_mid": "%",
+          "sunshine_duration": "s",
+          "visibility": "m",
+          "weather_code": "wmo code"
+        },
+        "hourly": {
+          "time": "[240 × string; non-null 240; e.g. \"2026-12-18T00:00\"]",
+          "temperature_2m": "[240 × number; non-null 230; e.g. -0.7]",
+          "precipitation": "[240 × number; non-null 230; e.g. 0]",
+          "rain": "[240 × number; non-null 230; e.g. 0]",
+          "snowfall": "[240 × number; non-null 230; e.g. 0]",
+          "snow_depth": "[240 × number; non-null 230; e.g. 0.23]",
+          "freezing_level_height": "[240 × number; non-null 230; e.g. 2320]",
+          "wind_speed_10m": "[240 × number; non-null 230; e.g. 21.3]",
+          "wind_gusts_10m": "[240 × number; non-null 230; e.g. 34.2]",
+          "cloud_cover": "[240 × number; non-null 230; e.g. 100]",
+          "cloud_cover_low": "[240 × number; non-null 230; e.g. 0]",
+          "cloud_cover_mid": "[240 × number; non-null 230; e.g. 100]",
+          "sunshine_duration": "[240 × number; non-null 230; e.g. 0]",
+          "visibility": "[240 × object; non-null 0; e.g. null]",
+          "weather_code": "[240 × number; non-null 230; e.g. 3]"
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 2400,
+          "lat": 45.89013,
+          "lon": 6.446502,
+          "firstTime": "2026-12-18T00:00",
+          "lastTime": "2026-12-27T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "230/240",
+              "lastTime": "2026-12-27T13:00",
+              "sum": -1050.6
+            },
+            "precipitation": {
+              "nonNull": "230/240",
+              "lastTime": "2026-12-27T13:00",
+              "sum": 65.69
+            },
+            "rain": {
+              "nonNull": "230/240",
+              "lastTime": "2026-12-27T13:00",
+              "sum": 12.56
+            },
+            "snowfall": {
+              "nonNull": "230/240",
+              "lastTime": "2026-12-27T13:00",
+              "sum": 36
+            },
+            "snow_depth": {
+              "nonNull": "230/240",
+              "lastTime": "2026-12-27T13:00",
+              "sum": 85.54
+            },
+            "freezing_level_height": {
+              "nonNull": "230/240",
+              "lastTime": "2026-12-27T13:00",
+              "sum": 478330
+            },
+            "wind_speed_10m": {
+              "nonNull": "230/240",
+              "lastTime": "2026-12-27T13:00",
+              "sum": 1935.8
+            },
+            "wind_gusts_10m": {
+              "nonNull": "230/240",
+              "lastTime": "2026-12-27T13:00",
+              "sum": 6083.1
+            },
+            "cloud_cover": {
+              "nonNull": "230/240",
+              "lastTime": "2026-12-27T13:00",
+              "sum": 17074
+            },
+            "cloud_cover_low": {
+              "nonNull": "230/240",
+              "lastTime": "2026-12-27T13:00",
+              "sum": 11844
+            },
+            "cloud_cover_mid": {
+              "nonNull": "230/240",
+              "lastTime": "2026-12-27T13:00",
+              "sum": 11948
+            },
+            "sunshine_duration": {
+              "nonNull": "230/240",
+              "lastTime": "2026-12-27T13:00",
+              "sum": 111690.02
+            },
+            "visibility": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "weather_code": {
+              "nonNull": "230/240",
+              "lastTime": "2026-12-27T13:00",
+              "sum": 6845
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_model_icon_d2",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Csnow_depth%2Cfreezing_level_height%2Cwind_speed_10m%2Cwind_gusts_10m%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Csunshine_duration%2Cvisibility%2Cweather_code&models=icon_d2&past_days=2&forecast_days=8&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 52,
+      "bytes": 21628,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "586.0",
+        "date": "Sun, 20 Dec 2026 18:39:36 GMT"
+      },
+      "file": "om_model_icon_d2.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 45.89013,
+        "longitude": 6.446502,
+        "generationtime_ms": 1.047372817993164,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "snowfall": "cm",
+          "snow_depth": "m",
+          "freezing_level_height": "m",
+          "wind_speed_10m": "km/h",
+          "wind_gusts_10m": "km/h",
+          "cloud_cover": "%",
+          "cloud_cover_low": "%",
+          "cloud_cover_mid": "%",
+          "sunshine_duration": "s",
+          "visibility": "m",
+          "weather_code": "wmo code"
+        },
+        "hourly": {
+          "time": "[240 × string; non-null 240; e.g. \"2026-12-18T00:00\"]",
+          "temperature_2m": "[240 × number; non-null 113; e.g. -0.7]",
+          "precipitation": "[240 × number; non-null 113; e.g. 0]",
+          "rain": "[240 × number; non-null 113; e.g. 0]",
+          "snowfall": "[240 × number; non-null 113; e.g. 0]",
+          "snow_depth": "[240 × number; non-null 113; e.g. 0.23]",
+          "freezing_level_height": "[240 × number; non-null 113; e.g. 2320]",
+          "wind_speed_10m": "[240 × number; non-null 113; e.g. 21.3]",
+          "wind_gusts_10m": "[240 × number; non-null 113; e.g. 34.2]",
+          "cloud_cover": "[240 × number; non-null 113; e.g. 100]",
+          "cloud_cover_low": "[240 × number; non-null 113; e.g. 0]",
+          "cloud_cover_mid": "[240 × number; non-null 113; e.g. 100]",
+          "sunshine_duration": "[240 × number; non-null 113; e.g. 0]",
+          "visibility": "[240 × object; non-null 0; e.g. null]",
+          "weather_code": "[240 × number; non-null 113; e.g. 3]"
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 2400,
+          "lat": 45.89013,
+          "lon": 6.446502,
+          "firstTime": "2026-12-18T00:00",
+          "lastTime": "2026-12-27T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": -577.3
+            },
+            "precipitation": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 61.8
+            },
+            "rain": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 11.2
+            },
+            "snowfall": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 34.23
+            },
+            "snow_depth": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 37.23
+            },
+            "freezing_level_height": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 190700
+            },
+            "wind_speed_10m": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 1235.7
+            },
+            "wind_gusts_10m": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 2419.4
+            },
+            "cloud_cover": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 10413
+            },
+            "cloud_cover_low": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 7985
+            },
+            "cloud_cover_mid": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 9031
+            },
+            "sunshine_duration": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 23469.79
+            },
+            "visibility": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "weather_code": {
+              "nonNull": "113/240",
+              "lastTime": "2026-12-22T16:00",
+              "sum": 5425
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_model_icon_eu",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Csnow_depth%2Cfreezing_level_height%2Cwind_speed_10m%2Cwind_gusts_10m%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Csunshine_duration%2Cvisibility%2Cweather_code&models=icon_eu&past_days=2&forecast_days=8&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 50,
+      "bytes": 21229,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "584.6",
+        "date": "Sun, 20 Dec 2026 18:39:36 GMT"
+      },
+      "file": "om_model_icon_eu.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 45.923813,
+        "longitude": 6.4914804,
+        "generationtime_ms": 0.2897977828979492,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "snowfall": "cm",
+          "snow_depth": "m",
+          "freezing_level_height": "m",
+          "wind_speed_10m": "km/h",
+          "wind_gusts_10m": "km/h",
+          "cloud_cover": "%",
+          "cloud_cover_low": "%",
+          "cloud_cover_mid": "%",
+          "sunshine_duration": "s",
+          "visibility": "m",
+          "weather_code": "wmo code"
+        },
+        "hourly": {
+          "time": "[240 × string; non-null 240; e.g. \"2026-12-18T00:00\"]",
+          "temperature_2m": "[240 × number; non-null 182; e.g. -1.1]",
+          "precipitation": "[240 × number; non-null 182; e.g. 0]",
+          "rain": "[240 × number; non-null 182; e.g. 0]",
+          "snowfall": "[240 × number; non-null 182; e.g. 0]",
+          "snow_depth": "[240 × number; non-null 182; e.g. 0.28]",
+          "freezing_level_height": "[240 × number; non-null 182; e.g. 2380]",
+          "wind_speed_10m": "[240 × number; non-null 182; e.g. 6.6]",
+          "wind_gusts_10m": "[240 × number; non-null 182; e.g. 32.8]",
+          "cloud_cover": "[240 × number; non-null 182; e.g. 100]",
+          "cloud_cover_low": "[240 × number; non-null 182; e.g. 0]",
+          "cloud_cover_mid": "[240 × number; non-null 182; e.g. 100]",
+          "sunshine_duration": "[240 × number; non-null 182; e.g. 0]",
+          "visibility": "[240 × object; non-null 0; e.g. null]",
+          "weather_code": "[240 × number; non-null 182; e.g. 3]"
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 2400,
+          "lat": 45.923813,
+          "lon": 6.4914804,
+          "firstTime": "2026-12-18T00:00",
+          "lastTime": "2026-12-27T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "182/240",
+              "lastTime": "2026-12-25T13:00",
+              "sum": -972.4
+            },
+            "precipitation": {
+              "nonNull": "182/240",
+              "lastTime": "2026-12-25T13:00",
+              "sum": 66.1
+            },
+            "rain": {
+              "nonNull": "182/240",
+              "lastTime": "2026-12-25T13:00",
+              "sum": 6.6
+            },
+            "snowfall": {
+              "nonNull": "182/240",
+              "lastTime": "2026-12-25T13:00",
+              "sum": 39.97
+            },
+            "snow_depth": {
+              "nonNull": "182/240",
+              "lastTime": "2026-12-25T13:00",
+              "sum": 77.39
+            },
+            "freezing_level_height": {
+              "nonNull": "182/240",
+              "lastTime": "2026-12-25T13:00",
+              "sum": 324900
+            },
+            "wind_speed_10m": {
+              "nonNull": "182/240",
+              "lastTime": "2026-12-25T13:00",
+              "sum": 1483.5
+            },
+            "wind_gusts_10m": {
+              "nonNull": "182/240",
+              "lastTime": "2026-12-25T13:00",
+              "sum": 6791.9
+            },
+            "cloud_cover": {
+              "nonNull": "182/240",
+              "lastTime": "2026-12-25T13:00",
+              "sum": 15576
+            },
+            "cloud_cover_low": {
+              "nonNull": "182/240",
+              "lastTime": "2026-12-25T13:00",
+              "sum": 11457
+            },
+            "cloud_cover_mid": {
+              "nonNull": "182/240",
+              "lastTime": "2026-12-25T13:00",
+              "sum": 11838
+            },
+            "sunshine_duration": {
+              "nonNull": "182/240",
+              "lastTime": "2026-12-25T13:00",
+              "sum": 90718.69
+            },
+            "visibility": {
+              "nonNull": "0/240",
+              "lastTime": null
+            },
+            "weather_code": {
+              "nonNull": "182/240",
+              "lastTime": "2026-12-25T13:00",
+              "sum": 6140
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_model_gfs_seamless",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Csnow_depth%2Cfreezing_level_height%2Cwind_speed_10m%2Cwind_gusts_10m%2Ccloud_cover%2Ccloud_cover_low%2Ccloud_cover_mid%2Csunshine_duration%2Cvisibility%2Cweather_code&models=gfs_seamless&past_days=2&forecast_days=8&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 50,
+      "bytes": 21458,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "583.2",
+        "date": "Sun, 20 Dec 2026 18:39:37 GMT"
+      },
+      "file": "om_model_gfs_seamless.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 45.863968,
+        "longitude": 6.4453125,
+        "generationtime_ms": 0.2650022506713867,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "temperature_2m": "°C",
+          "precipitation": "mm",
+          "rain": "mm",
+          "snowfall": "cm",
+          "snow_depth": "m",
+          "freezing_level_height": "m",
+          "wind_speed_10m": "km/h",
+          "wind_gusts_10m": "km/h",
+          "cloud_cover": "%",
+          "cloud_cover_low": "%",
+          "cloud_cover_mid": "%",
+          "sunshine_duration": "s",
+          "visibility": "m",
+          "weather_code": "wmo code"
+        },
+        "hourly": {
+          "time": "[240 × string; non-null 240; e.g. \"2026-12-18T00:00\"]",
+          "temperature_2m": "[240 × number; non-null 240; e.g. -7.6]",
+          "precipitation": "[240 × number; non-null 240; e.g. 0]",
+          "rain": "[240 × number; non-null 240; e.g. 0]",
+          "snowfall": "[240 × number; non-null 240; e.g. 0]",
+          "snow_depth": "[240 × number; non-null 240; e.g. 0.05]",
+          "freezing_level_height": "[240 × number; non-null 240; e.g. 2280]",
+          "wind_speed_10m": "[240 × number; non-null 240; e.g. 7.3]",
+          "wind_gusts_10m": "[240 × number; non-null 240; e.g. 6.5]",
+          "cloud_cover": "[240 × number; non-null 240; e.g. 100]",
+          "cloud_cover_low": "[240 × number; non-null 240; e.g. 5]",
+          "cloud_cover_mid": "[240 × number; non-null 240; e.g. 100]",
+          "sunshine_duration": "[240 × number; non-null 240; e.g. 0]",
+          "visibility": "[240 × number; non-null 240; e.g. 24140]",
+          "weather_code": "[240 × number; non-null 240; e.g. 3]"
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 2400,
+          "lat": 45.863968,
+          "lon": 6.4453125,
+          "firstTime": "2026-12-18T00:00",
+          "lastTime": "2026-12-27T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": -1994.7
+            },
+            "precipitation": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 55.7
+            },
+            "rain": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 8.5
+            },
+            "snowfall": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 33.04
+            },
+            "snow_depth": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 32.2
+            },
+            "freezing_level_height": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 373220
+            },
+            "wind_speed_10m": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 1490.3
+            },
+            "wind_gusts_10m": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 1831.6
+            },
+            "cloud_cover": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 19700
+            },
+            "cloud_cover_low": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 14012
+            },
+            "cloud_cover_mid": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 9719
+            },
+            "sunshine_duration": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 212099.77
+            },
+            "visibility": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 3131220
+            },
+            "weather_code": {
+              "nonNull": "240/240",
+              "lastTime": "2026-12-27T23:00",
+              "sum": 7097
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_elevation_effect_meteofrance_seamless",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045%2C45.9045%2C45.9045&longitude=6.4235%2C6.4235%2C6.4235&elevation=1000%2C1800%2C2600&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cfreezing_level_height&models=meteofrance_seamless&past_days=7&forecast_days=7&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 55,
+      "bytes": 45390,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "580.2",
+        "date": "Sun, 20 Dec 2026 18:39:37 GMT"
+      },
+      "file": "om_elevation_effect_meteofrance_seamless.json",
+      "truncated": false,
+      "shape": {
+        "[3 items, first]": {
+          "latitude": 45.91,
+          "longitude": 6.42,
+          "generationtime_ms": 0.8012056350708008,
+          "utc_offset_seconds": 3600,
+          "timezone": "Europe/Paris",
+          "timezone_abbreviation": "GMT+1",
+          "elevation": 1000,
+          "hourly_units": {
+            "time": "iso8601",
+            "temperature_2m": "°C",
+            "precipitation": "mm",
+            "rain": "mm",
+            "snowfall": "cm",
+            "freezing_level_height": "undefined"
+          },
+          "hourly": {
+            "time": "[336 × string; non-null 336; e.g. \"2026-12-13T00:00\"]",
+            "temperature_2m": "[336 × number; non-null 284; e.g. -1.4]",
+            "precipitation": "[336 × number; non-null 284; e.g. 0]",
+            "rain": "[336 × number; non-null 284; e.g. 0]",
+            "snowfall": "[336 × number; non-null 284; e.g. 0]",
+            "freezing_level_height": "[336 × object; non-null 0; e.g. null]"
+          }
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 1000,
+          "lat": 45.91,
+          "lon": 6.42,
+          "firstTime": "2026-12-13T00:00",
+          "lastTime": "2026-12-26T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "284/336",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 842.4
+            },
+            "precipitation": {
+              "nonNull": "284/336",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 81.61
+            },
+            "rain": {
+              "nonNull": "284/336",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 66.56
+            },
+            "snowfall": {
+              "nonNull": "284/336",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 10.06
+            },
+            "freezing_level_height": {
+              "nonNull": "0/336",
+              "lastTime": null
+            }
+          }
+        },
+        {
+          "elevation": 1800,
+          "lat": 45.89,
+          "lon": 6.41,
+          "firstTime": "2026-12-13T00:00",
+          "lastTime": "2026-12-26T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "284/336",
+              "lastTime": "2026-12-24T19:00",
+              "sum": -548.3
+            },
+            "precipitation": {
+              "nonNull": "284/336",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 75.5
+            },
+            "rain": {
+              "nonNull": "284/336",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 45.08
+            },
+            "snowfall": {
+              "nonNull": "284/336",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 22.46
+            },
+            "freezing_level_height": {
+              "nonNull": "0/336",
+              "lastTime": null
+            }
+          }
+        },
+        {
+          "elevation": 2600,
+          "lat": 45.89,
+          "lon": 6.41,
+          "firstTime": "2026-12-13T00:00",
+          "lastTime": "2026-12-26T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "284/336",
+              "lastTime": "2026-12-24T19:00",
+              "sum": -2025.1
+            },
+            "precipitation": {
+              "nonNull": "284/336",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 75.5
+            },
+            "rain": {
+              "nonNull": "284/336",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 45.08
+            },
+            "snowfall": {
+              "nonNull": "284/336",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 22.46
+            },
+            "freezing_level_height": {
+              "nonNull": "0/336",
+              "lastTime": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_elevation_effect_ecmwf_ifs025",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045%2C45.9045%2C45.9045&longitude=6.4235%2C6.4235%2C6.4235&elevation=1000%2C1800%2C2600&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cfreezing_level_height&models=ecmwf_ifs025&past_days=7&forecast_days=7&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 51,
+      "bytes": 45517,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "577.2",
+        "date": "Sun, 20 Dec 2026 18:39:37 GMT"
+      },
+      "file": "om_elevation_effect_ecmwf_ifs025.json",
+      "truncated": false,
+      "shape": {
+        "[3 items, first]": {
+          "latitude": 46,
+          "longitude": 6.5,
+          "generationtime_ms": 0.09417533874511719,
+          "utc_offset_seconds": 3600,
+          "timezone": "Europe/Paris",
+          "timezone_abbreviation": "GMT+1",
+          "elevation": 1000,
+          "hourly_units": {
+            "time": "iso8601",
+            "temperature_2m": "°C",
+            "precipitation": "mm",
+            "rain": "mm",
+            "snowfall": "cm",
+            "freezing_level_height": "undefined"
+          },
+          "hourly": {
+            "time": "[336 × string; non-null 336; e.g. \"2026-12-13T00:00\"]",
+            "temperature_2m": "[336 × number; non-null 336; e.g. -8.7]",
+            "precipitation": "[336 × number; non-null 336; e.g. 0]",
+            "rain": "[336 × number; non-null 336; e.g. 0]",
+            "snowfall": "[336 × number; non-null 336; e.g. 0]",
+            "freezing_level_height": "[336 × object; non-null 0; e.g. null]"
+          }
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 1000,
+          "lat": 46,
+          "lon": 6.5,
+          "firstTime": "2026-12-13T00:00",
+          "lastTime": "2026-12-26T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 381.6
+            },
+            "precipitation": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 69.26
+            },
+            "rain": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 62.52
+            },
+            "snowfall": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 4.77
+            },
+            "freezing_level_height": {
+              "nonNull": "0/336",
+              "lastTime": null
+            }
+          }
+        },
+        {
+          "elevation": 1800,
+          "lat": 46,
+          "lon": 6.5,
+          "firstTime": "2026-12-13T00:00",
+          "lastTime": "2026-12-26T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": -1365.6
+            },
+            "precipitation": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 69.26
+            },
+            "rain": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 26.01
+            },
+            "snowfall": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 30.38
+            },
+            "freezing_level_height": {
+              "nonNull": "0/336",
+              "lastTime": null
+            }
+          }
+        },
+        {
+          "elevation": 2600,
+          "lat": 46,
+          "lon": 6.5,
+          "firstTime": "2026-12-13T00:00",
+          "lastTime": "2026-12-26T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": -3112.8
+            },
+            "precipitation": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 69.26
+            },
+            "rain": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 26.01
+            },
+            "snowfall": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 30.38
+            },
+            "freezing_level_height": {
+              "nonNull": "0/336",
+              "lastTime": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_elevation_effect_icon_seamless",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045%2C45.9045%2C45.9045&longitude=6.4235%2C6.4235%2C6.4235&elevation=1000%2C1800%2C2600&hourly=temperature_2m%2Cprecipitation%2Crain%2Csnowfall%2Cfreezing_level_height&models=icon_seamless&past_days=7&forecast_days=7&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 54,
+      "bytes": 48245,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "574.2",
+        "date": "Sun, 20 Dec 2026 18:39:38 GMT"
+      },
+      "file": "om_elevation_effect_icon_seamless.json",
+      "truncated": false,
+      "shape": {
+        "[3 items, first]": {
+          "latitude": 45.918507,
+          "longitude": 6.389891,
+          "generationtime_ms": 1.0391473770141602,
+          "utc_offset_seconds": 3600,
+          "timezone": "Europe/Paris",
+          "timezone_abbreviation": "GMT+1",
+          "elevation": 1000,
+          "hourly_units": {
+            "time": "iso8601",
+            "temperature_2m": "°C",
+            "precipitation": "mm",
+            "rain": "mm",
+            "snowfall": "cm",
+            "freezing_level_height": "m"
+          },
+          "hourly": {
+            "time": "[336 × string; non-null 336; e.g. \"2026-12-13T00:00\"]",
+            "temperature_2m": "[336 × number; non-null 336; e.g. -3.8]",
+            "precipitation": "[336 × number; non-null 336; e.g. 0]",
+            "rain": "[336 × number; non-null 336; e.g. 0]",
+            "snowfall": "[336 × number; non-null 336; e.g. 0]",
+            "freezing_level_height": "[336 × number; non-null 336; e.g. 1720]"
+          }
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 1000,
+          "lat": 45.918507,
+          "lon": 6.389891,
+          "firstTime": "2026-12-13T00:00",
+          "lastTime": "2026-12-26T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 877.7
+            },
+            "precipitation": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 69.69
+            },
+            "rain": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 39.63
+            },
+            "snowfall": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 20.45
+            },
+            "freezing_level_height": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 727855
+            }
+          }
+        },
+        {
+          "elevation": 1800,
+          "lat": 45.89013,
+          "lon": 6.446502,
+          "firstTime": "2026-12-13T00:00",
+          "lastTime": "2026-12-26T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": -86
+            },
+            "precipitation": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 70.69
+            },
+            "rain": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 14.46
+            },
+            "snowfall": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 37.75
+            },
+            "freezing_level_height": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 746270
+            }
+          }
+        },
+        {
+          "elevation": 2600,
+          "lat": 45.89013,
+          "lon": 6.446502,
+          "firstTime": "2026-12-13T00:00",
+          "lastTime": "2026-12-26T23:00",
+          "vars": {
+            "temperature_2m": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": -1833.2
+            },
+            "precipitation": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 70.69
+            },
+            "rain": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 14.06
+            },
+            "snowfall": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 38.03
+            },
+            "freezing_level_height": {
+              "nonNull": "336/336",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 746270
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "om_multi",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=45.9045%2C45.2977&longitude=6.4235%2C6.58&elevation=2400%2C3000&hourly=snowfall%2Cwind_gusts_10m&daily=snowfall_sum%2Cwind_gusts_10m_max%2Csunshine_duration&models=meteofrance_seamless%2Cecmwf_ifs025&past_days=1&forecast_days=7&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 227,
+      "bytes": 17728,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "572.2",
+        "date": "Sun, 20 Dec 2026 18:39:38 GMT"
+      },
+      "file": "om_multi.json",
+      "truncated": false,
+      "shape": {
+        "[2 items, first]": {
+          "latitude": 45.89,
+          "longitude": 6.41,
+          "generationtime_ms": 0.7330179214477539,
+          "utc_offset_seconds": 3600,
+          "timezone": "Europe/Paris",
+          "timezone_abbreviation": "GMT+1",
+          "elevation": 2400,
+          "hourly_units": {
+            "time": "iso8601",
+            "snowfall_meteofrance_seamless": "cm",
+            "wind_gusts_10m_meteofrance_seamless": "km/h",
+            "snowfall_ecmwf_ifs025": "cm",
+            "wind_gusts_10m_ecmwf_ifs025": "km/h"
+          },
+          "hourly": {
+            "time": "[192 × string; non-null 192; e.g. \"2026-12-19T00:00\"]",
+            "snowfall_meteofrance_seamless": "[192 × number; non-null 140; e.g. 0]",
+            "wind_gusts_10m_meteofrance_seamless": "[192 × number; non-null 140; e.g. 23.8]",
+            "snowfall_ecmwf_ifs025": "[192 × number; non-null 192; e.g. 0]",
+            "wind_gusts_10m_ecmwf_ifs025": "[192 × number; non-null 192; e.g. 32]"
+          },
+          "daily_units": {
+            "time": "iso8601",
+            "snowfall_sum_meteofrance_seamless": "cm",
+            "wind_gusts_10m_max_meteofrance_seamless": "km/h",
+            "sunshine_duration_meteofrance_seamless": "s",
+            "snowfall_sum_ecmwf_ifs025": "cm",
+            "wind_gusts_10m_max_ecmwf_ifs025": "km/h",
+            "sunshine_duration_ecmwf_ifs025": "s"
+          },
+          "daily": {
+            "time": "[8 × string; non-null 8; e.g. \"2026-12-19\"]",
+            "snowfall_sum_meteofrance_seamless": "[8 × number; non-null 5; e.g. 1.19]",
+            "wind_gusts_10m_max_meteofrance_seamless": "[8 × number; non-null 5; e.g. 42.8]",
+            "sunshine_duration_meteofrance_seamless": "[8 × number; non-null 5; e.g. 2359.45]",
+            "snowfall_sum_ecmwf_ifs025": "[8 × number; non-null 8; e.g. 1.89]",
+            "wind_gusts_10m_max_ecmwf_ifs025": "[8 × number; non-null 8; e.g. 44.6]",
+            "sunshine_duration_ecmwf_ifs025": "[8 × number; non-null 8; e.g. 0]"
+          }
+        }
+      },
+      "analysis": [
+        {
+          "elevation": 2400,
+          "lat": 45.89,
+          "lon": 6.41,
+          "firstTime": "2026-12-19T00:00",
+          "lastTime": "2026-12-26T23:00",
+          "vars": {
+            "snowfall_meteofrance_seamless": {
+              "nonNull": "140/192",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 22.04
+            },
+            "wind_gusts_10m_meteofrance_seamless": {
+              "nonNull": "140/192",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 2353.9
+            },
+            "snowfall_ecmwf_ifs025": {
+              "nonNull": "192/192",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 29
+            },
+            "wind_gusts_10m_ecmwf_ifs025": {
+              "nonNull": "192/192",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 3756.2
+            }
+          }
+        },
+        {
+          "elevation": 3000,
+          "lat": 45.31,
+          "lon": 6.59,
+          "firstTime": "2026-12-19T00:00",
+          "lastTime": "2026-12-26T23:00",
+          "vars": {
+            "snowfall_meteofrance_seamless": {
+              "nonNull": "140/192",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 29.18
+            },
+            "wind_gusts_10m_meteofrance_seamless": {
+              "nonNull": "140/192",
+              "lastTime": "2026-12-24T19:00",
+              "sum": 2404
+            },
+            "snowfall_ecmwf_ifs025": {
+              "nonNull": "192/192",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 21.95
+            },
+            "wind_gusts_10m_ecmwf_ifs025": {
+              "nonNull": "192/192",
+              "lastTime": "2026-12-26T23:00",
+              "sum": 6231.7
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "ens_ecmwf_ifs025",
+      "method": "GET",
+      "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=snowfall%2Cwind_gusts_10m&models=ecmwf_ifs025&forecast_days=7&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 626,
+      "bytes": 93577,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "589.8",
+        "date": "Sun, 20 Dec 2026 18:39:39 GMT"
+      },
+      "file": "ens_ecmwf_ifs025.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 46,
+        "longitude": 6.5,
+        "generationtime_ms": 1.9549131393432617,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "snowfall": "cm",
+          "snowfall_member01": "cm",
+          "snowfall_member02": "cm",
+          "snowfall_member03": "cm",
+          "snowfall_member04": "cm",
+          "snowfall_member05": "cm",
+          "snowfall_member06": "cm",
+          "snowfall_member07": "cm",
+          "snowfall_member08": "cm",
+          "snowfall_member09": "cm",
+          "snowfall_member10": "cm",
+          "snowfall_member11": "cm",
+          "snowfall_member12": "cm",
+          "snowfall_member13": "cm",
+          "snowfall_member14": "cm",
+          "snowfall_member15": "cm",
+          "snowfall_member16": "cm",
+          "snowfall_member17": "cm",
+          "snowfall_member18": "cm",
+          "snowfall_member19": "cm",
+          "snowfall_member20": "cm",
+          "snowfall_member21": "cm",
+          "snowfall_member22": "cm",
+          "snowfall_member23": "cm",
+          "snowfall_member24": "cm",
+          "snowfall_member25": "cm",
+          "snowfall_member26": "cm",
+          "snowfall_member27": "cm",
+          "snowfall_member28": "cm",
+          "snowfall_member29": "cm",
+          "snowfall_member30": "cm",
+          "snowfall_member31": "cm",
+          "snowfall_member32": "cm",
+          "snowfall_member33": "cm",
+          "snowfall_member34": "cm",
+          "snowfall_member35": "cm",
+          "snowfall_member36": "cm",
+          "snowfall_member37": "cm",
+          "snowfall_member38": "cm",
+          "snowfall_member39": "cm",
+          "snowfall_member40": "cm",
+          "snowfall_member41": "cm",
+          "snowfall_member42": "cm",
+          "snowfall_member43": "cm",
+          "snowfall_member44": "cm",
+          "snowfall_member45": "cm",
+          "snowfall_member46": "cm",
+          "snowfall_member47": "cm",
+          "snowfall_member48": "cm",
+          "snowfall_member49": "cm",
+          "snowfall_member50": "cm",
+          "wind_gusts_10m": "km/h",
+          "wind_gusts_10m_member01": "km/h",
+          "wind_gusts_10m_member02": "km/h",
+          "wind_gusts_10m_member03": "km/h",
+          "wind_gusts_10m_member04": "km/h",
+          "wind_gusts_10m_member05": "km/h",
+          "wind_gusts_10m_member06": "km/h",
+          "wind_gusts_10m_member07": "km/h",
+          "wind_gusts_10m_member08": "km/h",
+          "wind_gusts_10m_member09": "km/h",
+          "wind_gusts_10m_member10": "km/h",
+          "wind_gusts_10m_member11": "km/h",
+          "wind_gusts_10m_member12": "km/h",
+          "wind_gusts_10m_member13": "km/h",
+          "wind_gusts_10m_member14": "km/h",
+          "wind_gusts_10m_member15": "km/h",
+          "wind_gusts_10m_member16": "km/h",
+          "wind_gusts_10m_member17": "km/h",
+          "wind_gusts_10m_member18": "km/h",
+          "wind_gusts_10m_member19": "km/h",
+          "wind_gusts_10m_member20": "km/h",
+          "wind_gusts_10m_member21": "km/h",
+          "wind_gusts_10m_member22": "km/h",
+          "wind_gusts_10m_member23": "km/h",
+          "wind_gusts_10m_member24": "km/h",
+          "wind_gusts_10m_member25": "km/h",
+          "wind_gusts_10m_member26": "km/h",
+          "wind_gusts_10m_member27": "km/h"
+        },
+        "hourly": {
+          "time": "[168 × string; non-null 168; e.g. \"2026-12-20T00:00\"]",
+          "snowfall": "[168 × number; non-null 168; e.g. 1.45]",
+          "snowfall_member01": "[168 × number; non-null 168; e.g. 1.82]",
+          "snowfall_member02": "[168 × number; non-null 168; e.g. 2.52]",
+          "snowfall_member03": "[168 × number; non-null 168; e.g. 1.17]",
+          "snowfall_member04": "[168 × number; non-null 168; e.g. 1.35]",
+          "snowfall_member05": "[168 × number; non-null 168; e.g. 1.33]",
+          "snowfall_member06": "[168 × number; non-null 168; e.g. 1.84]",
+          "snowfall_member07": "[168 × number; non-null 168; e.g. 1.66]",
+          "snowfall_member08": "[168 × number; non-null 168; e.g. 1.4]",
+          "snowfall_member09": "[168 × number; non-null 168; e.g. 1.47]",
+          "snowfall_member10": "[168 × number; non-null 168; e.g. 2.43]",
+          "snowfall_member11": "[168 × number; non-null 168; e.g. 1.94]",
+          "snowfall_member12": "[168 × number; non-null 168; e.g. 1.17]",
+          "snowfall_member13": "[168 × number; non-null 168; e.g. 0.86]",
+          "snowfall_member14": "[168 × number; non-null 168; e.g. 1.42]",
+          "snowfall_member15": "[168 × number; non-null 168; e.g. 1.8]",
+          "snowfall_member16": "[168 × number; non-null 168; e.g. 1.94]",
+          "snowfall_member17": "[168 × number; non-null 168; e.g. 1.38]",
+          "snowfall_member18": "[168 × number; non-null 168; e.g. 1.35]",
+          "snowfall_member19": "[168 × number; non-null 168; e.g. 2.05]",
+          "snowfall_member20": "[168 × number; non-null 168; e.g. 0.84]",
+          "snowfall_member21": "[168 × number; non-null 168; e.g. 1.8]",
+          "snowfall_member22": "[168 × number; non-null 168; e.g. 1.61]",
+          "snowfall_member23": "[168 × number; non-null 168; e.g. 1.45]",
+          "snowfall_member24": "[168 × number; non-null 168; e.g. 1.82]",
+          "snowfall_member25": "[168 × number; non-null 168; e.g. 2.36]",
+          "snowfall_member26": "[168 × number; non-null 168; e.g. 1]",
+          "snowfall_member27": "[168 × number; non-null 168; e.g. 1.42]",
+          "snowfall_member28": "[168 × number; non-null 168; e.g. 1.89]",
+          "snowfall_member29": "[168 × number; non-null 168; e.g. 1.61]",
+          "snowfall_member30": "[168 × number; non-null 168; e.g. 1.28]",
+          "snowfall_member31": "[168 × number; non-null 168; e.g. 0.49]",
+          "snowfall_member32": "[168 × number; non-null 168; e.g. 0.58]",
+          "snowfall_member33": "[168 × number; non-null 168; e.g. 2.1]",
+          "snowfall_member34": "[168 × number; non-null 168; e.g. 1.31]",
+          "snowfall_member35": "[168 × number; non-null 168; e.g. 2.94]",
+          "snowfall_member36": "[168 × number; non-null 168; e.g. 1.31]",
+          "snowfall_member37": "[168 × number; non-null 168; e.g. 1.91]",
+          "snowfall_member38": "[168 × number; non-null 168; e.g. 1.68]",
+          "snowfall_member39": "[168 × number; non-null 168; e.g. 1]",
+          "snowfall_member40": "[168 × number; non-null 168; e.g. 1.21]",
+          "snowfall_member41": "[168 × number; non-null 168; e.g. 2.57]",
+          "snowfall_member42": "[168 × number; non-null 168; e.g. 1.4]",
+          "snowfall_member43": "[168 × number; non-null 168; e.g. 1.87]",
+          "snowfall_member44": "[168 × number; non-null 168; e.g. 2.5]",
+          "snowfall_member45": "[168 × number; non-null 168; e.g. 1]",
+          "snowfall_member46": "[168 × number; non-null 168; e.g. 1.28]",
+          "snowfall_member47": "[168 × number; non-null 168; e.g. 2.61]",
+          "snowfall_member48": "[168 × number; non-null 168; e.g. 1.14]",
+          "snowfall_member49": "[168 × number; non-null 168; e.g. 1.68]",
+          "snowfall_member50": "[168 × number; non-null 168; e.g. 2.01]",
+          "wind_gusts_10m": "[168 × number; non-null 168; e.g. 23.4]",
+          "wind_gusts_10m_member01": "[168 × number; non-null 168; e.g. 18.4]",
+          "wind_gusts_10m_member02": "[168 × number; non-null 168; e.g. 13.7]",
+          "wind_gusts_10m_member03": "[168 × number; non-null 168; e.g. 28.8]",
+          "wind_gusts_10m_member04": "[168 × number; non-null 168; e.g. 20.9]",
+          "wind_gusts_10m_member05": "[168 × number; non-null 168; e.g. 19.1]",
+          "wind_gusts_10m_member06": "[168 × number; non-null 168; e.g. 23.4]",
+          "wind_gusts_10m_member07": "[168 × number; non-null 168; e.g. 15.8]",
+          "wind_gusts_10m_member08": "[168 × number; non-null 168; e.g. 27.7]",
+          "wind_gusts_10m_member09": "[168 × number; non-null 168; e.g. 24.5]",
+          "wind_gusts_10m_member10": "[168 × number; non-null 168; e.g. 16.9]",
+          "wind_gusts_10m_member11": "[168 × number; non-null 168; e.g. 19.8]",
+          "wind_gusts_10m_member12": "[168 × number; non-null 168; e.g. 31]",
+          "wind_gusts_10m_member13": "[168 × number; non-null 168; e.g. 29.9]",
+          "wind_gusts_10m_member14": "[168 × number; non-null 168; e.g. 24.5]",
+          "wind_gusts_10m_member15": "[168 × number; non-null 168; e.g. 25.6]",
+          "wind_gusts_10m_member16": "[168 × number; non-null 168; e.g. 19.4]",
+          "wind_gusts_10m_member17": "[168 × number; non-null 168; e.g. 23.4]",
+          "wind_gusts_10m_member18": "[168 × number; non-null 168; e.g. 25.2]",
+          "wind_gusts_10m_member19": "[168 × number; non-null 168; e.g. 18.7]",
+          "wind_gusts_10m_member20": "[168 × number; non-null 168; e.g. 16.9]",
+          "wind_gusts_10m_member21": "[168 × number; non-null 168; e.g. 23]",
+          "wind_gusts_10m_member22": "[168 × number; non-null 168; e.g. 18.4]",
+          "wind_gusts_10m_member23": "[168 × number; non-null 168; e.g. 34.2]",
+          "wind_gusts_10m_member24": "[168 × number; non-null 168; e.g. 21.6]",
+          "wind_gusts_10m_member25": "[168 × number; non-null 168; e.g. 18.4]",
+          "wind_gusts_10m_member26": "[168 × number; non-null 168; e.g. 40]",
+          "wind_gusts_10m_member27": "[168 × number; non-null 168; e.g. 19.1]"
+        }
+      },
+      "analysis": {
+        "variables": 102,
+        "sampleKeys": [
+          "snowfall",
+          "snowfall_member01",
+          "snowfall_member02",
+          "snowfall_member03",
+          "snowfall_member04",
+          "snowfall_member05"
+        ],
+        "hours": 168
+      }
+    },
+    {
+      "name": "ens_ecmwf_aifs025",
+      "method": "GET",
+      "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=snowfall%2Cwind_gusts_10m&models=ecmwf_aifs025&forecast_days=7&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 129,
+      "bytes": 94828,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "579.6",
+        "date": "Sun, 20 Dec 2026 18:39:39 GMT"
+      },
+      "file": "ens_ecmwf_aifs025.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 46,
+        "longitude": 6.5,
+        "generationtime_ms": 1.1889934539794922,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "snowfall": "cm",
+          "snowfall_member01": "cm",
+          "snowfall_member02": "cm",
+          "snowfall_member03": "cm",
+          "snowfall_member04": "cm",
+          "snowfall_member05": "cm",
+          "snowfall_member06": "cm",
+          "snowfall_member07": "cm",
+          "snowfall_member08": "cm",
+          "snowfall_member09": "cm",
+          "snowfall_member10": "cm",
+          "snowfall_member11": "cm",
+          "snowfall_member12": "cm",
+          "snowfall_member13": "cm",
+          "snowfall_member14": "cm",
+          "snowfall_member15": "cm",
+          "snowfall_member16": "cm",
+          "snowfall_member17": "cm",
+          "snowfall_member18": "cm",
+          "snowfall_member19": "cm",
+          "snowfall_member20": "cm",
+          "snowfall_member21": "cm",
+          "snowfall_member22": "cm",
+          "snowfall_member23": "cm",
+          "snowfall_member24": "cm",
+          "snowfall_member25": "cm",
+          "snowfall_member26": "cm",
+          "snowfall_member27": "cm",
+          "snowfall_member28": "cm",
+          "snowfall_member29": "cm",
+          "snowfall_member30": "cm",
+          "snowfall_member31": "cm",
+          "snowfall_member32": "cm",
+          "snowfall_member33": "cm",
+          "snowfall_member34": "cm",
+          "snowfall_member35": "cm",
+          "snowfall_member36": "cm",
+          "snowfall_member37": "cm",
+          "snowfall_member38": "cm",
+          "snowfall_member39": "cm",
+          "snowfall_member40": "cm",
+          "snowfall_member41": "cm",
+          "snowfall_member42": "cm",
+          "snowfall_member43": "cm",
+          "snowfall_member44": "cm",
+          "snowfall_member45": "cm",
+          "snowfall_member46": "cm",
+          "snowfall_member47": "cm",
+          "snowfall_member48": "cm",
+          "snowfall_member49": "cm",
+          "snowfall_member50": "cm",
+          "wind_gusts_10m": "undefined",
+          "wind_gusts_10m_member01": "undefined",
+          "wind_gusts_10m_member02": "undefined",
+          "wind_gusts_10m_member03": "undefined",
+          "wind_gusts_10m_member04": "undefined",
+          "wind_gusts_10m_member05": "undefined",
+          "wind_gusts_10m_member06": "undefined",
+          "wind_gusts_10m_member07": "undefined",
+          "wind_gusts_10m_member08": "undefined",
+          "wind_gusts_10m_member09": "undefined",
+          "wind_gusts_10m_member10": "undefined",
+          "wind_gusts_10m_member11": "undefined",
+          "wind_gusts_10m_member12": "undefined",
+          "wind_gusts_10m_member13": "undefined",
+          "wind_gusts_10m_member14": "undefined",
+          "wind_gusts_10m_member15": "undefined",
+          "wind_gusts_10m_member16": "undefined",
+          "wind_gusts_10m_member17": "undefined",
+          "wind_gusts_10m_member18": "undefined",
+          "wind_gusts_10m_member19": "undefined",
+          "wind_gusts_10m_member20": "undefined",
+          "wind_gusts_10m_member21": "undefined",
+          "wind_gusts_10m_member22": "undefined",
+          "wind_gusts_10m_member23": "undefined",
+          "wind_gusts_10m_member24": "undefined",
+          "wind_gusts_10m_member25": "undefined",
+          "wind_gusts_10m_member26": "undefined",
+          "wind_gusts_10m_member27": "undefined"
+        },
+        "hourly": {
+          "time": "[168 × string; non-null 168; e.g. \"2026-12-20T00:00\"]",
+          "snowfall": "[168 × number; non-null 168; e.g. 1.79]",
+          "snowfall_member01": "[168 × number; non-null 168; e.g. 2.11]",
+          "snowfall_member02": "[168 × number; non-null 168; e.g. 1.3]",
+          "snowfall_member03": "[168 × number; non-null 168; e.g. 1.87]",
+          "snowfall_member04": "[168 × number; non-null 168; e.g. 1.12]",
+          "snowfall_member05": "[168 × number; non-null 168; e.g. 1.27]",
+          "snowfall_member06": "[168 × number; non-null 168; e.g. 1.61]",
+          "snowfall_member07": "[168 × number; non-null 168; e.g. 1.61]",
+          "snowfall_member08": "[168 × number; non-null 168; e.g. 1.26]",
+          "snowfall_member09": "[168 × number; non-null 168; e.g. 1.88]",
+          "snowfall_member10": "[168 × number; non-null 168; e.g. 1.34]",
+          "snowfall_member11": "[168 × number; non-null 168; e.g. 0.98]",
+          "snowfall_member12": "[168 × number; non-null 168; e.g. 1.44]",
+          "snowfall_member13": "[168 × number; non-null 168; e.g. 0.52]",
+          "snowfall_member14": "[168 × number; non-null 168; e.g. 1.18]",
+          "snowfall_member15": "[168 × number; non-null 168; e.g. 1.1]",
+          "snowfall_member16": "[168 × number; non-null 168; e.g. 0.93]",
+          "snowfall_member17": "[168 × number; non-null 168; e.g. 1.21]",
+          "snowfall_member18": "[168 × number; non-null 168; e.g. 1.75]",
+          "snowfall_member19": "[168 × number; non-null 168; e.g. 1.72]",
+          "snowfall_member20": "[168 × number; non-null 168; e.g. 1.14]",
+          "snowfall_member21": "[168 × number; non-null 168; e.g. 1.47]",
+          "snowfall_member22": "[168 × number; non-null 168; e.g. 1.66]",
+          "snowfall_member23": "[168 × number; non-null 168; e.g. 0.55]",
+          "snowfall_member24": "[168 × number; non-null 168; e.g. 1.37]",
+          "snowfall_member25": "[168 × number; non-null 168; e.g. 0.98]",
+          "snowfall_member26": "[168 × number; non-null 168; e.g. 0.63]",
+          "snowfall_member27": "[168 × number; non-null 168; e.g. 1.49]",
+          "snowfall_member28": "[168 × number; non-null 168; e.g. 1.39]",
+          "snowfall_member29": "[168 × number; non-null 168; e.g. 1.54]",
+          "snowfall_member30": "[168 × number; non-null 168; e.g. 1.67]",
+          "snowfall_member31": "[168 × number; non-null 168; e.g. 1.2]",
+          "snowfall_member32": "[168 × number; non-null 168; e.g. 1.24]",
+          "snowfall_member33": "[168 × number; non-null 168; e.g. 1.73]",
+          "snowfall_member34": "[168 × number; non-null 168; e.g. 1.12]",
+          "snowfall_member35": "[168 × number; non-null 168; e.g. 0.13]",
+          "snowfall_member36": "[168 × number; non-null 168; e.g. 1.38]",
+          "snowfall_member37": "[168 × number; non-null 168; e.g. 1.67]",
+          "snowfall_member38": "[168 × number; non-null 168; e.g. 1.81]",
+          "snowfall_member39": "[168 × number; non-null 168; e.g. 1.21]",
+          "snowfall_member40": "[168 × number; non-null 168; e.g. 1.31]",
+          "snowfall_member41": "[168 × number; non-null 168; e.g. 1]",
+          "snowfall_member42": "[168 × number; non-null 168; e.g. 1.63]",
+          "snowfall_member43": "[168 × number; non-null 168; e.g. 1.17]",
+          "snowfall_member44": "[168 × number; non-null 168; e.g. 1.81]",
+          "snowfall_member45": "[168 × number; non-null 168; e.g. 1.7]",
+          "snowfall_member46": "[168 × number; non-null 168; e.g. 1.34]",
+          "snowfall_member47": "[168 × number; non-null 168; e.g. 1.98]",
+          "snowfall_member48": "[168 × number; non-null 168; e.g. 1.12]",
+          "snowfall_member49": "[168 × number; non-null 168; e.g. 1.74]",
+          "snowfall_member50": "[168 × number; non-null 168; e.g. 1.55]",
+          "wind_gusts_10m": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member01": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member02": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member03": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member04": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member05": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member06": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member07": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member08": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member09": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member10": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member11": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member12": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member13": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member14": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member15": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member16": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member17": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member18": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member19": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member20": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member21": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member22": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member23": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member24": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member25": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member26": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member27": "[168 × object; non-null 0; e.g. null]"
+        }
+      },
+      "analysis": {
+        "variables": 102,
+        "sampleKeys": [
+          "snowfall",
+          "snowfall_member01",
+          "snowfall_member02",
+          "snowfall_member03",
+          "snowfall_member04",
+          "snowfall_member05"
+        ],
+        "hours": 168
+      }
+    },
+    {
+      "name": "ens_icon_seamless",
+      "method": "GET",
+      "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=snowfall%2Cwind_gusts_10m&models=icon_seamless&forecast_days=7&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 137,
+      "bytes": 74734,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "571.6",
+        "date": "Sun, 20 Dec 2026 18:39:40 GMT"
+      },
+      "file": "ens_icon_seamless.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 45.931793,
+        "longitude": 6.46197,
+        "generationtime_ms": 4.444599151611328,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "snowfall": "cm",
+          "snowfall_member01": "cm",
+          "snowfall_member02": "cm",
+          "snowfall_member03": "cm",
+          "snowfall_member04": "cm",
+          "snowfall_member05": "cm",
+          "snowfall_member06": "cm",
+          "snowfall_member07": "cm",
+          "snowfall_member08": "cm",
+          "snowfall_member09": "cm",
+          "snowfall_member10": "cm",
+          "snowfall_member11": "cm",
+          "snowfall_member12": "cm",
+          "snowfall_member13": "cm",
+          "snowfall_member14": "cm",
+          "snowfall_member15": "cm",
+          "snowfall_member16": "cm",
+          "snowfall_member17": "cm",
+          "snowfall_member18": "cm",
+          "snowfall_member19": "cm",
+          "snowfall_member20": "cm",
+          "snowfall_member21": "cm",
+          "snowfall_member22": "cm",
+          "snowfall_member23": "cm",
+          "snowfall_member24": "cm",
+          "snowfall_member25": "cm",
+          "snowfall_member26": "cm",
+          "snowfall_member27": "cm",
+          "snowfall_member28": "cm",
+          "snowfall_member29": "cm",
+          "snowfall_member30": "cm",
+          "snowfall_member31": "cm",
+          "snowfall_member32": "cm",
+          "snowfall_member33": "cm",
+          "snowfall_member34": "cm",
+          "snowfall_member35": "cm",
+          "snowfall_member36": "cm",
+          "snowfall_member37": "cm",
+          "snowfall_member38": "cm",
+          "snowfall_member39": "cm",
+          "wind_gusts_10m": "km/h",
+          "wind_gusts_10m_member01": "km/h",
+          "wind_gusts_10m_member02": "km/h",
+          "wind_gusts_10m_member03": "km/h",
+          "wind_gusts_10m_member04": "km/h",
+          "wind_gusts_10m_member05": "km/h",
+          "wind_gusts_10m_member06": "km/h",
+          "wind_gusts_10m_member07": "km/h",
+          "wind_gusts_10m_member08": "km/h",
+          "wind_gusts_10m_member09": "km/h",
+          "wind_gusts_10m_member10": "km/h",
+          "wind_gusts_10m_member11": "km/h",
+          "wind_gusts_10m_member12": "km/h",
+          "wind_gusts_10m_member13": "km/h",
+          "wind_gusts_10m_member14": "km/h",
+          "wind_gusts_10m_member15": "km/h",
+          "wind_gusts_10m_member16": "km/h",
+          "wind_gusts_10m_member17": "km/h",
+          "wind_gusts_10m_member18": "km/h",
+          "wind_gusts_10m_member19": "km/h",
+          "wind_gusts_10m_member20": "km/h",
+          "wind_gusts_10m_member21": "km/h",
+          "wind_gusts_10m_member22": "km/h",
+          "wind_gusts_10m_member23": "km/h",
+          "wind_gusts_10m_member24": "km/h",
+          "wind_gusts_10m_member25": "km/h",
+          "wind_gusts_10m_member26": "km/h",
+          "wind_gusts_10m_member27": "km/h",
+          "wind_gusts_10m_member28": "km/h",
+          "wind_gusts_10m_member29": "km/h",
+          "wind_gusts_10m_member30": "km/h",
+          "wind_gusts_10m_member31": "km/h",
+          "wind_gusts_10m_member32": "km/h",
+          "wind_gusts_10m_member33": "km/h",
+          "wind_gusts_10m_member34": "km/h",
+          "wind_gusts_10m_member35": "km/h",
+          "wind_gusts_10m_member36": "km/h",
+          "wind_gusts_10m_member37": "km/h",
+          "wind_gusts_10m_member38": "km/h"
+        },
+        "hourly": {
+          "time": "[168 × string; non-null 168; e.g. \"2026-12-20T00:00\"]",
+          "snowfall": "[168 × number; non-null 168; e.g. 1.33]",
+          "snowfall_member01": "[168 × number; non-null 168; e.g. 1.61]",
+          "snowfall_member02": "[168 × number; non-null 168; e.g. 0.84]",
+          "snowfall_member03": "[168 × number; non-null 168; e.g. 1.61]",
+          "snowfall_member04": "[168 × number; non-null 168; e.g. 1.47]",
+          "snowfall_member05": "[168 × number; non-null 168; e.g. 2.31]",
+          "snowfall_member06": "[168 × number; non-null 168; e.g. 1.19]",
+          "snowfall_member07": "[168 × number; non-null 168; e.g. 1.33]",
+          "snowfall_member08": "[168 × number; non-null 168; e.g. 1.4]",
+          "snowfall_member09": "[168 × number; non-null 168; e.g. 1.68]",
+          "snowfall_member10": "[168 × number; non-null 168; e.g. 1.19]",
+          "snowfall_member11": "[168 × number; non-null 168; e.g. 1.75]",
+          "snowfall_member12": "[168 × number; non-null 168; e.g. 1.75]",
+          "snowfall_member13": "[168 × number; non-null 168; e.g. 1.89]",
+          "snowfall_member14": "[168 × number; non-null 168; e.g. 1.75]",
+          "snowfall_member15": "[168 × number; non-null 168; e.g. 1.75]",
+          "snowfall_member16": "[168 × number; non-null 168; e.g. 1.82]",
+          "snowfall_member17": "[168 × number; non-null 168; e.g. 1.54]",
+          "snowfall_member18": "[168 × number; non-null 168; e.g. 0.7]",
+          "snowfall_member19": "[168 × number; non-null 168; e.g. 0.91]",
+          "snowfall_member20": "[168 × number; non-null 168; e.g. 1.61]",
+          "snowfall_member21": "[168 × number; non-null 168; e.g. 1.54]",
+          "snowfall_member22": "[168 × number; non-null 168; e.g. 0.91]",
+          "snowfall_member23": "[168 × number; non-null 168; e.g. 1.12]",
+          "snowfall_member24": "[168 × number; non-null 168; e.g. 2.1]",
+          "snowfall_member25": "[168 × number; non-null 168; e.g. 0.98]",
+          "snowfall_member26": "[168 × number; non-null 168; e.g. 0.98]",
+          "snowfall_member27": "[168 × number; non-null 168; e.g. 1.54]",
+          "snowfall_member28": "[168 × number; non-null 168; e.g. 1.33]",
+          "snowfall_member29": "[168 × number; non-null 168; e.g. 1.54]",
+          "snowfall_member30": "[168 × number; non-null 168; e.g. 1.26]",
+          "snowfall_member31": "[168 × number; non-null 168; e.g. 1.54]",
+          "snowfall_member32": "[168 × number; non-null 168; e.g. 1.89]",
+          "snowfall_member33": "[168 × number; non-null 168; e.g. 1.4]",
+          "snowfall_member34": "[168 × number; non-null 168; e.g. 1.68]",
+          "snowfall_member35": "[168 × number; non-null 168; e.g. 1.54]",
+          "snowfall_member36": "[168 × number; non-null 168; e.g. 1.4]",
+          "snowfall_member37": "[168 × number; non-null 168; e.g. 0.63]",
+          "snowfall_member38": "[168 × number; non-null 168; e.g. 1.47]",
+          "snowfall_member39": "[168 × number; non-null 168; e.g. 0.91]",
+          "wind_gusts_10m": "[168 × number; non-null 134; e.g. 16.9]",
+          "wind_gusts_10m_member01": "[168 × number; non-null 134; e.g. 19.1]",
+          "wind_gusts_10m_member02": "[168 × number; non-null 134; e.g. 19.8]",
+          "wind_gusts_10m_member03": "[168 × number; non-null 134; e.g. 32]",
+          "wind_gusts_10m_member04": "[168 × number; non-null 134; e.g. 17.3]",
+          "wind_gusts_10m_member05": "[168 × number; non-null 134; e.g. 53.3]",
+          "wind_gusts_10m_member06": "[168 × number; non-null 134; e.g. 23.4]",
+          "wind_gusts_10m_member07": "[168 × number; non-null 134; e.g. 31]",
+          "wind_gusts_10m_member08": "[168 × number; non-null 134; e.g. 27.7]",
+          "wind_gusts_10m_member09": "[168 × number; non-null 134; e.g. 15.5]",
+          "wind_gusts_10m_member10": "[168 × number; non-null 134; e.g. 22.3]",
+          "wind_gusts_10m_member11": "[168 × number; non-null 134; e.g. 44.6]",
+          "wind_gusts_10m_member12": "[168 × number; non-null 134; e.g. 48.2]",
+          "wind_gusts_10m_member13": "[168 × number; non-null 134; e.g. 43.2]",
+          "wind_gusts_10m_member14": "[168 × number; non-null 134; e.g. 39.6]",
+          "wind_gusts_10m_member15": "[168 × number; non-null 134; e.g. 33.5]",
+          "wind_gusts_10m_member16": "[168 × number; non-null 134; e.g. 23.8]",
+          "wind_gusts_10m_member17": "[168 × number; non-null 134; e.g. 39.6]",
+          "wind_gusts_10m_member18": "[168 × number; non-null 134; e.g. 29.5]",
+          "wind_gusts_10m_member19": "[168 × number; non-null 134; e.g. 15.1]",
+          "wind_gusts_10m_member20": "[168 × number; non-null 134; e.g. 34.9]",
+          "wind_gusts_10m_member21": "[168 × number; non-null 134; e.g. 36.4]",
+          "wind_gusts_10m_member22": "[168 × number; non-null 134; e.g. 27.7]",
+          "wind_gusts_10m_member23": "[168 × number; non-null 134; e.g. 25.6]",
+          "wind_gusts_10m_member24": "[168 × number; non-null 134; e.g. 40.7]",
+          "wind_gusts_10m_member25": "[168 × number; non-null 134; e.g. 26.6]",
+          "wind_gusts_10m_member26": "[168 × number; non-null 134; e.g. 19.1]",
+          "wind_gusts_10m_member27": "[168 × number; non-null 134; e.g. 43.2]",
+          "wind_gusts_10m_member28": "[168 × number; non-null 134; e.g. 40.3]",
+          "wind_gusts_10m_member29": "[168 × number; non-null 134; e.g. 58]",
+          "wind_gusts_10m_member30": "[168 × number; non-null 134; e.g. 33.1]",
+          "wind_gusts_10m_member31": "[168 × number; non-null 134; e.g. 23]",
+          "wind_gusts_10m_member32": "[168 × number; non-null 134; e.g. 40]",
+          "wind_gusts_10m_member33": "[168 × number; non-null 134; e.g. 21.2]",
+          "wind_gusts_10m_member34": "[168 × number; non-null 134; e.g. 48.6]",
+          "wind_gusts_10m_member35": "[168 × number; non-null 134; e.g. 28.8]",
+          "wind_gusts_10m_member36": "[168 × number; non-null 134; e.g. 40]",
+          "wind_gusts_10m_member37": "[168 × number; non-null 134; e.g. 32.4]",
+          "wind_gusts_10m_member38": "[168 × number; non-null 134; e.g. 33.8]"
+        }
+      },
+      "analysis": {
+        "variables": 80,
+        "sampleKeys": [
+          "snowfall",
+          "snowfall_member01",
+          "snowfall_member02",
+          "snowfall_member03",
+          "snowfall_member04",
+          "snowfall_member05"
+        ],
+        "hours": 168
+      }
+    },
+    {
+      "name": "ens_icon_eu",
+      "method": "GET",
+      "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=snowfall%2Cwind_gusts_10m&models=icon_eu&forecast_days=7&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 137,
+      "bytes": 74734,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "563.6",
+        "date": "Sun, 20 Dec 2026 18:39:40 GMT"
+      },
+      "file": "ens_icon_eu.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 45.931793,
+        "longitude": 6.46197,
+        "generationtime_ms": 1.443624496459961,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "snowfall": "cm",
+          "snowfall_member01": "cm",
+          "snowfall_member02": "cm",
+          "snowfall_member03": "cm",
+          "snowfall_member04": "cm",
+          "snowfall_member05": "cm",
+          "snowfall_member06": "cm",
+          "snowfall_member07": "cm",
+          "snowfall_member08": "cm",
+          "snowfall_member09": "cm",
+          "snowfall_member10": "cm",
+          "snowfall_member11": "cm",
+          "snowfall_member12": "cm",
+          "snowfall_member13": "cm",
+          "snowfall_member14": "cm",
+          "snowfall_member15": "cm",
+          "snowfall_member16": "cm",
+          "snowfall_member17": "cm",
+          "snowfall_member18": "cm",
+          "snowfall_member19": "cm",
+          "snowfall_member20": "cm",
+          "snowfall_member21": "cm",
+          "snowfall_member22": "cm",
+          "snowfall_member23": "cm",
+          "snowfall_member24": "cm",
+          "snowfall_member25": "cm",
+          "snowfall_member26": "cm",
+          "snowfall_member27": "cm",
+          "snowfall_member28": "cm",
+          "snowfall_member29": "cm",
+          "snowfall_member30": "cm",
+          "snowfall_member31": "cm",
+          "snowfall_member32": "cm",
+          "snowfall_member33": "cm",
+          "snowfall_member34": "cm",
+          "snowfall_member35": "cm",
+          "snowfall_member36": "cm",
+          "snowfall_member37": "cm",
+          "snowfall_member38": "cm",
+          "snowfall_member39": "cm",
+          "wind_gusts_10m": "km/h",
+          "wind_gusts_10m_member01": "km/h",
+          "wind_gusts_10m_member02": "km/h",
+          "wind_gusts_10m_member03": "km/h",
+          "wind_gusts_10m_member04": "km/h",
+          "wind_gusts_10m_member05": "km/h",
+          "wind_gusts_10m_member06": "km/h",
+          "wind_gusts_10m_member07": "km/h",
+          "wind_gusts_10m_member08": "km/h",
+          "wind_gusts_10m_member09": "km/h",
+          "wind_gusts_10m_member10": "km/h",
+          "wind_gusts_10m_member11": "km/h",
+          "wind_gusts_10m_member12": "km/h",
+          "wind_gusts_10m_member13": "km/h",
+          "wind_gusts_10m_member14": "km/h",
+          "wind_gusts_10m_member15": "km/h",
+          "wind_gusts_10m_member16": "km/h",
+          "wind_gusts_10m_member17": "km/h",
+          "wind_gusts_10m_member18": "km/h",
+          "wind_gusts_10m_member19": "km/h",
+          "wind_gusts_10m_member20": "km/h",
+          "wind_gusts_10m_member21": "km/h",
+          "wind_gusts_10m_member22": "km/h",
+          "wind_gusts_10m_member23": "km/h",
+          "wind_gusts_10m_member24": "km/h",
+          "wind_gusts_10m_member25": "km/h",
+          "wind_gusts_10m_member26": "km/h",
+          "wind_gusts_10m_member27": "km/h",
+          "wind_gusts_10m_member28": "km/h",
+          "wind_gusts_10m_member29": "km/h",
+          "wind_gusts_10m_member30": "km/h",
+          "wind_gusts_10m_member31": "km/h",
+          "wind_gusts_10m_member32": "km/h",
+          "wind_gusts_10m_member33": "km/h",
+          "wind_gusts_10m_member34": "km/h",
+          "wind_gusts_10m_member35": "km/h",
+          "wind_gusts_10m_member36": "km/h",
+          "wind_gusts_10m_member37": "km/h",
+          "wind_gusts_10m_member38": "km/h"
+        },
+        "hourly": {
+          "time": "[168 × string; non-null 168; e.g. \"2026-12-20T00:00\"]",
+          "snowfall": "[168 × number; non-null 134; e.g. 1.33]",
+          "snowfall_member01": "[168 × number; non-null 134; e.g. 1.61]",
+          "snowfall_member02": "[168 × number; non-null 134; e.g. 0.84]",
+          "snowfall_member03": "[168 × number; non-null 134; e.g. 1.61]",
+          "snowfall_member04": "[168 × number; non-null 134; e.g. 1.47]",
+          "snowfall_member05": "[168 × number; non-null 134; e.g. 2.31]",
+          "snowfall_member06": "[168 × number; non-null 134; e.g. 1.19]",
+          "snowfall_member07": "[168 × number; non-null 134; e.g. 1.33]",
+          "snowfall_member08": "[168 × number; non-null 134; e.g. 1.4]",
+          "snowfall_member09": "[168 × number; non-null 134; e.g. 1.68]",
+          "snowfall_member10": "[168 × number; non-null 134; e.g. 1.19]",
+          "snowfall_member11": "[168 × number; non-null 134; e.g. 1.75]",
+          "snowfall_member12": "[168 × number; non-null 134; e.g. 1.75]",
+          "snowfall_member13": "[168 × number; non-null 134; e.g. 1.89]",
+          "snowfall_member14": "[168 × number; non-null 134; e.g. 1.75]",
+          "snowfall_member15": "[168 × number; non-null 134; e.g. 1.75]",
+          "snowfall_member16": "[168 × number; non-null 134; e.g. 1.82]",
+          "snowfall_member17": "[168 × number; non-null 134; e.g. 1.54]",
+          "snowfall_member18": "[168 × number; non-null 134; e.g. 0.7]",
+          "snowfall_member19": "[168 × number; non-null 134; e.g. 0.91]",
+          "snowfall_member20": "[168 × number; non-null 134; e.g. 1.61]",
+          "snowfall_member21": "[168 × number; non-null 134; e.g. 1.54]",
+          "snowfall_member22": "[168 × number; non-null 134; e.g. 0.91]",
+          "snowfall_member23": "[168 × number; non-null 134; e.g. 1.12]",
+          "snowfall_member24": "[168 × number; non-null 134; e.g. 2.1]",
+          "snowfall_member25": "[168 × number; non-null 134; e.g. 0.98]",
+          "snowfall_member26": "[168 × number; non-null 134; e.g. 0.98]",
+          "snowfall_member27": "[168 × number; non-null 134; e.g. 1.54]",
+          "snowfall_member28": "[168 × number; non-null 134; e.g. 1.33]",
+          "snowfall_member29": "[168 × number; non-null 134; e.g. 1.54]",
+          "snowfall_member30": "[168 × number; non-null 134; e.g. 1.26]",
+          "snowfall_member31": "[168 × number; non-null 134; e.g. 1.54]",
+          "snowfall_member32": "[168 × number; non-null 134; e.g. 1.89]",
+          "snowfall_member33": "[168 × number; non-null 134; e.g. 1.4]",
+          "snowfall_member34": "[168 × number; non-null 134; e.g. 1.68]",
+          "snowfall_member35": "[168 × number; non-null 134; e.g. 1.54]",
+          "snowfall_member36": "[168 × number; non-null 134; e.g. 1.4]",
+          "snowfall_member37": "[168 × number; non-null 134; e.g. 0.63]",
+          "snowfall_member38": "[168 × number; non-null 134; e.g. 1.47]",
+          "snowfall_member39": "[168 × number; non-null 134; e.g. 0.91]",
+          "wind_gusts_10m": "[168 × number; non-null 134; e.g. 16.9]",
+          "wind_gusts_10m_member01": "[168 × number; non-null 134; e.g. 19.1]",
+          "wind_gusts_10m_member02": "[168 × number; non-null 134; e.g. 19.8]",
+          "wind_gusts_10m_member03": "[168 × number; non-null 134; e.g. 32]",
+          "wind_gusts_10m_member04": "[168 × number; non-null 134; e.g. 17.3]",
+          "wind_gusts_10m_member05": "[168 × number; non-null 134; e.g. 53.3]",
+          "wind_gusts_10m_member06": "[168 × number; non-null 134; e.g. 23.4]",
+          "wind_gusts_10m_member07": "[168 × number; non-null 134; e.g. 31]",
+          "wind_gusts_10m_member08": "[168 × number; non-null 134; e.g. 27.7]",
+          "wind_gusts_10m_member09": "[168 × number; non-null 134; e.g. 15.5]",
+          "wind_gusts_10m_member10": "[168 × number; non-null 134; e.g. 22.3]",
+          "wind_gusts_10m_member11": "[168 × number; non-null 134; e.g. 44.6]",
+          "wind_gusts_10m_member12": "[168 × number; non-null 134; e.g. 48.2]",
+          "wind_gusts_10m_member13": "[168 × number; non-null 134; e.g. 43.2]",
+          "wind_gusts_10m_member14": "[168 × number; non-null 134; e.g. 39.6]",
+          "wind_gusts_10m_member15": "[168 × number; non-null 134; e.g. 33.5]",
+          "wind_gusts_10m_member16": "[168 × number; non-null 134; e.g. 23.8]",
+          "wind_gusts_10m_member17": "[168 × number; non-null 134; e.g. 39.6]",
+          "wind_gusts_10m_member18": "[168 × number; non-null 134; e.g. 29.5]",
+          "wind_gusts_10m_member19": "[168 × number; non-null 134; e.g. 15.1]",
+          "wind_gusts_10m_member20": "[168 × number; non-null 134; e.g. 34.9]",
+          "wind_gusts_10m_member21": "[168 × number; non-null 134; e.g. 36.4]",
+          "wind_gusts_10m_member22": "[168 × number; non-null 134; e.g. 27.7]",
+          "wind_gusts_10m_member23": "[168 × number; non-null 134; e.g. 25.6]",
+          "wind_gusts_10m_member24": "[168 × number; non-null 134; e.g. 40.7]",
+          "wind_gusts_10m_member25": "[168 × number; non-null 134; e.g. 26.6]",
+          "wind_gusts_10m_member26": "[168 × number; non-null 134; e.g. 19.1]",
+          "wind_gusts_10m_member27": "[168 × number; non-null 134; e.g. 43.2]",
+          "wind_gusts_10m_member28": "[168 × number; non-null 134; e.g. 40.3]",
+          "wind_gusts_10m_member29": "[168 × number; non-null 134; e.g. 58]",
+          "wind_gusts_10m_member30": "[168 × number; non-null 134; e.g. 33.1]",
+          "wind_gusts_10m_member31": "[168 × number; non-null 134; e.g. 23]",
+          "wind_gusts_10m_member32": "[168 × number; non-null 134; e.g. 40]",
+          "wind_gusts_10m_member33": "[168 × number; non-null 134; e.g. 21.2]",
+          "wind_gusts_10m_member34": "[168 × number; non-null 134; e.g. 48.6]",
+          "wind_gusts_10m_member35": "[168 × number; non-null 134; e.g. 28.8]",
+          "wind_gusts_10m_member36": "[168 × number; non-null 134; e.g. 40]",
+          "wind_gusts_10m_member37": "[168 × number; non-null 134; e.g. 32.4]",
+          "wind_gusts_10m_member38": "[168 × number; non-null 134; e.g. 33.8]"
+        }
+      },
+      "analysis": {
+        "variables": 80,
+        "sampleKeys": [
+          "snowfall",
+          "snowfall_member01",
+          "snowfall_member02",
+          "snowfall_member03",
+          "snowfall_member04",
+          "snowfall_member05"
+        ],
+        "hours": 168
+      }
+    },
+    {
+      "name": "ens_icon_global",
+      "method": "GET",
+      "url": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=45.9045&longitude=6.4235&elevation=2400&hourly=snowfall%2Cwind_gusts_10m&models=icon_global&forecast_days=7&timezone=Europe%2FParis",
+      "status": 200,
+      "ms": 129,
+      "bytes": 75116,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "555.6",
+        "date": "Sun, 20 Dec 2026 18:39:40 GMT"
+      },
+      "file": "ens_icon_global.json",
+      "truncated": false,
+      "shape": {
+        "latitude": 45.791004,
+        "longitude": 6.7368255,
+        "generationtime_ms": 0.7278919219970703,
+        "utc_offset_seconds": 3600,
+        "timezone": "Europe/Paris",
+        "timezone_abbreviation": "GMT+1",
+        "elevation": 2400,
+        "hourly_units": {
+          "time": "iso8601",
+          "snowfall": "cm",
+          "snowfall_member01": "cm",
+          "snowfall_member02": "cm",
+          "snowfall_member03": "cm",
+          "snowfall_member04": "cm",
+          "snowfall_member05": "cm",
+          "snowfall_member06": "cm",
+          "snowfall_member07": "cm",
+          "snowfall_member08": "cm",
+          "snowfall_member09": "cm",
+          "snowfall_member10": "cm",
+          "snowfall_member11": "cm",
+          "snowfall_member12": "cm",
+          "snowfall_member13": "cm",
+          "snowfall_member14": "cm",
+          "snowfall_member15": "cm",
+          "snowfall_member16": "cm",
+          "snowfall_member17": "cm",
+          "snowfall_member18": "cm",
+          "snowfall_member19": "cm",
+          "snowfall_member20": "cm",
+          "snowfall_member21": "cm",
+          "snowfall_member22": "cm",
+          "snowfall_member23": "cm",
+          "snowfall_member24": "cm",
+          "snowfall_member25": "cm",
+          "snowfall_member26": "cm",
+          "snowfall_member27": "cm",
+          "snowfall_member28": "cm",
+          "snowfall_member29": "cm",
+          "snowfall_member30": "cm",
+          "snowfall_member31": "cm",
+          "snowfall_member32": "cm",
+          "snowfall_member33": "cm",
+          "snowfall_member34": "cm",
+          "snowfall_member35": "cm",
+          "snowfall_member36": "cm",
+          "snowfall_member37": "cm",
+          "snowfall_member38": "cm",
+          "snowfall_member39": "cm",
+          "wind_gusts_10m": "undefined",
+          "wind_gusts_10m_member01": "undefined",
+          "wind_gusts_10m_member02": "undefined",
+          "wind_gusts_10m_member03": "undefined",
+          "wind_gusts_10m_member04": "undefined",
+          "wind_gusts_10m_member05": "undefined",
+          "wind_gusts_10m_member06": "undefined",
+          "wind_gusts_10m_member07": "undefined",
+          "wind_gusts_10m_member08": "undefined",
+          "wind_gusts_10m_member09": "undefined",
+          "wind_gusts_10m_member10": "undefined",
+          "wind_gusts_10m_member11": "undefined",
+          "wind_gusts_10m_member12": "undefined",
+          "wind_gusts_10m_member13": "undefined",
+          "wind_gusts_10m_member14": "undefined",
+          "wind_gusts_10m_member15": "undefined",
+          "wind_gusts_10m_member16": "undefined",
+          "wind_gusts_10m_member17": "undefined",
+          "wind_gusts_10m_member18": "undefined",
+          "wind_gusts_10m_member19": "undefined",
+          "wind_gusts_10m_member20": "undefined",
+          "wind_gusts_10m_member21": "undefined",
+          "wind_gusts_10m_member22": "undefined",
+          "wind_gusts_10m_member23": "undefined",
+          "wind_gusts_10m_member24": "undefined",
+          "wind_gusts_10m_member25": "undefined",
+          "wind_gusts_10m_member26": "undefined",
+          "wind_gusts_10m_member27": "undefined",
+          "wind_gusts_10m_member28": "undefined",
+          "wind_gusts_10m_member29": "undefined",
+          "wind_gusts_10m_member30": "undefined",
+          "wind_gusts_10m_member31": "undefined",
+          "wind_gusts_10m_member32": "undefined",
+          "wind_gusts_10m_member33": "undefined",
+          "wind_gusts_10m_member34": "undefined",
+          "wind_gusts_10m_member35": "undefined",
+          "wind_gusts_10m_member36": "undefined",
+          "wind_gusts_10m_member37": "undefined",
+          "wind_gusts_10m_member38": "undefined"
+        },
+        "hourly": {
+          "time": "[168 × string; non-null 168; e.g. \"2026-12-20T00:00\"]",
+          "snowfall": "[168 × number; non-null 168; e.g. 1.75]",
+          "snowfall_member01": "[168 × number; non-null 168; e.g. 1.33]",
+          "snowfall_member02": "[168 × number; non-null 168; e.g. 1.12]",
+          "snowfall_member03": "[168 × number; non-null 168; e.g. 2.1]",
+          "snowfall_member04": "[168 × number; non-null 168; e.g. 2.1]",
+          "snowfall_member05": "[168 × number; non-null 168; e.g. 2.8]",
+          "snowfall_member06": "[168 × number; non-null 168; e.g. 1.19]",
+          "snowfall_member07": "[168 × number; non-null 168; e.g. 1.05]",
+          "snowfall_member08": "[168 × number; non-null 168; e.g. 2.45]",
+          "snowfall_member09": "[168 × number; non-null 168; e.g. 2.38]",
+          "snowfall_member10": "[168 × number; non-null 168; e.g. 0.56]",
+          "snowfall_member11": "[168 × number; non-null 168; e.g. 2.66]",
+          "snowfall_member12": "[168 × number; non-null 168; e.g. 3.29]",
+          "snowfall_member13": "[168 × number; non-null 168; e.g. 2.66]",
+          "snowfall_member14": "[168 × number; non-null 168; e.g. 1.96]",
+          "snowfall_member15": "[168 × number; non-null 168; e.g. 1.96]",
+          "snowfall_member16": "[168 × number; non-null 168; e.g. 2.31]",
+          "snowfall_member17": "[168 × number; non-null 168; e.g. 2.38]",
+          "snowfall_member18": "[168 × number; non-null 168; e.g. 1.33]",
+          "snowfall_member19": "[168 × number; non-null 168; e.g. 0.49]",
+          "snowfall_member20": "[168 × number; non-null 168; e.g. 2.17]",
+          "snowfall_member21": "[168 × number; non-null 168; e.g. 2.38]",
+          "snowfall_member22": "[168 × number; non-null 168; e.g. 1.26]",
+          "snowfall_member23": "[168 × number; non-null 168; e.g. 2.24]",
+          "snowfall_member24": "[168 × number; non-null 168; e.g. 1.05]",
+          "snowfall_member25": "[168 × number; non-null 168; e.g. 0.7]",
+          "snowfall_member26": "[168 × number; non-null 168; e.g. 0.42]",
+          "snowfall_member27": "[168 × number; non-null 168; e.g. 3.29]",
+          "snowfall_member28": "[168 × number; non-null 168; e.g. 2.45]",
+          "snowfall_member29": "[168 × number; non-null 168; e.g. 3.36]",
+          "snowfall_member30": "[168 × number; non-null 168; e.g. 2.1]",
+          "snowfall_member31": "[168 × number; non-null 168; e.g. 0.77]",
+          "snowfall_member32": "[168 × number; non-null 168; e.g. 1.33]",
+          "snowfall_member33": "[168 × number; non-null 168; e.g. 1.54]",
+          "snowfall_member34": "[168 × number; non-null 168; e.g. 1.89]",
+          "snowfall_member35": "[168 × number; non-null 168; e.g. 2.66]",
+          "snowfall_member36": "[168 × number; non-null 168; e.g. 2.38]",
+          "snowfall_member37": "[168 × number; non-null 168; e.g. 0.84]",
+          "snowfall_member38": "[168 × number; non-null 168; e.g. 2.31]",
+          "snowfall_member39": "[168 × number; non-null 168; e.g. 0.42]",
+          "wind_gusts_10m": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member01": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member02": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member03": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member04": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member05": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member06": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member07": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member08": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member09": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member10": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member11": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member12": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member13": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member14": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member15": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member16": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member17": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member18": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member19": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member20": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member21": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member22": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member23": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member24": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member25": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member26": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member27": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member28": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member29": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member30": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member31": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member32": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member33": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member34": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member35": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member36": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member37": "[168 × object; non-null 0; e.g. null]",
+          "wind_gusts_10m_member38": "[168 × object; non-null 0; e.g. null]"
+        }
+      },
+      "analysis": {
+        "variables": 80,
+        "sampleKeys": [
+          "snowfall",
+          "snowfall_member01",
+          "snowfall_member02",
+          "snowfall_member03",
+          "snowfall_member04",
+          "snowfall_member05"
+        ],
+        "hours": 168
+      }
+    },
+    {
+      "name": "om_meta_meteofrance_arome_france_hd",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/data/meteofrance_arome_france_hd/static/meta.json",
+      "status": 200,
+      "ms": 49,
+      "bytes": 591,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "last-modified": "Sun, 20 Dec 2026 16:13:51 GMT",
+        "etag": "\"1797783231-591\"",
+        "date": "Sun, 20 Dec 2026 18:39:41 GMT"
+      },
+      "file": "om_meta_meteofrance_arome_france_hd.json",
+      "truncated": false,
+      "shape": {
+        "chunk_time_length": 108,
+        "crs_wkt": "GEOGCRS[\"WGS 84\",\n    DATUM[\"World Geodetic System 1984\",\n        ELLIPSOID[\"WGS 84\",6378137,298.257223563]],\n    CS[ell…",
+        "data_end_time": 1797955200,
+        "last_run_availability_time": 1797783179,
+        "last_run_initialisation_time": 1797768000,
+        "last_run_modification_time": 1797783179,
+        "temporal_resolution_seconds": 3600,
+        "update_interval_seconds": 10800
+      }
+    },
+    {
+      "name": "om_meta_meteofrance_arome_france0025",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/data/meteofrance_arome_france0025/static/meta.json",
+      "status": 200,
+      "ms": 49,
+      "bytes": 591,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "last-modified": "Sun, 20 Dec 2026 16:05:47 GMT",
+        "etag": "\"1797782747-591\"",
+        "date": "Sun, 20 Dec 2026 18:39:41 GMT"
+      },
+      "file": "om_meta_meteofrance_arome_france0025.json",
+      "truncated": false,
+      "shape": {
+        "chunk_time_length": 108,
+        "crs_wkt": "GEOGCRS[\"WGS 84\",\n    DATUM[\"World Geodetic System 1984\",\n        ELLIPSOID[\"WGS 84\",6378137,298.257223563]],\n    CS[ell…",
+        "data_end_time": 1797955200,
+        "last_run_availability_time": 1797782691,
+        "last_run_initialisation_time": 1797768000,
+        "last_run_modification_time": 1797782691,
+        "temporal_resolution_seconds": 3600,
+        "update_interval_seconds": 10800
+      }
+    },
+    {
+      "name": "om_meta_meteofrance_arpege_europe",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/data/meteofrance_arpege_europe/static/meta.json",
+      "status": 200,
+      "ms": 49,
+      "bytes": 591,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "last-modified": "Sun, 20 Dec 2026 16:05:56 GMT",
+        "etag": "\"1797782756-591\"",
+        "date": "Sun, 20 Dec 2026 18:39:41 GMT"
+      },
+      "file": "om_meta_meteofrance_arpege_europe.json",
+      "truncated": false,
+      "shape": {
+        "chunk_time_length": 186,
+        "crs_wkt": "GEOGCRS[\"WGS 84\",\n    DATUM[\"World Geodetic System 1984\",\n        ELLIPSOID[\"WGS 84\",6378137,298.257223563]],\n    CS[ell…",
+        "data_end_time": 1798138800,
+        "last_run_availability_time": 1797782713,
+        "last_run_initialisation_time": 1797768000,
+        "last_run_modification_time": 1797782713,
+        "temporal_resolution_seconds": 3600,
+        "update_interval_seconds": 21600
+      }
+    },
+    {
+      "name": "om_meta_ecmwf_ifs025",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/data/ecmwf_ifs025/static/meta.json",
+      "status": 200,
+      "ms": 49,
+      "bytes": 596,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "last-modified": "Sun, 20 Dec 2026 13:08:17 GMT",
+        "etag": "\"1797772097-596\"",
+        "date": "Sun, 20 Dec 2026 18:39:41 GMT"
+      },
+      "file": "om_meta_ecmwf_ifs025.json",
+      "truncated": false,
+      "shape": {
+        "chunk_time_length": 104,
+        "crs_wkt": "GEOGCRS[\"WGS 84\",\n    DATUM[\"World Geodetic System 1984\",\n        ELLIPSOID[\"WGS 84\",6378137,298.257223563]],\n    CS[ell…",
+        "data_end_time": 1798275600,
+        "last_run_availability_time": 1797772017,
+        "last_run_initialisation_time": 1797746400,
+        "last_run_modification_time": 1797772017,
+        "temporal_resolution_seconds": 10800,
+        "update_interval_seconds": 21600
+      }
+    },
+    {
+      "name": "om_meta_ecmwf_ifs",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/data/ecmwf_ifs/static/meta.json",
+      "status": 200,
+      "ms": 49,
+      "bytes": 658,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "last-modified": "Sun, 20 Dec 2026 14:10:34 GMT",
+        "etag": "\"1797775834-658\"",
+        "date": "Sun, 20 Dec 2026 18:39:41 GMT"
+      },
+      "file": "om_meta_ecmwf_ifs.json",
+      "truncated": false,
+      "shape": {
+        "chunk_time_length": 504,
+        "crs_wkt": "GEOGCRS[\"Reduced Gaussian Grid\",\n    DATUM[\"World Geodetic System 1984\",\n        ELLIPSOID[\"WGS 84\",6378137,298.25722356…",
+        "data_end_time": 1798268400,
+        "last_run_availability_time": 1797768498,
+        "last_run_initialisation_time": 1797746400,
+        "last_run_modification_time": 1797768498,
+        "temporal_resolution_seconds": 3600,
+        "update_interval_seconds": 21600
+      }
+    },
+    {
+      "name": "om_meta_dwd_icon_d2",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/data/dwd_icon_d2/static/meta.json",
+      "status": 200,
+      "ms": 336,
+      "bytes": 494,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "last-modified": "Sun, 20 Dec 2026 16:40:57 GMT",
+        "etag": "\"1797784857-494\"",
+        "date": "Sun, 20 Dec 2026 18:39:41 GMT"
+      },
+      "file": "om_meta_dwd_icon_d2.json",
+      "truncated": false,
+      "shape": {
+        "chunk_time_length": 121,
+        "crs_wkt": "GEOGCRS[\"ICON Native Grid\",\n    DATUM[\"Sphere\",\n        ELLIPSOID[\"Sphere\",6371229,0]],\n    CS[ellipsoidal,2],\n        A…",
+        "data_end_time": 1797955200,
+        "last_run_availability_time": 1797784827,
+        "last_run_initialisation_time": 1797778800,
+        "last_run_modification_time": 1797784827,
+        "temporal_resolution_seconds": 3600,
+        "update_interval_seconds": 10800
+      }
+    },
+    {
+      "name": "om_meta_dwd_icon_eu",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/data/dwd_icon_eu/static/meta.json",
+      "status": 200,
+      "ms": 96,
+      "bytes": 494,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "last-modified": "Sun, 20 Dec 2026 18:14:29 GMT",
+        "etag": "\"1797790469-494\"",
+        "date": "Sun, 20 Dec 2026 18:39:41 GMT"
+      },
+      "file": "om_meta_dwd_icon_eu.json",
+      "truncated": false,
+      "shape": {
+        "chunk_time_length": 193,
+        "crs_wkt": "GEOGCRS[\"ICON Native Grid\",\n    DATUM[\"Sphere\",\n        ELLIPSOID[\"Sphere\",6371229,0]],\n    CS[ellipsoidal,2],\n        A…",
+        "data_end_time": 1797890400,
+        "last_run_availability_time": 1797790396,
+        "last_run_initialisation_time": 1797778800,
+        "last_run_modification_time": 1797790396,
+        "temporal_resolution_seconds": 3600,
+        "update_interval_seconds": 10800
+      }
+    },
+    {
+      "name": "om_elevation_api",
+      "method": "GET",
+      "url": "https://api.open-meteo.com/v1/elevation?latitude=45.9045,45.8833,45.2977&longitude=6.4235,6.4706,6.58",
+      "status": 200,
+      "ms": 49,
+      "bytes": 38,
+      "contentType": "application/json",
+      "headers": {
+        "x-ratelimit-limit": "600.0",
+        "x-ratelimit-remaining": "569.2",
+        "date": "Sun, 20 Dec 2026 18:39:42 GMT"
+      },
+      "file": "om_elevation_api.json",
+      "truncated": false,
+      "shape": {
+        "elevation": "[3 × number; non-null 3; e.g. 1030]"
+      }
+    },
+    {
+      "name": "bra_liste_massifs",
+      "method": "GET",
+      "url": "https://public-api.meteofrance.fr/public/DPBRA/v1/liste-massifs",
+      "status": 200,
+      "ms": 1165,
+      "bytes": 374530,
+      "contentType": "application/geo+json",
+      "headers": {
+        "last-modified": "Mon, 23 Nov 2026 14:57:29 GMT",
+        "etag": "\"5b702-660f2d018522b\"",
+        "cache-control": "private",
+        "date": "Sun, 20 Dec 2026 18:39:42 GMT"
+      },
+      "file": "bra_liste_massifs.json",
+      "truncated": false,
+      "shape": {
+        "type": "FeatureCollection",
+        "name": "Massifs_ALL_2026",
+        "features": {
+          "[35 items, first]": {
+            "type": "Feature",
+            "properties": {
+              "code": 40,
+              "mountain": "Corse",
+              "title": "Cinto Rotondo",
+              "lon_center": 8.982527810132337,
+              "lat_center": 42.32957507078196,
+              "superficie": 1120.8,
+              "perimetre": 145.35,
+              "ele_min": 500,
+              "ele_max": 2800,
+              "title_short": "CinRo"
+            },
+            "geometry": {
+              "type": "MultiPolygon",
+              "coordinates": {
+                "[1 items, first]": {
+                  "[1 items, first]": "…"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "bra_massif_2_xml",
+      "method": "GET",
+      "url": "https://public-api.meteofrance.fr/public/DPBRA/v1/massif/BRA?id-massif=2&format=xml",
+      "status": 200,
+      "ms": 152,
+      "bytes": 14355,
+      "contentType": "text/xml; charset=utf-8",
+      "headers": {
+        "last-modified": "Sun, 20 Dec 2026 15:00:10 GMT",
+        "cache-control": "private",
+        "date": "Sun, 20 Dec 2026 18:39:43 GMT"
+      },
+      "file": "bra_massif_2_xml.xml",
+      "truncated": false,
+      "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" ?>\r\n<?xml-stylesheet type=\"text/xsl\" href=\"../web/bra.xslt\"?>\r\n<BULLETINS_NEIGE_AVALANCHE xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" TYPEBULLETIN=\"BRA\" ID=\"2\" MASSIF=\"Aravis\" DATEBULLETIN=\"2026-12-20T16:00:00\" DATEECHEANCE=\"2026-12-21T18:00:00\" DATEVALIDITE=\"2026-12-21T18:00:00\" DATEDIFFUSION=\"2026-12-20T15:59:00\" AMENDEMENT=\"false\">\n  <DateValidite>2026-12-21T18:00:00</DateValidite>\n  <CARTOUCHERISQUE>\n    <RISQUE RISQUE1=\"2\" EVOLURISQUE1=\"\" LOC1=\"&lt;1800\" ALTITUDE=\"1800\" RISQUE2=\"3\""
+    },
+    {
+      "name": "bra_massif_3_xml",
+      "method": "GET",
+      "url": "https://public-api.meteofrance.fr/public/DPBRA/v1/massif/BRA?id-massif=3&format=xml",
+      "status": 200,
+      "ms": 124,
+      "bytes": 14775,
+      "contentType": "text/xml; charset=utf-8",
+      "headers": {
+        "last-modified": "Sun, 20 Dec 2026 15:00:35 GMT",
+        "cache-control": "private",
+        "date": "Sun, 20 Dec 2026 18:39:44 GMT"
+      },
+      "file": "bra_massif_3_xml.xml",
+      "truncated": false,
+      "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" ?>\r\n<?xml-stylesheet type=\"text/xsl\" href=\"../web/bra.xslt\"?>\r\n<BULLETINS_NEIGE_AVALANCHE xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" TYPEBULLETIN=\"BRA\" ID=\"3\" MASSIF=\"Mont-Blanc\" DATEBULLETIN=\"2026-12-20T16:00:00\" DATEECHEANCE=\"2026-12-21T18:00:00\" DATEVALIDITE=\"2026-12-21T18:00:00\" DATEDIFFUSION=\"2026-12-20T16:00:00\" AMENDEMENT=\"false\">\n  <DateValidite>2026-12-21T18:00:00</DateValidite>\n  <CARTOUCHERISQUE>\n    <RISQUE RISQUE1=\"2\" EVOLURISQUE1=\"\" LOC1=\"&lt;1800\" ALTITUDE=\"1800\" RISQUE2"
+    },
+    {
+      "name": "bra_massif_1_xml",
+      "method": "GET",
+      "url": "https://public-api.meteofrance.fr/public/DPBRA/v1/massif/BRA?id-massif=1&format=xml",
+      "status": 200,
+      "ms": 124,
+      "bytes": 14350,
+      "contentType": "text/xml; charset=utf-8",
+      "headers": {
+        "last-modified": "Sun, 20 Dec 2026 15:00:25 GMT",
+        "cache-control": "private",
+        "date": "Sun, 20 Dec 2026 18:39:46 GMT"
+      },
+      "file": "bra_massif_1_xml.xml",
+      "truncated": false,
+      "preview": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\" ?>\r\n<?xml-stylesheet type=\"text/xsl\" href=\"../web/bra.xslt\"?>\r\n<BULLETINS_NEIGE_AVALANCHE xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" TYPEBULLETIN=\"BRA\" ID=\"1\" MASSIF=\"Chablais\" DATEBULLETIN=\"2026-12-20T16:00:00\" DATEECHEANCE=\"2026-12-21T18:00:00\" DATEVALIDITE=\"2026-12-21T18:00:00\" DATEDIFFUSION=\"2026-12-20T16:00:00\" AMENDEMENT=\"false\">\n  <DateValidite>2026-12-21T18:00:00</DateValidite>\n  <CARTOUCHERISQUE>\n    <RISQUE RISQUE1=\"2\" EVOLURISQUE1=\"\" LOC1=\"&lt;1800\" ALTITUDE=\"1800\" RISQUE2=\""
+    },
+    {
+      "name": "skiradar_page1",
+      "method": "GET",
+      "url": "https://api.skiradar.fr/api/v1/geo-feed?niche=montagne&limit=500",
+      "status": 200,
+      "ms": 1834,
+      "bytes": 772361,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "30",
+        "last-modified": "Sun, 20 Dec 2026 09:32:42 GMT",
+        "etag": "W/\"6be802de422bf6d391d6ac83ee524125\"",
+        "cache-control": "public, max-age=300, s-maxage=300",
+        "date": "Sun, 20 Dec 2026 18:39:49 GMT"
+      },
+      "file": "skiradar_page1.json",
+      "truncated": false,
+      "shape": {
+        "version": "2026-09-23.2",
+        "generatedAt": "2026-12-20T18:39:48.267Z",
+        "site": "https://skiradar.fr",
+        "licence": "Données factuelles (altitudes, pistes, prix relevés) réutilisables avec attribution « skiradar.fr » et lien vers la fich…",
+        "sources": {
+          "site-officiel": {
+            "nom": "Site officiel de la station — relevé SkiRadar",
+            "detail": "page publiée par la station, son office de tourisme, l’exploitant de son domaine ou le système d’information touristique…"
+          },
+          "anmsm": {
+            "nom": "ANMSM — Association nationale des maires des stations de montagne",
+            "detail": "ce que la station DÉCLARE elle-même dans les flux de l’association : chiffres du domaine, prix du forfait (saison non pr…",
+            "url": "https://www.anmsm.fr/"
+          },
+          "strmtg": {
+            "nom": "STRMTG — registre des remontées mécaniques (base CAIRN)",
+            "detail": "parc recensé par l’État (Service technique des remontées mécaniques et des transports guidés), appareil par appareil",
+            "licence": "Licence Ouverte",
+            "url": "https://www.strmtg.developpement-durable.gouv.fr/base-de-donnees-cairn-a398.html"
+          },
+          "wikidata": {
+            "nom": "Wikidata / IGN",
+            "detail": "altitude du village (propriété P2044, le plus souvent reprise de l’IGN), posée à la création de la fiche",
+            "licence": "CC0 1.0",
+            "url": "https://www.wikidata.org/"
+          },
+          "osm": {
+            "nom": "OpenStreetMap",
+            "detail": "tracés relevés sur la carte, longueurs mesurées sur la géométrie",
+            "licence": "ODbL 1.0",
+            "url": "https://www.openstreetmap.org/copyright"
+          },
+          "meteo-france": {
+            "nom": "Météo-France — Données climatologiques de base, quotidiennes",
+            "detail": "hauteur de neige au sol relevée à 6 h au poste indiqué, à son altitude",
+            "licence": "Licence Ouverte 2.0",
+            "url": "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes/"
+          },
+          "meteo-france-nivo": {
+            "nom": "Météo-France — réseau nivo-météorologique",
+            "detail": "hauteur de neige du jour au poste nivo le plus proche (`poste`, `posteAltitude`, `distanceKm`), quand la station ne publ…",
+            "licence": "Licence Ouverte 2.0",
+            "url": "https://www.data.gouv.fr/datasets/archive-reseau-nivo-meteorologique/"
+          },
+          "bulletin-station": {
+            "nom": "Bulletin publié par la station",
+            "detail": "le flux que l’éditeur de la station (`editeur` : Lumiplan…) publie pour elle, ou pour son domaine relié (`domaine`) — ja…"
+          },
+          "datatourisme": {
+            "nom": "DATAtourisme",
+            "detail": "fichiers régionaux des points d’intérêt touristiques, publiés sur data.gouv.fr",
+            "licence": "Licence Ouverte",
+            "url": "https://www.datatourisme.fr/"
+          },
+          "esf": {
+            "nom": "École du Ski Français — annuaire esf.net",
+            "detail": "effectifs déclarés par chaque école",
+            "url": "https://www.esf.net/"
+          }
+        },
+        "notes": {
+          "chiffres": "`altitudes` et `pistes` suivent une préséance par champ : relevé du site officiel de la station (`site-officiel`) > chif…",
+          "lecture": "Dans les blocs `nordique`, `snowparks`, `neigeObservee`, `planPistes`, `activites` et `ecoleDeSki`, une clé ABSENTE sign…",
+          "ouverture": "`neige.pistesOuvertes` / `pistesTotal` / `remonteesOuvertes` / `remonteesTotal` sont les compteurs que la STATION publie…",
+          "damage": "`neige.damage` est la DÉCLARATION horodatée de l’exploitant, piste par piste, agrégée — `declarees` en est le dénominate…",
+          "nordique": "Itinéraires de ski de fond NOMMÉS du domaine nordique rattaché, mesurés sur leur géométrie ; `plusLongs` en donne les 3 …",
+          "snowparks": "Zones `piste:type=snow_park` cartographiées. OpenStreetMap ne tague pas les modules (kickers, rails, boxes) : ce compte …",
+          "neigeObservee": "Hauteur de neige au sol MESURÉE au poste indiqué, à SON altitude — souvent plus bas que le haut du domaine. Hivers compl…",
+          "planPistes": "LIEN vers le plan des pistes officiel de la station, avec la date du fichier lue sur le serveur ; `editeur` nomme qui le…",
+          "activites": "Activités hors ski recensées autour de la station et rattachées par distance. Compte par type ; les noms, communes et di…",
+          "ecoleDeSki": "`moniteursAnglophones` est le compteur déclaré par l’école elle-même. Les compteurs par langue se recoupent (un moniteur…",
+          "neige": "Bulletin du JOUR : périmé en 24 h. Toujours lire `releveLe` avant de citer une hauteur. Un relevé de plus de 48 h n’est …",
+          "forfaits": "LE prix que la page affiche. `perimetre: \"domaine\"` = le forfait du domaine relié complet, nommé `nomForfait` (il peut a…"
+        },
+        "page": 1,
+        "totalPages": 1,
+        "total": 315,
+        "stations": {
+          "[315 items, first]": {
+            "id": "abondance",
+            "name": "Abondance",
+            "url": "https://skiradar.fr/stations/abondance",
+            "wikidata": "https://www.wikidata.org/wiki/Q4668292",
+            "massif": "alpes-du-nord",
+            "domaine": "Portes du Soleil",
+            "commune": "Abondance",
+            "geo": {
+              "lat": 46.26667,
+              "lng": 6.7325
+            },
+            "altitudes": {
+              "village": 1096,
+              "bas": 942,
+              "sommet": 1758
+            },
+            "pistes": {
+              "km": null,
+              "kmDomaineRelie": 600,
+              "domaineRelie": "Portes du Soleil",
+              "vertes": null,
+              "bleues": null,
+              "rouges": null,
+              "noires": null,
+              "remontees": 9,
+              "nordiqueKm": null,
+              "snowpark": false
+            },
+            "sourcesChiffres": {
+              "kmPistesRelie": {
+                "source": "site-officiel",
+                "url": "https://www.portesdusoleil.com/en-hiver/skier-dans-les-portes-du-soleil/",
+                "date": "2026-09-23"
+              },
+              "altitudeVillage": {
+                "source": "wikidata",
+                "url": null,
+                "date": null
+              },
+              "altitudeMin": {
+                "source": "osm",
+                "url": "https://www.openstreetmap.org/#map=14/46.26667/6.7325",
+                "date": "2026-10-01T03:52:06.240Z"
+              },
+              "altitudeMax": {
+                "source": "strmtg",
+                "url": "https://www.strmtg.developpement-durable.gouv.fr/base-de-donnees-cairn-a398.html",
+                "date": "2025-01-01"
+              },
+              "nbRemontees": {
+                "source": "strmtg",
+                "url": "https://www.strmtg.developpement-durable.gouv.fr/base-de-donnees-cairn-a398.html",
+                "date": "2025-01-01"
+              }
+            },
+            "nordique": null,
+            "snowparks": null,
+            "neigeObservee": {
+              "statut": "mesure",
+              "poste": "CHATEL",
+              "posteAltitude": 1155,
+              "distanceKm": 6.7,
+              "hivers": 39,
+              "periode": "1983-2021",
+              "joursSkiablesMoyen": 70,
+              "source": "meteo-france",
+              "releveLe": "2026-09-12"
+            },
+            "planPistes": null,
+            "activites": {
+              "total": 16,
+              "parType": {
+                "patinoire": 4,
+                "musee": 1,
+                "parapente": 3,
+                "piscine": 3,
+                "cinema": 3,
+                "spa-thermes": 1,
+                "luge": 1
+              },
+              "rayonKm": 10,
+              "source": "datatourisme",
+              "dateFichier": "2026-12-11"
+            },
+            "ecoleDeSki": {
+              "nom": "ESF Abondance",
+              "moniteurs": 20,
+              "moniteursAnglophones": 12,
+              "site": "https://www.esf-abondance.com/",
+              "source": "esf"
+            },
+            "forfaits": {
+              "jourAdulte": 73,
+              "sixJoursAdulte": 373,
+              "saisonAdulte": null,
+              "jourEnfant": 55,
+              "nomForfait": "Portes du Soleil",
+              "perimetre": "domaine",
+              "saison": "2026-2027",
+              "source": "site-officiel",
+              "sourceUrl": "https://www.portesdusoleil.com/app/uploads/lesportesdusoleil/2026/10/TARIFS-2026-2027-PDS-EUROS.pdf",
+              "releveLe": "2026-12-17T15:00:00.000Z",
+              "releveSur": "avoriaz",
+              "domaineRelie": null
+            },
+            "neige": {
+              "statut": "partiel",
+              "basCm": 5,
+              "hautCm": 110,
+              "pistesOuvertes": 3,
+              "pistesTotal": 14,
+              "remonteesOuvertes": 4,
+              "remonteesTotal": 9,
+              "pistesParNiveau": {
+                "vertes": {
+                  "ouvertes": "…",
+                  "total": "…"
+                },
+                "bleues": {
+                  "ouvertes": "…",
+                  "total": "…"
+                },
+                "rouges": {
+                  "ouvertes": "…",
+                  "total": "…"
+                },
+                "noires": {
+                  "ouvertes": "…",
+                  "total": "…"
+                }
+              },
+              "derniereChute": null,
+              "releveLe": "2026-12-20T09:22:00.000Z",
+              "source": "bulletin-station",
+              "sourceUrl": "https://hiver.abondance-tourisme.com/ski-alpin/domaine-abondance/",
+              "editeur": "Lumiplan"
+            },
+            "webcams": 4,
+            "siteOfficiel": "https://www.leman-mountains-explore.com/decouvrir/les-stations/station-dabondance",
+            "resume": "Abondance est une station de ski dans les Alpes du Nord (Haute-Savoie), au sein du domaine Portes du Soleil.",
+            "updatedAt": "2026-12-10T03:49:13.764Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "skiradar_page2",
+      "method": "GET",
+      "url": "https://api.skiradar.fr/api/v1/geo-feed?niche=montagne&limit=500&page=2",
+      "status": 200,
+      "ms": 211,
+      "bytes": 8067,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "30",
+        "etag": "W/\"d7209d923325db718c43b691f6068eae\"",
+        "cache-control": "public, max-age=300, s-maxage=300",
+        "date": "Sun, 20 Dec 2026 18:39:50 GMT"
+      },
+      "file": "skiradar_page2.json",
+      "truncated": false,
+      "shape": {
+        "version": "2026-09-23.2",
+        "generatedAt": "2026-12-20T18:39:50.010Z",
+        "site": "https://skiradar.fr",
+        "licence": "Données factuelles (altitudes, pistes, prix relevés) réutilisables avec attribution « skiradar.fr » et lien vers la fich…",
+        "sources": {
+          "site-officiel": {
+            "nom": "Site officiel de la station — relevé SkiRadar",
+            "detail": "page publiée par la station, son office de tourisme, l’exploitant de son domaine ou le système d’information touristique…"
+          },
+          "anmsm": {
+            "nom": "ANMSM — Association nationale des maires des stations de montagne",
+            "detail": "ce que la station DÉCLARE elle-même dans les flux de l’association : chiffres du domaine, prix du forfait (saison non pr…",
+            "url": "https://www.anmsm.fr/"
+          },
+          "strmtg": {
+            "nom": "STRMTG — registre des remontées mécaniques (base CAIRN)",
+            "detail": "parc recensé par l’État (Service technique des remontées mécaniques et des transports guidés), appareil par appareil",
+            "licence": "Licence Ouverte",
+            "url": "https://www.strmtg.developpement-durable.gouv.fr/base-de-donnees-cairn-a398.html"
+          },
+          "wikidata": {
+            "nom": "Wikidata / IGN",
+            "detail": "altitude du village (propriété P2044, le plus souvent reprise de l’IGN), posée à la création de la fiche",
+            "licence": "CC0 1.0",
+            "url": "https://www.wikidata.org/"
+          },
+          "osm": {
+            "nom": "OpenStreetMap",
+            "detail": "tracés relevés sur la carte, longueurs mesurées sur la géométrie",
+            "licence": "ODbL 1.0",
+            "url": "https://www.openstreetmap.org/copyright"
+          },
+          "meteo-france": {
+            "nom": "Météo-France — Données climatologiques de base, quotidiennes",
+            "detail": "hauteur de neige au sol relevée à 6 h au poste indiqué, à son altitude",
+            "licence": "Licence Ouverte 2.0",
+            "url": "https://www.data.gouv.fr/datasets/donnees-climatologiques-de-base-quotidiennes/"
+          },
+          "meteo-france-nivo": {
+            "nom": "Météo-France — réseau nivo-météorologique",
+            "detail": "hauteur de neige du jour au poste nivo le plus proche (`poste`, `posteAltitude`, `distanceKm`), quand la station ne publ…",
+            "licence": "Licence Ouverte 2.0",
+            "url": "https://www.data.gouv.fr/datasets/archive-reseau-nivo-meteorologique/"
+          },
+          "bulletin-station": {
+            "nom": "Bulletin publié par la station",
+            "detail": "le flux que l’éditeur de la station (`editeur` : Lumiplan…) publie pour elle, ou pour son domaine relié (`domaine`) — ja…"
+          },
+          "datatourisme": {
+            "nom": "DATAtourisme",
+            "detail": "fichiers régionaux des points d’intérêt touristiques, publiés sur data.gouv.fr",
+            "licence": "Licence Ouverte",
+            "url": "https://www.datatourisme.fr/"
+          },
+          "esf": {
+            "nom": "École du Ski Français — annuaire esf.net",
+            "detail": "effectifs déclarés par chaque école",
+            "url": "https://www.esf.net/"
+          }
+        },
+        "notes": {
+          "chiffres": "`altitudes` et `pistes` suivent une préséance par champ : relevé du site officiel de la station (`site-officiel`) > chif…",
+          "lecture": "Dans les blocs `nordique`, `snowparks`, `neigeObservee`, `planPistes`, `activites` et `ecoleDeSki`, une clé ABSENTE sign…",
+          "ouverture": "`neige.pistesOuvertes` / `pistesTotal` / `remonteesOuvertes` / `remonteesTotal` sont les compteurs que la STATION publie…",
+          "damage": "`neige.damage` est la DÉCLARATION horodatée de l’exploitant, piste par piste, agrégée — `declarees` en est le dénominate…",
+          "nordique": "Itinéraires de ski de fond NOMMÉS du domaine nordique rattaché, mesurés sur leur géométrie ; `plusLongs` en donne les 3 …",
+          "snowparks": "Zones `piste:type=snow_park` cartographiées. OpenStreetMap ne tague pas les modules (kickers, rails, boxes) : ce compte …",
+          "neigeObservee": "Hauteur de neige au sol MESURÉE au poste indiqué, à SON altitude — souvent plus bas que le haut du domaine. Hivers compl…",
+          "planPistes": "LIEN vers le plan des pistes officiel de la station, avec la date du fichier lue sur le serveur ; `editeur` nomme qui le…",
+          "activites": "Activités hors ski recensées autour de la station et rattachées par distance. Compte par type ; les noms, communes et di…",
+          "ecoleDeSki": "`moniteursAnglophones` est le compteur déclaré par l’école elle-même. Les compteurs par langue se recoupent (un moniteur…",
+          "neige": "Bulletin du JOUR : périmé en 24 h. Toujours lire `releveLe` avant de citer une hauteur. Un relevé de plus de 48 h n’est …",
+          "forfaits": "LE prix que la page affiche. `perimetre: \"domaine\"` = le forfait du domaine relié complet, nommé `nomForfait` (il peut a…"
+        },
+        "page": 2,
+        "totalPages": 1,
+        "total": 315,
+        "stations": "[]"
+      }
+    },
+    {
+      "name": "openpiste_health",
+      "method": "GET",
+      "url": "https://open-piste.raed.workers.dev/health",
+      "status": 200,
+      "ms": 348,
+      "bytes": 179,
+      "contentType": "application/json",
+      "headers": {
+        "cache-control": "public, max-age=60",
+        "date": "Sun, 20 Dec 2026 18:39:50 GMT"
+      },
+      "file": "openpiste_health.json",
+      "truncated": false,
+      "shape": {
+        "status": "ok",
+        "stale": false,
+        "resorts": 149,
+        "lifts": 2270,
+        "pistes": 5567,
+        "resortsWithData": {
+          "weather": 149,
+          "lifts": 106,
+          "pistes": 110
+        },
+        "lastSuccessfulScrape": "2026-12-20T14:06:47.340Z"
+      }
+    },
+    {
+      "name": "openpiste_openapi",
+      "method": "GET",
+      "url": "https://open-piste.raed.workers.dev/openapi.json",
+      "status": 200,
+      "ms": 53,
+      "bytes": 9228,
+      "contentType": "application/json",
+      "headers": {
+        "date": "Sun, 20 Dec 2026 18:39:50 GMT"
+      },
+      "file": "openpiste_openapi.json",
+      "truncated": false,
+      "shape": {
+        "openapi": "3.1.0",
+        "info": {
+          "title": "open-piste",
+          "version": "0.1.0",
+          "description": "Open dataset of real-time French ski resort conditions — lift status, piste status, grooming, weather, snow depth, and r…",
+          "license": {
+            "name": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        },
+        "servers": {
+          "[1 items, first]": {
+            "url": "https://open-piste.raed.dev"
+          }
+        },
+        "components": {
+          "schemas": {
+            "ResortSummary": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "…",
+                  "example": "…"
+                },
+                "name": {
+                  "type": "…",
+                  "example": "…"
+                },
+                "region": {
+                  "type": "…",
+                  "enum": "…"
+                },
+                "country": {
+                  "type": "…",
+                  "enum": "…"
+                },
+                "lifts_open": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "lifts_total": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "pistes_open": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "pistes_total": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "base_snow_depth_cm": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "summit_snow_depth_cm": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "avalanche_risk": {
+                  "type": "…",
+                  "nullable": "…",
+                  "minimum": "…",
+                  "maximum": "…"
+                },
+                "updated_at": {
+                  "type": "…",
+                  "nullable": "…",
+                  "format": "…"
+                },
+                "season_open": {
+                  "type": "…",
+                  "nullable": "…",
+                  "format": "…",
+                  "example": "…"
+                },
+                "season_close": {
+                  "type": "…",
+                  "nullable": "…",
+                  "format": "…",
+                  "example": "…"
+                },
+                "is_open": {
+                  "type": "…",
+                  "description": "…"
+                },
+                "in_season": {
+                  "type": "…",
+                  "description": "…"
+                }
+              },
+              "required": "[16 × string; non-null 16; e.g. \"slug\"]"
+            },
+            "Error": {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "…"
+                }
+              },
+              "required": "[1 × string; non-null 1; e.g. \"error\"]"
+            },
+            "ResortDetail": {
+              "type": "object",
+              "properties": {
+                "slug": {
+                  "type": "…"
+                },
+                "season_open": {
+                  "type": "…",
+                  "nullable": "…",
+                  "format": "…"
+                },
+                "season_close": {
+                  "type": "…",
+                  "nullable": "…",
+                  "format": "…"
+                },
+                "is_open": {
+                  "type": "…",
+                  "description": "…"
+                },
+                "in_season": {
+                  "type": "…",
+                  "description": "…"
+                },
+                "weather_updated_at": {
+                  "type": "…",
+                  "nullable": "…",
+                  "format": "…"
+                },
+                "lifts_updated_at": {
+                  "type": "…",
+                  "nullable": "…",
+                  "format": "…"
+                },
+                "pistes_updated_at": {
+                  "type": "…",
+                  "nullable": "…",
+                  "format": "…"
+                },
+                "weather": {
+                  "$ref": "…"
+                },
+                "lifts": {
+                  "type": "…",
+                  "items": "…"
+                },
+                "pistes": {
+                  "type": "…",
+                  "items": "…"
+                }
+              },
+              "required": "[11 × string; non-null 11; e.g. \"slug\"]"
+            },
+            "Weather": {
+              "type": "object",
+              "properties": {
+                "base_elevation_m": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "base_snow_depth_cm": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "base_snow_quality": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "base_fresh_snow_cm": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "base_fresh_snow_date": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "base_temp_morning_c": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "base_temp_afternoon_c": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "summit_elevation_m": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "summit_snow_depth_cm": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "summit_snow_quality": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "summit_fresh_snow_cm": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "summit_fresh_snow_date": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "summit_temp_morning_c": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "summit_temp_afternoon_c": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "wind_speed_kmh": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "wind_direction": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "windchill_c": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "avalanche_risk": {
+                  "type": "…",
+                  "nullable": "…",
+                  "minimum": "…",
+                  "maximum": "…"
+                },
+                "lifts_open": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "lifts_total": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "pistes_open": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "pistes_total": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "green_open": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "green_total": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "blue_open": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "blue_total": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "red_open": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "red_total": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "black_open": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "black_total": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "updated_at": {
+                  "type": "…",
+                  "nullable": "…",
+                  "format": "…"
+                }
+              },
+              "required": "[31 × string; non-null 31; e.g. \"base_elevation_m\"]"
+            },
+            "Lift": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "…",
+                  "example": "…"
+                },
+                "sector": {
+                  "type": "…",
+                  "nullable": "…",
+                  "example": "…"
+                },
+                "lift_type": {
+                  "type": "…",
+                  "nullable": "…",
+                  "enum": "…"
+                },
+                "status": {
+                  "type": "…",
+                  "enum": "…"
+                },
+                "opening_time": {
+                  "type": "…",
+                  "nullable": "…",
+                  "example": "…"
+                },
+                "closing_time": {
+                  "type": "…",
+                  "nullable": "…",
+                  "example": "…"
+                },
+                "updated_at": {
+                  "type": "…",
+                  "format": "…"
+                }
+              },
+              "required": "[7 × string; non-null 7; e.g. \"name\"]"
+            },
+            "Piste": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "…",
+                  "example": "…"
+                },
+                "sector": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "difficulty": {
+                  "type": "…",
+                  "nullable": "…",
+                  "enum": "…"
+                },
+                "activity_type": {
+                  "type": "…",
+                  "nullable": "…",
+                  "enum": "…"
+                },
+                "status": {
+                  "type": "…",
+                  "enum": "…"
+                },
+                "grooming": {
+                  "type": "…",
+                  "nullable": "…",
+                  "enum": "…"
+                },
+                "opening_time": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "closing_time": {
+                  "type": "…",
+                  "nullable": "…"
+                },
+                "updated_at": {
+                  "type": "…",
+                  "format": "…"
+                }
+              },
+              "required": "[9 × string; non-null 9; e.g. \"name\"]"
+            },
+            "Health": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "…",
+                  "enum": "…"
+                },
+                "stale": {
+                  "type": "…"
+                },
+                "resorts": {
+                  "type": "…"
+                },
+                "lifts": {
+                  "type": "…"
+                },
+                "pistes": {
+                  "type": "…"
+                },
+                "resortsWithData": {
+                  "type": "…",
+                  "properties": "…",
+                  "required": "…"
+                },
+                "lastSuccessfulScrape": {
+                  "type": "…",
+                  "nullable": "…",
+                  "format": "…"
+                }
+              },
+              "required": "[7 × string; non-null 7; e.g. \"status\"]"
+            }
+          },
+          "parameters": {}
+        },
+        "paths": {
+          "/resorts": {
+            "get": {
+              "summary": "List all resorts with latest weather summary",
+              "operationId": "listResorts",
+              "responses": {
+                "200": {
+                  "description": "…",
+                  "content": "…"
+                },
+                "500": {
+                  "description": "…",
+                  "content": "…"
+                }
+              }
+            }
+          },
+          "/resorts/{slug}": {
+            "get": {
+              "summary": "Current state for one resort",
+              "operationId": "getResort",
+              "parameters": {
+                "[1 items, first]": {
+                  "schema": "…",
+                  "required": "…",
+                  "name": "…",
+                  "in": "…"
+                }
+              },
+              "responses": {
+                "200": {
+                  "description": "…",
+                  "content": "…"
+                },
+                "404": {
+                  "description": "…",
+                  "content": "…"
+                },
+                "500": {
+                  "description": "…",
+                  "content": "…"
+                }
+              }
+            }
+          },
+          "/health": {
+            "get": {
+              "summary": "Health check",
+              "operationId": "healthCheck",
+              "responses": {
+                "200": {
+                  "description": "…",
+                  "content": "…"
+                },
+                "500": {
+                  "description": "…",
+                  "content": "…"
+                },
+                "503": {
+                  "description": "…",
+                  "content": "…"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "openpiste_resorts",
+      "method": "GET",
+      "url": "https://open-piste.raed.workers.dev/resorts",
+      "status": 200,
+      "ms": 203,
+      "bytes": 50616,
+      "contentType": "application/json",
+      "headers": {
+        "cache-control": "public, max-age=300",
+        "date": "Sun, 20 Dec 2026 18:39:50 GMT"
+      },
+      "file": "openpiste_resorts.json",
+      "truncated": false,
+      "shape": {
+        "[149 items, first]": {
+          "slug": "abondance",
+          "name": "Abondance",
+          "region": "alpes",
+          "country": "fr",
+          "lifts_open": 3,
+          "lifts_total": 9,
+          "pistes_open": 1,
+          "pistes_total": 14,
+          "base_snow_depth_cm": 5,
+          "summit_snow_depth_cm": 110,
+          "avalanche_risk": 1,
+          "updated_at": "2026-12-20T05:00:46.945Z",
+          "season_open": "2026-12-19",
+          "season_close": "2027-03-30",
+          "is_open": true,
+          "in_season": true
+        }
+      }
+    },
+    {
+      "name": "openpiste_resort_clusaz",
+      "method": "GET",
+      "url": "https://open-piste.raed.workers.dev/resorts/la-clusaz",
+      "status": 200,
+      "ms": 193,
+      "bytes": 30425,
+      "contentType": "application/json",
+      "headers": {
+        "cache-control": "public, max-age=300",
+        "date": "Sun, 20 Dec 2026 18:39:50 GMT"
+      },
+      "file": "openpiste_resort_clusaz.json",
+      "truncated": false,
+      "shape": {
+        "slug": "la-clusaz",
+        "season_open": null,
+        "season_close": null,
+        "is_open": true,
+        "in_season": true,
+        "weather_updated_at": "2026-12-20T05:00:57.673Z",
+        "lifts_updated_at": "2026-12-20T05:00:57.673Z",
+        "pistes_updated_at": "2026-12-20T05:00:57.673Z",
+        "weather": {
+          "base_elevation_m": 1040,
+          "base_snow_depth_cm": 50,
+          "base_snow_quality": "artificial",
+          "base_fresh_snow_cm": 2,
+          "base_fresh_snow_date": "2026-12-11",
+          "base_temp_morning_c": 2,
+          "base_temp_afternoon_c": 4,
+          "summit_elevation_m": 2500,
+          "summit_snow_depth_cm": 170,
+          "summit_snow_quality": "hard",
+          "summit_fresh_snow_cm": 30,
+          "summit_fresh_snow_date": "2026-12-11",
+          "summit_temp_morning_c": -5,
+          "summit_temp_afternoon_c": -6,
+          "wind_speed_kmh": 11,
+          "wind_direction": "SW",
+          "windchill_c": null,
+          "avalanche_risk": 3,
+          "lifts_open": 26,
+          "lifts_total": 33,
+          "pistes_open": 31,
+          "pistes_total": 48,
+          "green_open": 6,
+          "green_total": 10,
+          "blue_open": 12,
+          "blue_total": 18,
+          "red_open": 10,
+          "red_total": 14,
+          "black_open": 3,
+          "black_total": 6,
+          "updated_at": "2026-12-20T05:00:57.673Z"
+        },
+        "lifts": {
+          "[33 items, first]": {
+            "name": "Aiguille",
+            "sector": "Aiguille",
+            "lift_type": "chairlift",
+            "status": "scheduled",
+            "opening_time": "09:10",
+            "closing_time": "16:15",
+            "updated_at": "2026-12-19T21:01:00.284Z"
+          }
+        },
+        "pistes": {
+          "[106 items, first]": {
+            "name": "Family Run",
+            "sector": "Aiguille",
+            "difficulty": null,
+            "activity_type": "other",
+            "status": "scheduled",
+            "grooming": "unknown",
+            "opening_time": "09:05",
+            "closing_time": "16:30",
+            "updated_at": "2026-12-19T21:01:00.284Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "openpiste_resort_val-thorens",
+      "method": "GET",
+      "url": "https://open-piste.raed.workers.dev/resorts/val-thorens",
+      "status": 200,
+      "ms": 197,
+      "bytes": 32073,
+      "contentType": "application/json",
+      "headers": {
+        "cache-control": "public, max-age=300",
+        "date": "Sun, 20 Dec 2026 18:39:51 GMT"
+      },
+      "file": "openpiste_resort_val-thorens.json",
+      "truncated": false,
+      "shape": {
+        "slug": "val-thorens",
+        "season_open": "2026-11-21",
+        "season_close": "2027-05-02",
+        "is_open": true,
+        "in_season": true,
+        "weather_updated_at": "2026-12-18T21:01:21.214Z",
+        "lifts_updated_at": "2026-12-18T21:01:21.214Z",
+        "pistes_updated_at": "2026-12-18T21:01:21.214Z",
+        "weather": {
+          "base_elevation_m": 2300,
+          "base_snow_depth_cm": 80,
+          "base_snow_quality": "hard",
+          "base_fresh_snow_cm": 2,
+          "base_fresh_snow_date": "2026-12-14",
+          "base_temp_morning_c": -1,
+          "base_temp_afternoon_c": 0,
+          "summit_elevation_m": 3200,
+          "summit_snow_depth_cm": 150,
+          "summit_snow_quality": "hard",
+          "summit_fresh_snow_cm": 4,
+          "summit_fresh_snow_date": "2026-12-14",
+          "summit_temp_morning_c": -3,
+          "summit_temp_afternoon_c": -3,
+          "wind_speed_kmh": 27,
+          "wind_direction": "SE",
+          "windchill_c": null,
+          "avalanche_risk": 3,
+          "lifts_open": 29,
+          "lifts_total": 29,
+          "pistes_open": 74,
+          "pistes_total": 84,
+          "green_open": 11,
+          "green_total": 12,
+          "blue_open": 33,
+          "blue_total": 35,
+          "red_open": 24,
+          "red_total": 29,
+          "black_open": 6,
+          "black_total": 8,
+          "updated_at": "2026-12-18T21:01:21.214Z"
+        },
+        "lifts": {
+          "[29 items, first]": {
+            "name": "Boismint.",
+            "sector": "CARON",
+            "lift_type": "detachable_chairlift",
+            "status": "scheduled",
+            "opening_time": "09:05",
+            "closing_time": "16:10",
+            "updated_at": "2026-12-18T21:01:21.214Z"
+          }
+        },
+        "pistes": {
+          "[117 items, first]": {
+            "name": "Armoise",
+            "sector": "CARON",
+            "difficulty": "black",
+            "activity_type": "downhill",
+            "status": "closed",
+            "grooming": "unknown",
+            "opening_time": "09:05",
+            "closing_time": "16:20",
+            "updated_at": "2026-12-16T05:01:23.306Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "openpiste_resort_flaine",
+      "method": "GET",
+      "url": "https://open-piste.raed.workers.dev/resorts/flaine",
+      "status": 200,
+      "ms": 187,
+      "bytes": 24296,
+      "contentType": "application/json",
+      "headers": {
+        "cache-control": "public, max-age=300",
+        "date": "Sun, 20 Dec 2026 18:39:51 GMT"
+      },
+      "file": "openpiste_resort_flaine.json",
+      "truncated": false,
+      "shape": {
+        "slug": "flaine",
+        "season_open": null,
+        "season_close": null,
+        "is_open": true,
+        "in_season": true,
+        "weather_updated_at": "2026-12-20T05:00:49.367Z",
+        "lifts_updated_at": "2026-12-20T05:00:49.367Z",
+        "pistes_updated_at": "2026-12-20T05:00:49.367Z",
+        "weather": {
+          "base_elevation_m": 1600,
+          "base_snow_depth_cm": 42,
+          "base_snow_quality": "Soufflée",
+          "base_fresh_snow_cm": 1,
+          "base_fresh_snow_date": "2026-12-19",
+          "base_temp_morning_c": -1,
+          "base_temp_afternoon_c": 1,
+          "summit_elevation_m": 2500,
+          "summit_snow_depth_cm": 195,
+          "summit_snow_quality": "fresh",
+          "summit_fresh_snow_cm": 2,
+          "summit_fresh_snow_date": "2026-12-19",
+          "summit_temp_morning_c": -4,
+          "summit_temp_afternoon_c": -6,
+          "wind_speed_kmh": 9,
+          "wind_direction": "S",
+          "windchill_c": null,
+          "avalanche_risk": 3,
+          "lifts_open": 17,
+          "lifts_total": 23,
+          "pistes_open": 34,
+          "pistes_total": 60,
+          "green_open": 8,
+          "green_total": 8,
+          "blue_open": 20,
+          "blue_total": 25,
+          "red_open": 6,
+          "red_total": 22,
+          "black_open": 0,
+          "black_total": 5,
+          "updated_at": "2026-12-20T05:00:49.367Z"
+        },
+        "lifts": {
+          "[23 items, first]": {
+            "name": "TAPIS MICHALET",
+            "sector": "FLAINE - AUP DE VERAN",
+            "lift_type": "magic_carpet",
+            "status": "scheduled",
+            "opening_time": "08:40",
+            "closing_time": "16:30",
+            "updated_at": "2026-12-19T21:00:51.041Z"
+          }
+        },
+        "pistes": {
+          "[84 items, first]": {
+            "name": "AU FIL DE L'AUP BAS",
+            "sector": "FLAINE - AUP DE VERAN",
+            "difficulty": null,
+            "activity_type": "ski_touring",
+            "status": "closed",
+            "grooming": "unknown",
+            "opening_time": null,
+            "closing_time": null,
+            "updated_at": "2026-12-19T14:01:12.845Z"
+          }
+        }
+      }
+    },
+    {
+      "name": "holidays_school",
+      "method": "GET",
+      "url": "https://data.education.gouv.fr/api/explore/v2.1/catalog/datasets/fr-en-calendrier-scolaire/records?where=annee_scolaire%3D%222026-2027%22&limit=100",
+      "status": 200,
+      "ms": 791,
+      "bytes": 22581,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "x-ratelimit-limit": "50000",
+        "x-ratelimit-remaining": "49999",
+        "cache-control": "public, max-age=60",
+        "date": "Sun, 20 Dec 2026 18:39:52 GMT"
+      },
+      "file": "holidays_school.json",
+      "truncated": false,
+      "shape": {
+        "total_count": 218,
+        "results": {
+          "[100 items, first]": {
+            "description": "Vacances de Noël",
+            "population": "-",
+            "start_date": "2026-12-18T23:00:00+00:00",
+            "end_date": "2027-01-03T23:00:00+00:00",
+            "location": "Besançon",
+            "zones": "Zone A",
+            "annee_scolaire": "2026-2027"
+          }
+        }
+      }
+    },
+    {
+      "name": "holidays_public",
+      "method": "GET",
+      "url": "https://calendrier.api.gouv.fr/jours-feries/metropole.json",
+      "status": 200,
+      "ms": 222,
+      "bytes": 8243,
+      "contentType": "application/json; charset=utf-8",
+      "headers": {
+        "last-modified": "Sun, 08 Nov 2026 18:55:09 GMT",
+        "etag": "W/\"6af0c58d-2033\"",
+        "cache-control": "max-age=600",
+        "date": "Sun, 20 Dec 2026 18:39:52 GMT"
+      },
+      "file": "holidays_public.json",
+      "truncated": false,
+      "shape": {
+        "2031-01-01": "1er janvier",
+        "2031-04-14": "Lundi de Pâques",
+        "2031-05-01": "1er mai",
+        "2031-05-08": "8 mai",
+        "2031-05-22": "Ascension",
+        "2031-06-02": "Lundi de Pentecôte",
+        "2031-07-14": "14 juillet",
+        "2031-08-15": "Assomption",
+        "2031-11-01": "Toussaint",
+        "2031-11-11": "11 novembre",
+        "2031-12-25": "Jour de Noël",
+        "2030-01-01": "1er janvier",
+        "2030-04-22": "Lundi de Pâques",
+        "2030-05-01": "1er mai",
+        "2030-05-08": "8 mai",
+        "2030-05-30": "Ascension",
+        "2030-06-10": "Lundi de Pentecôte",
+        "2030-07-14": "14 juillet",
+        "2030-08-15": "Assomption",
+        "2030-11-01": "Toussaint",
+        "2030-11-11": "11 novembre",
+        "2030-12-25": "Jour de Noël",
+        "2029-01-01": "1er janvier",
+        "2029-04-02": "Lundi de Pâques",
+        "2029-05-01": "1er mai",
+        "2029-05-08": "8 mai",
+        "2029-05-10": "Ascension",
+        "2029-05-21": "Lundi de Pentecôte",
+        "2029-07-14": "14 juillet",
+        "2029-08-15": "Assomption",
+        "2029-11-01": "Toussaint",
+        "2029-11-11": "11 novembre",
+        "2029-12-25": "Jour de Noël",
+        "2028-01-01": "1er janvier",
+        "2028-04-17": "Lundi de Pâques",
+        "2028-05-01": "1er mai",
+        "2028-05-08": "8 mai",
+        "2028-05-25": "Ascension",
+        "2028-06-05": "Lundi de Pentecôte",
+        "2028-07-14": "14 juillet",
+        "2028-08-15": "Assomption",
+        "2028-11-01": "Toussaint",
+        "2028-11-11": "11 novembre",
+        "2028-12-25": "Jour de Noël",
+        "2027-01-01": "1er janvier",
+        "2027-03-29": "Lundi de Pâques",
+        "2027-05-01": "1er mai",
+        "2027-05-06": "Ascension",
+        "2027-05-08": "8 mai",
+        "2027-05-17": "Lundi de Pentecôte",
+        "2027-07-14": "14 juillet",
+        "2027-08-15": "Assomption",
+        "2027-11-01": "Toussaint",
+        "2027-11-11": "11 novembre",
+        "2027-12-25": "Jour de Noël",
+        "2026-01-01": "1er janvier",
+        "2026-04-06": "Lundi de Pâques",
+        "2026-05-01": "1er mai",
+        "2026-05-08": "8 mai",
+        "2026-05-14": "Ascension",
+        "2026-05-25": "Lundi de Pentecôte",
+        "2026-07-14": "14 juillet",
+        "2026-08-15": "Assomption",
+        "2026-11-01": "Toussaint",
+        "2026-11-11": "11 novembre",
+        "2026-12-25": "Jour de Noël",
+        "2025-01-01": "1er janvier",
+        "2025-04-21": "Lundi de Pâques",
+        "2025-05-01": "1er mai",
+        "2025-05-08": "8 mai",
+        "2025-05-29": "Ascension",
+        "2025-06-09": "Lundi de Pentecôte",
+        "2025-07-14": "14 juillet",
+        "2025-08-15": "Assomption",
+        "2025-11-01": "Toussaint",
+        "2025-11-11": "11 novembre",
+        "2025-12-25": "Jour de Noël",
+        "2024-01-01": "1er janvier",
+        "2024-04-01": "Lundi de Pâques",
+        "2024-05-01": "1er mai"
+      }
+    },
+    {
+      "name": "overpass_lifts_clusaz",
+      "method": "POST",
+      "url": "https://overpass-api.de/api/interpreter",
+      "status": 200,
+      "ms": 47638,
+      "bytes": 48846,
+      "contentType": "application/json",
+      "headers": {
+        "date": "Sun, 20 Dec 2026 18:40:39 GMT"
+      },
+      "file": "overpass_lifts_clusaz.json",
+      "truncated": false,
+      "shape": {
+        "version": 0.6,
+        "generator": "Overpass API 0.7.62.11 87bfad18",
+        "osm3s": {
+          "timestamp_osm_base": "2026-12-20T18:39:32Z",
+          "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+        },
+        "elements": {
+          "[52 items, first]": {
+            "type": "way",
+            "id": 30239947,
+            "bounds": {
+              "minlat": 45.8939684,
+              "minlon": 6.4068066,
+              "maxlat": 45.9032051,
+              "maxlon": 6.4222491
+            },
+            "nodes": "[10 × number; non-null 10; e.g. 333128262]",
+            "geometry": {
+              "[10 items, first]": {
+                "lat": 45.9032051,
+                "lon": 6.4222491
+              }
+            },
+            "tags": {
+              "aerialway": "gondola",
+              "aerialway:bicycle": "summer",
+              "aerialway:capacity": "1715",
+              "aerialway:occupancy": "8",
+              "name": "Beauregard",
+              "oneway": "no",
+              "ref:FR:CAIRN": "740890"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "osrm_drive_times",
+      "method": "GET",
+      "url": "https://router.project-osrm.org/table/v1/driving/6.1294,45.8992;6.4235,45.9045;6.58,45.2977;6.1239,45.0058;6.5543,44.9387;7.0464,45.3722?sources=0&annotations=duration,distance",
+      "status": 200,
+      "ms": 691,
+      "bytes": 1542,
+      "contentType": "application/json; charset=UTF-8",
+      "headers": {
+        "date": "Sun, 20 Dec 2026 18:40:40 GMT"
+      },
+      "file": "osrm_drive_times.json",
+      "truncated": false,
+      "shape": {
+        "code": "Ok",
+        "distances": {
+          "[1 items, first]": "[6 × number; non-null 6; e.g. 0]"
+        },
+        "destinations": {
+          "[6 items, first]": {
+            "hint": "Ib_AiCO_wIgAAAAABQAAAAAAAABDAAAAAAAAAOHY-D8AAAAABETfQQAAAAAFAAAAAAAAAEMAAABjKwEAOIVdABdfvAL4hl0AwF28AgAArxAAAAAA",
+            "location": "[2 × number; non-null 2; e.g. 6.128952]",
+            "name": "",
+            "distance": 51.60625481
+          }
+        },
+        "durations": {
+          "[1 items, first]": "[6 × number; non-null 6; e.g. 0]"
+        },
+        "sources": {
+          "[1 items, first]": {
+            "hint": "Ib_AiCO_wIgAAAAABQAAAAAAAABDAAAAAAAAAOHY-D8AAAAABETfQQAAAAAFAAAAAAAAAEMAAABjKwEAOIVdABdfvAL4hl0AwF28AgAArxAAAAAA",
+            "location": "[2 × number; non-null 2; e.g. 6.128952]",
+            "name": "",
+            "distance": 51.60625481
+          }
+        }
+      },
+      "analysis": [
+        {
+          "resort": "La Clusaz",
+          "minutes": 41,
+          "km": 31
+        },
+        {
+          "resort": "Val Thorens",
+          "minutes": 111,
+          "km": 108
+        },
+        {
+          "resort": "Les 2 Alpes",
+          "minutes": 147,
+          "km": 176
+        },
+        {
+          "resort": "Serre Chevalier",
+          "minutes": 189,
+          "km": 201
+        },
+        {
+          "resort": "Bonneval-sur-Arc",
+          "minutes": 149,
+          "km": 194
+        }
+      ]
+    }
+  ]
+}
