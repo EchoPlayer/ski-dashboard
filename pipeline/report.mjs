@@ -4,8 +4,8 @@
 import { writeFile } from 'node:fs/promises';
 
 const SAMPLE = [
-  'semnoz', 'la-clusaz', 'le-grand-bornand', 'flaine', 'avoriaz', 'chamonix', 'les-grands-montets',
-  'megeve', 'les-arcs', 'tignes', 'val-thorens', 'alpe-d-huez', 'les-deux-alpes', 'la-grave',
+  'semnoz', 'la-clusaz', 'le-grand-bornand', 'flaine', 'avoriaz', 'chamonix-grands-montets',
+  'megeve', 'les-arcs', 'tignes', 'val-thorens', 'alpe-d-huez', 'les-deux-alpes', 'la-grave', 'serre-chevalier',
 ];
 
 const ago = (iso) => {

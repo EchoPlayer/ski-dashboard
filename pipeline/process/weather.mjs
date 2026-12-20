@@ -214,12 +214,18 @@ export function ensembleDaily(ens) {
 export function ensembleSpread(ensDaily, day) {
   const e = ensDaily?.[day.date];
   if (!e) return null;
+  // The ensemble runs on a 25 km grid and under-reads mountain precipitation, so
+  // only its relative spread is used, scaled around our own forecast.
+  const p10 = percentile(e.precip, 0.1);
+  const p50 = percentile(e.precip, 0.5);
+  const p90 = percentile(e.precip, 0.9);
   const ratio = day.precipMm > 0.3 ? day.snowCm / day.precipMm : 0;
+  const scale = (p) => (p50 > 0.5 ? (day.snowCm ?? 0) * (p / p50) : p * ratio);
   return {
     members: e.precip.length,
-    snowP10: round(percentile(e.precip, 0.1) * ratio),
-    snowP50: round(percentile(e.precip, 0.5) * ratio),
-    snowP90: round(percentile(e.precip, 0.9) * ratio),
+    snowP10: round(scale(p10)),
+    snowP50: round(day.snowCm ?? 0),
+    snowP90: round(scale(p90)),
     precipP10: round(percentile(e.precip, 0.1)),
     precipP90: round(percentile(e.precip, 0.9)),
     gustP50: round(percentile(e.gust, 0.5), 0),

@@ -10,9 +10,14 @@ on:
         description: Download everything even if unchanged
         type: boolean
         default: false
+      retry:
+        description: Retry number (set automatically)
+        type: number
+        default: 0
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: ski-data-job
@@ -56,3 +61,12 @@ jobs:
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -qm "Data $(date -u +%Y-%m-%dT%H:%MZ)"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+
+      - name: Start again on another runner if Open-Meteo refused this one
+        if: hashFiles('retry.txt') != '' && inputs.retry < 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat retry.txt
+          sleep 120
+          gh workflow run update.yml --repo "${{ github.repository }}" -f retry=$(( ${{ inputs.retry || 0 }} + 1 ))

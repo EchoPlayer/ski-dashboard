@@ -9,7 +9,7 @@
   },
   "scripts": {
     "probe": "node pipeline/probe.mjs probe-out",
-    "test": "node --test pipeline/test/"
+    "test": "node --test"
   },
   "dependencies": {
     "fast-xml-parser": "^4.5.0",

@@ -6,15 +6,27 @@ import { depthAtAltitude, riskForAltitude } from '../sources/bra.mjs';
 import { dayContext } from '../sources/holidays.mjs';
 import { hoursBetween, weekday } from '../lib/time.mjs';
 
-/** Pick the fresher of the two resort feeds and compare them. */
+// A feed sometimes reports 0 lifts in total, or zero snow everywhere: treat as "not reported".
+function clean(r) {
+  if (!r) return null;
+  const c = { ...r };
+  if (!c.liftsTotal) { c.liftsOpen = null; c.liftsTotal = null; }
+  if (!c.pistesTotal) { c.pistesOpen = null; c.pistesTotal = null; }
+  if (!c.snowTopCm && !c.snowBottomCm) { c.snowTopCm = null; c.snowBottomCm = null; }
+  return c;
+}
+
+/** Pick the freshest resort feed that has numbers, and compare the two feeds. */
 function resortReport(resort, skiradar, openpiste) {
-  const sr = skiradar?.byId?.[resort.feeds?.skiradar]?.report || null;
-  const op = openpiste?.bySlug?.[resort.feeds?.openpiste] || null;
+  const sr = clean(skiradar?.byId?.[resort.feeds?.skiradar]?.report || null);
+  const op = clean(openpiste?.bySlug?.[resort.feeds?.openpiste] || null);
   const cands = [];
   if (sr?.reportedAt) cands.push({ source: 'skiradar', ...sr });
   if (op?.reportedAt) cands.push({ source: 'openpiste', ...op });
   cands.sort((a, b) => b.reportedAt.localeCompare(a.reportedAt));
-  const best = cands[0] || null;
+  // Freshest report that actually has the numbers (a feed can be recent but empty).
+  const best = cands.find((c) => c.liftsOpen != null) || null;
+  const bestSnow = cands.find((c) => c.snowTopCm != null || c.snowBottomCm != null) || null;
   let liftsAgree = null;
   if (sr?.liftsOpen != null && op?.liftsOpen != null) {
     const tol = Math.max(2, 0.1 * Math.max(sr.liftsTotal || 0, op.liftsTotal || 0));
@@ -25,8 +37,10 @@ function resortReport(resort, skiradar, openpiste) {
     liftsTotal: best?.liftsTotal ?? resort.lifts ?? null,
     pistesOpen: best?.pistesOpen ?? null,
     pistesTotal: best?.pistesTotal ?? null,
-    snowTopCm: best?.snowTopCm ?? null,
-    snowBottomCm: best?.snowBottomCm ?? null,
+    snowTopCm: bestSnow?.snowTopCm ?? null,
+    snowBottomCm: bestSnow?.snowBottomCm ?? null,
+    snowReportedAt: bestSnow?.reportedAt ?? null,
+    snowSource: bestSnow?.source ?? null,
     lastSnowfall: sr?.lastSnowfall ?? null,
     status: sr?.status ?? (op ? (op.isOpen ? 'ouvert' : 'ferme') : null),
     seasonOpen: op?.seasonOpen ?? null,
@@ -43,11 +57,11 @@ function resortReport(resort, skiradar, openpiste) {
 
 /** Snow depth: resort's own figure if recent, otherwise the bulletin's, otherwise the model's. */
 function snowDepth(resort, report, bulletin, summitDay0, staleHours) {
-  const fresh = report.reportedAt && hoursBetween(report.reportedAt) <= staleHours;
+  const fresh = report.snowReportedAt && hoursBetween(report.snowReportedAt) <= staleHours;
   const braTop = bulletin ? depthAtAltitude(bulletin.snowDepth.levels, resort.summit.alt) : null;
   const braBottom = bulletin ? depthAtAltitude(bulletin.snowDepth.levels, resort.base.alt) : null;
   const pick = (resortCm, bra, modelCm) => {
-    if (fresh && resortCm != null) return { cm: resortCm, source: 'resort', at: report.reportedAt };
+    if (fresh && resortCm != null) return { cm: resortCm, source: 'resort', at: report.snowReportedAt, feed: report.snowSource };
     if (bra?.cm != null) return { cm: bra.cm, source: 'avalanche-bulletin', at: bulletin.writtenAt, atAltitude: bra.atAltitude };
     if (modelCm != null) return { cm: modelCm, source: 'model', at: null };
     return { cm: null, source: null, at: null };
