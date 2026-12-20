@@ -1,0 +1,103 @@
+# Powder score and recommendation settings.
+# Edit this file on github.com (pencil icon) and the next scheduled run uses it.
+# Curves are lists of [input, score] points; values in between are interpolated,
+# values outside the list use the nearest end point. Scores go from 0 to 1.
+
+profile: lift-served off-piste
+
+# ── Powder score weights (any numbers; they are scaled to add up to 100) ──
+weights:
+  fresh_snow: 30
+  wind: 15
+  visibility: 15
+  avalanche: 15
+  snow_depth: 10
+  open_terrain: 10
+  snow_quality: 5
+
+# ── Fresh snow ──
+fresh_snow:
+  # How much snow counts, depending on when it fell (relative to the ski day D).
+  timing_weights:
+    overnight: 1.0        # 16:00 the day before → 09:00 on D
+    day_before: 0.6       # 09:00–16:00 the day before
+    two_days_before: 0.4
+    three_days_before: 0.2
+    during_the_day: 0.5   # 09:00–13:00 on D (fresh, but flat light)
+  # Measured at the summit point (cm of snow).
+  curve: [[0, 0], [5, 0.15], [10, 0.35], [20, 0.65], [30, 0.85], [40, 1]]
+
+# ── Wind: strongest gust at the summit between 09:00 and 16:00 (km/h) ──
+wind:
+  hours: [9, 16]
+  curve: [[25, 1], [40, 0.7], [60, 0.3], [80, 0]]
+
+# ── Visibility: half sunshine, half low/mid cloud, lowered when it snows during the day ──
+visibility:
+  hours: [9, 16]
+  sunshine_curve: [[0, 0], [6, 1]]           # hours of sun
+  cloud_curve: [[0, 1], [100, 0]]            # % low+mid cloud at the summit
+  snowing_penalty_per_cm: 0.03               # per cm falling 09:00–16:00
+  snowing_penalty_max: 0.5
+
+# ── Avalanche risk (Météo-France bulletin level for the resort's upper altitude band) ──
+avalanche:
+  level_score: {1: 1.0, 2: 0.9, 3: 0.6, 4: 0.2, 5: 0.0}
+  warn_from_level: 4          # red warning on the card from this level up
+  # Beyond the bulletin's range, estimate from forecast new snow (cm over 2 days):
+  estimate_add_level:
+    - [30, 1]                 # 30 cm or more → +1 level
+    - [60, 2]                 # 60 cm or more → +2 levels
+
+# ── Snow depth (cm): resort report first, then the bulletin, then the model ──
+snow_depth:
+  top_share: 0.7
+  top_curve: [[0, 0], [40, 0.3], [80, 0.6], [120, 0.85], [180, 1]]
+  bottom_curve: [[0, 0], [20, 0.4], [50, 0.8], [80, 1]]
+
+# ── Open terrain: % of lifts open (pistes open if lifts are not reported) ──
+open_terrain:
+  curve: [[0, 0], [50, 0.6], [90, 1]]
+  # Future days: lower it when forecast gusts would close the top lifts.
+  wind_closure_gust_kmh: 70
+  wind_closure_factor: 0.6
+
+# ── Snow quality ──
+snow_quality:
+  rain_on_snow_score: 0.3          # rain at mid-mountain since the last snowfall
+  warm_freezing_level_score: 0.6   # freezing level above mid-mountain during the day
+  ok_score: 1.0
+
+# ── Crowds: points taken off the powder score when comparing days ──
+crowds:
+  weekend_day: 5
+  per_zone_on_holiday: 3       # zones A, B, C (Annecy is in zone A)
+  public_holiday: 5
+  max_penalty: 15
+
+# ── Best-day suggestion ──
+best_day:
+  days_either_side: 2
+  top_resorts_compared: 3              # a day's value = average of its top 3 day scores
+  threshold: 10                        # suggest another day only if it is at least this much better
+  threshold_low_confidence: 20         # ...or this much when that day's forecast is uncertain
+  never_suggest_from_avalanche_level: 4
+
+# ── Forecast confidence ──
+confidence:
+  by_lead_day: {0: high, 1: high, 2: medium, 3: medium, 4: low, 5: low, 6: low}
+  ensemble_spread_cm: 15               # 10th–90th percentile snowfall range that lowers confidence one level
+  model_disagreement_cm: 10            # AROME / ARPEGE / ECMWF difference that lowers it one level
+
+# ── Recommendation shown at the top of the app ──
+recommendation:
+  alternatives: 2                      # how many runner-up resorts to show under the main pick
+  reasons: 3                           # how many reasons to show for a pick
+
+# ── Data age: when a value turns amber (stale) or red (very stale), in hours ──
+stale_hours:
+  forecast: {amber: 8, red: 24}
+  lifts: {amber: 12, red: 36}
+  resort_snow: {amber: 24, red: 72}
+  avalanche: {amber: 30, red: 54}
+  whole_dataset_banner: 6

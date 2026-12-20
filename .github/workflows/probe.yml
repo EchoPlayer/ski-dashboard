@@ -1,0 +1,40 @@
+name: Probe data sources
+
+# Run by hand from the Actions tab (or by Claude during development).
+# Calls every data source once and saves the raw replies to the "probe" branch.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Call every source once
+        env:
+          METEOFRANCE_API_KEY: ${{ secrets.METEOFRANCE_API_KEY }}
+        run: node pipeline/probe.mjs probe-out
+
+      - name: Show summary
+        if: always()
+        run: cat probe-out/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Save results to the probe branch
+        if: always()
+        run: |
+          cd probe-out
+          git init -q -b probe
+          git add -A
+          git -c user.name="ski-dashboard bot" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "Probe $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe
