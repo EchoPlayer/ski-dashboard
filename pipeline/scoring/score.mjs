@@ -310,7 +310,9 @@ export function bestDay(scored, i, dates, cfg, ids = null, firstUsable = 0) {
   if (t.overnight - here.overnight >= 5) why.push(`+${Math.round(t.overnight - here.overnight)} cm fresh snow`);
   if (here.wind != null && t.wind != null && here.wind - t.wind >= 15) why.push(`less wind (gusts ${Math.round(t.wind)} vs ${Math.round(here.wind)} km/h)`);
   if (t.sun - here.sun >= 2) why.push(`sunnier (${round(t.sun)} h vs ${round(here.sun)} h)`);
-  if (t.avalanche != null && here.avalanche != null && t.avalanche !== here.avalanche) why.push(`avalanche risk ${t.avalanche} vs ${here.avalanche}`);
+  const caveats = [];
+  if (t.avalanche != null && here.avalanche != null && t.avalanche < here.avalanche) why.push(`lower avalanche risk (${t.avalanche} vs ${here.avalanche})`);
+  if (t.avalanche != null && here.avalanche != null && t.avalanche > here.avalanche) caveats.push(`avalanche risk higher (${t.avalanche} vs ${here.avalanche})`);
   if (t.crowd.points < here.crowd.points) why.push('fewer crowds');
   const name = dayName(dates[best.k]);
   return {
@@ -323,7 +325,8 @@ export function bestDay(scored, i, dates, cfg, ids = null, firstUsable = 0) {
       bestResort: { id: t.top.id, name: t.top.name },
       confidence: t.confidence,
       reasons: why,
-      note: `${name} looks better${why.length ? `: ${why.join(', ')}` : ''}. Score ${t.value} vs ${here.value} (best: ${t.top.name}; forecast confidence ${t.confidence}).`,
+      caveats,
+      note: `${name} looks better${why.length ? `: ${why.join(', ')}` : ''}. Score ${t.value} vs ${here.value} (best: ${t.top.name}; forecast confidence ${t.confidence}).${caveats.length ? ` Note: ${caveats.join(', ')}.` : ''}`,
     },
     compared,
   };
