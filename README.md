@@ -1,6 +1,6 @@
 # Where to ski
 
-A phone-first web app that tells you **where to ski in the French Alps within about 3 hours of Annecy, and on which day**. It ranks 61 resorts with a 0–100 powder score built from fresh snow, wind, visibility, avalanche risk, snow depth, open lifts and snow quality. It checks whether a nearby day would be clearly better, and can push alerts to your Android phone.
+A phone-first web app that tells you **where to ski in the French Alps, and on which day**. It ranks 61 resorts with a 0–100 powder score built from fresh snow, wind, visibility, avalanche risk, snow depth, open lifts and snow quality. It checks whether a nearby day would be clearly better, and can push alerts to your Android phone.
 
 Live site: **https://echoplayer.github.io/ski-dashboard/**
 
