@@ -232,10 +232,11 @@ async function main() {
   await writeFile(path.join(OUT, 'status.json'), JSON.stringify(status, null, 2));
   await writeReport(latest, path.join(OUT, 'report.md'));
 
-  // Open-Meteo counts its free limit per IP and GitHub runners share IPs: if this
-  // runner was refused, ask the workflow to start again (it usually gets another IP).
-  const blocked = ['forecast', 'ensemble'].filter((k) => !sources[k].ok && !sources[k].reused && /limit|HTTP 429/i.test(sources[k].error || ''));
-  if (blocked.length) await writeFile(path.join(OUT, '..', 'retry.txt'), `Open-Meteo refused this runner (${blocked.join(', ')})\n`);
+  // Open-Meteo counts its free limit per IP and GitHub runners share IPs; some runners
+  // are refused or can't connect at all. If the forecast failed here, ask the workflow
+  // to start again: a new run usually gets another runner and IP.
+  const blocked = ['forecast', 'ensemble'].filter((k) => !sources[k].ok && !sources[k].reused);
+  if (blocked.length && !OFFLINE) await writeFile(path.join(OUT, '..', 'retry.txt'), `Open-Meteo failed on this runner (${blocked.join(', ')}): ${sources[blocked[0]].error?.slice(0, 120)}\n`);
 
   const failed = Object.entries(sources).filter(([, v]) => !v.ok && !v.reused).map(([k]) => k);
   console.log(`Done in ${Math.round((Date.now() - started) / 1000)} s. ${failed.length ? 'Failed (kept last good value): ' + failed.join(', ') : 'All sources OK.'}`);

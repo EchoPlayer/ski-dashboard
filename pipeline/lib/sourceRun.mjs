@@ -23,7 +23,7 @@ export async function runSource(name, fn, previous) {
     const message = String(err?.message || err).slice(0, 500);
     console.log(`  ✗ ${name}: ${message}`);
     if (previous?.data) {
-      return { ...previous, ok: false, stale: true, error: message, failedAt: new Date().toISOString() };
+      return { ...previous, ok: false, stale: true, reused: false, error: message, failedAt: new Date().toISOString() };
     }
     return { ok: false, stale: true, fetchedAt: null, lastSuccessAt: null, sourceTime: null, error: message, failedAt: new Date().toISOString(), meta: {}, data: null };
   }
