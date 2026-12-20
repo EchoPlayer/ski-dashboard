@@ -18,7 +18,7 @@ forecast:
   primary: meteofrance_seamless    # Météo-France AROME/ARPEGE, used wherever it has data (about 4.5 days)
   fallback: ecmwf_ifs              # ECMWF 9 km fills the later days and the variables Météo-France lacks
   freezing_level_model: icon_seamless
-  batch_size: 40                   # points per request
+  batch_size: 15                   # points per request (smaller requests are less likely to time out)
   # Download again only when a model has a new run, or after this many hours anyway.
   refetch_after_hours: 3
 

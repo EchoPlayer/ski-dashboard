@@ -70,7 +70,7 @@ export async function fetchForecast(points, models, { pastDays, forecastDays, ba
       forecast_days: String(forecastDays),
       timezone: 'Europe/Paris',
     });
-    const j = await getJson(`${FORECAST_URL}?${params}`, { timeoutMs: 90_000, retries: 3 });
+    const j = await getJson(`${FORECAST_URL}?${params}`, { timeoutMs: 150_000, retries: 3 });
     const blocks = Array.isArray(j) ? j : [j];
     if (blocks.length !== batch.length) throw new Error(`Open-Meteo returned ${blocks.length} locations for ${batch.length} requested`);
     blocks.forEach((b, k) => {
