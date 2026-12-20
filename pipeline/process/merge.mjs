@@ -13,6 +13,8 @@ function clean(r) {
   if (!c.liftsTotal) { c.liftsOpen = null; c.liftsTotal = null; }
   if (!c.pistesTotal) { c.pistesOpen = null; c.pistesTotal = null; }
   if (!c.snowTopCm && !c.snowBottomCm) { c.snowTopCm = null; c.snowBottomCm = null; }
+  // 0 cm at the top with snow at the bottom is a reporting error.
+  if (c.snowTopCm === 0 && c.snowBottomCm > 0) c.snowTopCm = null;
   return c;
 }
 
@@ -28,7 +30,9 @@ function resortReport(resort, skiradar, openpiste) {
   const best = cands.find((c) => c.liftsOpen != null) || null;
   const bestSnow = cands.find((c) => c.snowTopCm != null || c.snowBottomCm != null) || null;
   let liftsAgree = null;
-  if (sr?.liftsOpen != null && op?.liftsOpen != null) {
+  // Only compare reports from the same half-day; otherwise the older one is just out of date.
+  const sameTime = sr?.reportedAt && op?.reportedAt && Math.abs(new Date(sr.reportedAt) - new Date(op.reportedAt)) <= 12 * 3_600_000;
+  if (sameTime && sr?.liftsOpen != null && op?.liftsOpen != null) {
     const tol = Math.max(2, 0.1 * Math.max(sr.liftsTotal || 0, op.liftsTotal || 0));
     liftsAgree = Math.abs(sr.liftsOpen - op.liftsOpen) <= tol;
   }

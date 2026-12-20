@@ -16,11 +16,17 @@ export async function fetchHolidays({ schoolUrl, publicUrl }) {
   const today = parisDate();
   const years = schoolYears(today);
   const where = `zones in ("Zone A","Zone B","Zone C") and annee_scolaire in (${years.map((y) => `"${y}"`).join(',')})`;
-  const params = new URLSearchParams({ where, limit: '100' });
-  const j = await getJson(`${schoolUrl}?${params}`);
+  // The API returns at most 100 records per call (one per académie), so page through.
+  const records = [];
+  for (let offset = 0; offset < 2000; offset += 100) {
+    const params = new URLSearchParams({ where, limit: '100', offset: String(offset) });
+    const j = await getJson(`${schoolUrl}?${params}`);
+    records.push(...(j.results || []));
+    if (!j.results?.length || records.length >= (j.total_count ?? 0)) break;
+  }
   const seen = new Set();
   const school = [];
-  for (const r of j.results || []) {
+  for (const r of records) {
     // start_date is midnight Paris time of the first day off, written in UTC;
     // end_date is midnight of the day classes resume.
     const firstDay = parisDate(new Date(r.start_date));
@@ -33,6 +39,7 @@ export async function fetchHolidays({ schoolUrl, publicUrl }) {
   }
   school.sort((a, b) => a.firstDay.localeCompare(b.firstDay) || a.zone.localeCompare(b.zone));
   if (!school.length) throw new Error('No school holidays returned');
+  for (const z of ['A', 'B', 'C']) if (!school.some((h) => h.zone === z)) throw new Error(`No holidays found for zone ${z}`);
   const pub = await getJson(publicUrl);
   return { school, public: pub };
 }
