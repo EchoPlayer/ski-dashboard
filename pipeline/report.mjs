@@ -62,6 +62,37 @@ export async function writeReport(latest, file) {
   }
   L.push('', 'Snow in cm at the summit (ensemble 10th–90th percentile). Risk* = bulletin maximum for the day after tomorrow; riskʳ = level posted by the resort.');
 
+  // Stage 2: recommendations.
+  if (latest.recommendations) {
+    const name = (id) => byId[id]?.name ?? id;
+    const dn = (d) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short' });
+    L.push('', '## Where to ski', '');
+    for (const date of latest.dates) {
+      const rec = latest.recommendations[date];
+      if (!rec?.pick) continue;
+      const crowd = rec.crowd?.points ? ` · crowds −${rec.crowd.points} (${rec.crowd.reasons.join(', ')})` : '';
+      L.push(`**${dn(date)}**: ${rec.pick.name} ${rec.pick.score}/100 (${rec.pick.reasons.join(', ') || 'no stand-out reason'}; confidence ${rec.pick.confidence})${crowd}`);
+      if (rec.alternatives.length) L.push(`  also: ${rec.alternatives.map((a) => `${a.name} ${a.score}`).join(', ')}`);
+      if (rec.bestDay?.better) L.push(`  → ${rec.bestDay.better.note}`);
+      else if (rec.bestDay?.maybe) L.push(`  → ${rec.bestDay.maybe.note}`);
+      if (!rec.bestDay?.better && !rec.bestDay?.maybe && rec.bestDay?.compared?.length) L.push(`  best-day check: ${dn(date).split(' ')[0]} ${rec.bestDay.value} vs ${rec.bestDay.compared.map((c) => `${dn(c.date).split(' ')[0]} ${c.value}`).join(', ')}: no clearly better day`);
+      L.push('');
+    }
+    const t = latest.views?.tomorrow;
+    if (t) {
+      const i = latest.dates.indexOf(t);
+      L.push(`## Tomorrow (${dn(t)}): top 12 with score breakdown (points per factor)`, '', '| # | Resort | Score | Fresh snow | Wind | Visibility | Avalanche | Depth | Open | Quality | Inputs |', '|---|---|---|---|---|---|---|---|---|---|---|');
+      latest.recommendations[t].ranking.slice(0, 12).forEach((x, k) => {
+        const r = byId[x.id];
+        const c = r.scores[i].components;
+        const p = (n) => (c[n].points == null ? '–' : c[n].points);
+        L.push(`| ${k + 1} | ${r.name} | **${x.score}** | ${p('fresh_snow')} | ${p('wind')} | ${p('visibility')} | ${p('avalanche')} | ${p('snow_depth')} | ${p('open_terrain')} | ${p('snow_quality')} | ${c.fresh_snow.value} cm counted; gusts ${c.wind.value} km/h (${c.wind.label.split('(')[1]?.replace(')', '') ?? ''}); ${r.days[i].summit?.sunHours} h sun; risk ${c.avalanche.value}; ${c.snow_depth.value} cm; ${c.open_terrain.value ?? '?'}% open |`);
+      });
+      const w = Object.values(latest.recommendations[t].ranking.length ? byId[latest.recommendations[t].ranking[0].id].scores[i].components : {}).map((c) => c.weight);
+      L.push('', `Maximum points per factor: ${['fresh snow', 'wind', 'visibility', 'avalanche', 'depth', 'open', 'quality'].map((n, k) => `${n} ${w[k]}`).join(', ')}.`);
+    }
+  }
+
   // Wind cross-check: forecaster's wind at 2000/2500 m vs model, tomorrow midday.
   L.push('', '## Wind check (tomorrow 12:00): avalanche bulletin forecaster vs model', '', '| Massif | Bulletin wind (km/h) at 2000 / 2500 m | Model gust 10 m / free-air at a summit in that massif |', '|---|---|---|');
   const tomorrow = latest.dates[1];

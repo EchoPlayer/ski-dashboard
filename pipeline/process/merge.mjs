@@ -147,6 +147,7 @@ export function buildResorts({ resorts, dates, nowLabel, blends, ensembles, mass
             ? { level: openpiste.bySlug[r.feeds.openpiste].avalancheRisk, max: openpiste.bySlug[r.feeds.openpiste].avalancheRisk, source: 'resort', writtenAt: openpiste.bySlug[r.feeds.openpiste].reportedAt }
             : null),
         ensemble: summitDaily?.[i] ? ensembleSpread(ensembles?.[r.id], summitDaily[i]) : null,
+        bulletinWind: massif?.windByDate?.[date] ?? null,
       })),
     };
   });
@@ -167,11 +168,30 @@ export function massifsByDate(bulletins, previousMassifs, today) {
     if (b.riskJ2?.date && b.riskJ2.max != null && (!byDate[b.riskJ2.date] || byDate[b.riskJ2.date].kind !== 'bulletin')) {
       byDate[b.riskJ2.date] = { max: b.riskJ2.max, low: null, high: null, splitAltitude: null, kind: 'bulletin-j2', writtenAt: b.writtenAt };
     }
-    out[b.id] = { ...b, byDate };
+    const windByDate = windFromSteps(b, previousMassifs?.[b.id]?.windByDate, today);
+    out[b.id] = { ...b, byDate, windByDate };
   }
   // Massifs whose bulletin failed this run: keep the old one, marked stale.
   for (const [id, m] of Object.entries(previousMassifs || {})) {
-    if (!out[id]) out[id] = { ...m, stale: true, byDate: Object.fromEntries(Object.entries(m.byDate || {}).filter(([d]) => d >= today)) };
+    if (!out[id]) out[id] = { ...m, stale: true, byDate: Object.fromEntries(Object.entries(m.byDate || {}).filter(([d]) => d >= today)), windByDate: windFromSteps(m, m.windByDate, today) };
   }
   return out;
+}
+
+/** Forecasters' wind at their two reference altitudes, by date (06:00 and 12:00 steps). */
+function windFromSteps(b, previous, today) {
+  const windByDate = {};
+  for (const [d, v] of Object.entries(previous || {})) if (d >= today) windByDate[d] = v;
+  for (const st of b.weather?.steps || []) {
+    const d = String(st.time).slice(0, 10);
+    const h = Number(String(st.time).slice(11, 13));
+    if ((h !== 6 && h !== 12) || d < today) continue;
+    const prev = windByDate[d]?.writtenAt === b.writtenAt ? windByDate[d] : null;
+    windByDate[d] = {
+      altitudes: b.weather.windAltitudes,
+      kmh: st.windKmh.map((x, k) => Math.max(x ?? 0, prev?.kmh?.[k] ?? 0)),
+      writtenAt: b.writtenAt,
+    };
+  }
+  return windByDate;
 }

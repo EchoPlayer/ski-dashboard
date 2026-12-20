@@ -28,13 +28,22 @@ fresh_snow:
   curve: [[0, 0], [5, 0.15], [10, 0.35], [20, 0.65], [30, 0.85], [40, 1]]
 
 # ── Wind: strongest gust at the summit between 09:00 and 16:00 (km/h) ──
+# Three estimates, the strongest one counts: the model's 10 m gust, the free-air
+# wind at summit height × a gust factor, and (for the next 2 days) the avalanche
+# forecasters' wind at 2000/2500 m × a gust factor. On 20 Dec 2026 the models read
+# well below the forecasters in several massifs, hence the extra estimates.
 wind:
   hours: [9, 16]
   curve: [[25, 1], [40, 0.7], [60, 0.3], [80, 0]]
+  free_air_gust_factor: 1.3
+  bulletin_gust_factor: 1.4
 
-# ── Visibility: half sunshine, half low/mid cloud, lowered when it snows during the day ──
+# ── Visibility: mostly sunshine, partly low/mid cloud, lowered when it snows during the day ──
+# Sunshine counts more: the model's "low cloud" at a summit is often a sea of
+# clouds below it, while sunshine is computed for the summit itself.
 visibility:
   hours: [9, 16]
+  sunshine_share: 0.7
   sunshine_curve: [[0, 0], [6, 1]]           # hours of sun
   cloud_curve: [[0, 1], [100, 0]]            # % low+mid cloud at the summit
   snowing_penalty_per_cm: 0.03               # per cm falling 09:00–16:00
@@ -48,16 +57,19 @@ avalanche:
   estimate_add_level:
     - [30, 1]                 # 30 cm or more → +1 level
     - [60, 2]                 # 60 cm or more → +2 levels
+  estimate_drop_when_dry_cm: 5  # less than this in 3 days, and level 3+ → −1 level
 
 # ── Snow depth (cm): resort report first, then the bulletin, then the model ──
 snow_depth:
   top_share: 0.7
   top_curve: [[0, 0], [40, 0.3], [80, 0.6], [120, 0.85], [180, 1]]
   bottom_curve: [[0, 0], [20, 0.4], [50, 0.8], [80, 1]]
+  future_new_snow_factor: 0.5      # future days: today's depth + this share of the snow forecast until then (settling)
 
 # ── Open terrain: % of lifts open (pistes open if lifts are not reported) ──
 open_terrain:
   curve: [[0, 0], [50, 0.6], [90, 1]]
+  unknown_score: 0.7               # resort doesn't publish lift status: assume a typical day
   # Future days: lower it when forecast gusts would close the top lifts.
   wind_closure_gust_kmh: 70
   wind_closure_factor: 0.6

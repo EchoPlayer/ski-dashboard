@@ -139,6 +139,7 @@ export function dailySummaries(blend, dates, { dayHours = [9, 16] } = {}) {
         threeDaysBefore: round(sum(s.snow, win(lbl(D3, 9), lbl(D2, 9)))),
         duringTheDay: round(sum(s.snow, win(lbl(D, 9), lbl(D, 13)))),
         skiHours: round(sum(s.snow, skiAccum)),
+        rainLast48h: round(sum(s.rain, win(lbl(D2, 9), lbl(D, 9)))),
       },
       tempMin: round(min(s.temp, wholeDay)),
       tempMax: round(max(s.temp, wholeDay)),

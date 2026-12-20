@@ -8,7 +8,7 @@
 import { mkdir, readFile, writeFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { loadConfig, loadResorts } from './lib/config.mjs';
-import { runSource } from './lib/sourceRun.mjs';
+import { runSource as runSourceOnline } from './lib/sourceRun.mjs';
 import { parisDate, parisHour, addDays, hoursBetween } from './lib/time.mjs';
 import { fetchModelRuns, hasNewRun, fetchForecast, fetchEnsemble } from './sources/openmeteo.mjs';
 import { fetchBulletins, keyExpiry } from './sources/bra.mjs';
@@ -17,11 +17,14 @@ import { fetchHolidays } from './sources/holidays.mjs';
 import { blendPoint, ensembleDaily, packBlend } from './process/weather.mjs';
 import { buildResorts, massifsByDate } from './process/merge.mjs';
 import { writeReport } from './report.mjs';
+import { scoreAll } from './scoring/score.mjs';
 
 const OUT = process.argv[2] || 'out';
 const PREV = process.argv[3] || 'prev';
 const KEY = process.env.METEOFRANCE_API_KEY || '';
 const FORCE = process.env.FORCE_REFRESH === '1';
+// OFFLINE=1: no downloads, recompute everything from the previous data (for development).
+const OFFLINE = process.env.OFFLINE === '1';
 
 async function readJson(file) {
   try {
@@ -29,6 +32,11 @@ async function readJson(file) {
   } catch {
     return null;
   }
+}
+
+async function runSource(name, fn, previous) {
+  if (OFFLINE) return previous ? { ...previous, reused: true } : { ok: false, stale: true, data: null, error: 'offline' };
+  return runSourceOnline(name, fn, previous);
 }
 
 async function main() {
@@ -63,9 +71,10 @@ async function main() {
 
   console.log('Sources:');
   // 1. Model run times (cheap): decide whether the forecast needs downloading.
-  const runs = await fetchModelRuns(allModels);
+  const runs = OFFLINE ? {} : await fetchModelRuns(allModels);
   const prevFc = prevSources.forecast;
   const forecastDue =
+    OFFLINE ||
     FORCE || !prevFc?.ok || !Object.keys(prevBlends).length || hasNewRun(runs, prevFc.fetchedAt) || hoursBetween(prevFc.fetchedAt) >= fc.refetch_after_hours ||
     resorts.some((r) => !prevBlends[r.id]);
 
@@ -100,7 +109,7 @@ async function main() {
 
   // 3. Ensemble (forecast confidence), twice a day is enough.
   const prevEns = prevSources.ensemble;
-  if (FORCE || !prevEns?.ok || hoursBetween(prevEns.fetchedAt) >= cfg.ensemble.refetch_after_hours || resorts.some((r) => !prevEnsembles[r.id])) {
+  if (OFFLINE || FORCE || !prevEns?.ok || hoursBetween(prevEns.fetchedAt) >= cfg.ensemble.refetch_after_hours || resorts.some((r) => !prevEnsembles[r.id])) {
     sources.ensemble = await runSource(
       'ensemble',
       async () => {
@@ -159,7 +168,7 @@ async function main() {
 
   // 6. Holidays: weekly.
   const prevHol = prevSources.holidays;
-  if (!FORCE && prevHol?.ok && prevCache.holidays && hoursBetween(prevHol.fetchedAt) < cfg.holidays.refetch_after_days * 24) {
+  if (!OFFLINE && !FORCE && prevHol?.ok && prevCache.holidays && hoursBetween(prevHol.fetchedAt) < cfg.holidays.refetch_after_days * 24) {
     console.log('  = holidays reused');
     sources.holidays = { ...prevHol, data: prevCache.holidays, reused: true };
   } else {
@@ -178,10 +187,18 @@ async function main() {
     skiradar: sources.skiradar.data, openpiste: sources.openpiste.data, holidays: sources.holidays.data, scoring,
   });
 
-  // 8. Write files.
+  // 8. Scores, recommendations and best-day notes for every date.
+  const generatedAt = new Date().toISOString();
+  const { scored, byDate, views } = scoreAll({ generatedAt, nowLabel, days, dates, resorts: records }, scoring);
+  for (const r of records) r.scores = scored.find((x) => x.id === r.id).days;
+
+  // 9. Write files.
   const sourceMeta = Object.fromEntries(Object.entries(sources).map(([k, v]) => [k, { ...v, data: undefined }]));
   const latest = {
-    generatedAt: new Date().toISOString(),
+    generatedAt,
+    views,
+    recommendations: byDate,
+    scoringProfile: scoring.profile,
     today,
     nowLabel,
     dates,
