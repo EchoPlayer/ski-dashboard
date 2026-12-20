@@ -200,6 +200,8 @@ async function main() {
     recommendations: byDate,
     scoringProfile: scoring.profile,
     staleHours: scoring.stale_hours,
+    // The app re-ranks with the same scoring code (favourites, filters), so it needs the settings.
+    scoringConfig: scoring,
     today,
     nowLabel,
     dates,

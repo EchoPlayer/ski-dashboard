@@ -4,24 +4,25 @@
   import RiskChip from './RiskChip.svelte';
   import { relativeDay, dayLong, drive, cm } from '../lib/format.js';
 
-  let { data, dayIdx, onShow } = $props();
+  // rec: the recommendation for this day (already filtered); compact: smaller, for the weekend view.
+  let { data, dayIdx, rec, today, onShow, compact = false } = $props();
 
   const date = $derived(data.dates[dayIdx]);
-  const rec = $derived(data.recommendations[date]);
+  const crowd = $derived(data.recommendations[date]?.crowd);
   const byId = $derived(Object.fromEntries(data.resorts.map((r) => [r.id, r])));
   const resort = $derived(rec?.pick ? byId[rec.pick.id] : null);
   const s = $derived(resort?.scores[dayIdx]);
   const day = $derived(resort?.days[dayIdx]);
 </script>
 
-<section class="pick" aria-labelledby="pick-name">
-  <p class="when">{relativeDay(date, data.today)}, {dayLong(date)}</p>
+<section class={['pick', { compact }]} aria-labelledby="pick-name-{dayIdx}">
+  <p class="when">{['Today', 'Tomorrow'].includes(relativeDay(date, today)) ? `${relativeDay(date, today)}, ` : ''}{dayLong(date)}</p>
 
   {#if !resort}
     <h1 class="name narrow">No resort to recommend</h1>
-    <p class="muted">No resort has both a forecast and open lifts for this day.</p>
+    <p class="muted">No resort matches for this day. Try clearing the filters.</p>
   {:else}
-    <h1 id="pick-name" class="name narrow">{resort.name}</h1>
+    <h1 id="pick-name-{dayIdx}" class="name narrow">{resort.name}</h1>
     <p class="where muted">
       {resort.area ? `${resort.area}, ` : ''}{resort.massif?.name} massif, {drive(resort.drive?.minutes)} from Annecy
     </p>
@@ -30,7 +31,7 @@
       <span class="num narrow">{s.score}</span>
       <span class="of muted">out of 100</span>
     </div>
-    <ScoreBar components={s.components} height={16} legend />
+    <ScoreBar components={s.components} height={16} legend={!compact} />
 
     {#if s.reasons.length}
       <ul class="reasons">
@@ -59,10 +60,10 @@
 
     <p class="meta muted">
       Forecast confidence {s.confidence.level}{s.confidence.reasons.length ? ` (${s.confidence.reasons.join(', ')})` : ''}.
-      {#if rec.crowd?.points}Busier than usual: {rec.crowd.reasons.join(', ')}.{/if}
+      {#if crowd?.points}Busier than usual: {crowd.reasons.join(', ')}.{/if}
     </p>
 
-    {#if rec.alternatives.length}
+    {#if rec.alternatives.length && !compact}
       <div class="alts">
         <h2>Also good</h2>
         <ul>
@@ -92,6 +93,12 @@
   .when {
     font-weight: 600;
     font-size: 0.95rem;
+  }
+  .compact .name {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+  .compact .num {
+    font-size: 2.2rem;
   }
   .name {
     font-size: clamp(2.6rem, 13vw, 4.4rem);

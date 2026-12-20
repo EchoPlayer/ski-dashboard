@@ -4,7 +4,7 @@
   import RiskChip from './RiskChip.svelte';
   import { FACTORS, ago, staleness, dayShort, cm, drive, clock } from '../lib/format.js';
 
-  let { resort, dayIdx, rank = null, data, open = false, onToggle } = $props();
+  let { resort, dayIdx, rank = null, data, open = false, onToggle, fav = false, onFav, dayTag = null } = $props();
 
   const s = $derived(resort.scores[dayIdx]);
   const day = $derived(resort.days[dayIdx]);
@@ -22,10 +22,19 @@
 </script>
 
 <li class={['row', { open }]} id="resort-{resort.id}">
+  <button
+    type="button"
+    class={['fav', { on: fav }]}
+    aria-pressed={fav}
+    aria-label={fav ? `Remove ${resort.name} from favourites` : `Add ${resort.name} to favourites`}
+    onclick={onFav}
+  >
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" /></svg>
+  </button>
   <button type="button" class="head" aria-expanded={open} onclick={onToggle}>
     <span class="rank">{rank ?? ''}</span>
     <span class="title">
-      <span class="name narrow">{resort.name}</span>
+      <span class="name narrow">{resort.name}{#if dayTag}<span class="daytag">{dayTag}</span>{/if}</span>
       <span class="sub muted">{resort.massif?.name}, {resort.summitAlt} m{#if s.closed} <span class="closed">closed: {s.closed}</span>{/if}</span>
     </span>
     <span class="score">
@@ -146,7 +155,40 @@
 
 <style>
   .row {
+    position: relative;
     border-bottom: 1px solid var(--hairline);
+  }
+  .fav {
+    position: absolute;
+    left: calc(var(--gap) - 11px);
+    top: 2.3rem;
+    width: var(--tap);
+    height: var(--tap);
+    display: grid;
+    place-items: center;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    z-index: 1;
+  }
+  .fav path {
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 1.6;
+  }
+  .fav.on path {
+    fill: var(--snow);
+    stroke: var(--snow);
+  }
+  .daytag {
+    margin-left: 0.5rem;
+    padding: 0.05rem 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    vertical-align: middle;
+    color: var(--snow);
+    border: 1px solid var(--snow);
+    border-radius: 2px;
   }
   .head {
     width: 100%;

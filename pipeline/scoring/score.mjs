@@ -269,6 +269,7 @@ function dayValue(scored, i, cfg, ids) {
   return {
     value: Math.round(avg((r) => r.days[i].dayScore)),
     top: ranked[0],
+    topScore: ranked[0].days[i].score,
     overnight: avg((r) => r.days[i].components.fresh_snow.value),
     wind: avg((r) => r.days[i].components.wind.value),
     sun: avg((r) => r.days[i].components.visibility.value),
@@ -297,16 +298,17 @@ export function bestDay(scored, i, dates, cfg, ids = null, firstUsable = 0) {
     cands.push({ k, there, delta, need });
   }
   const best = cands.filter((c) => c.delta >= c.need).sort((a, b2) => b2.delta - a.delta)[0];
-  const compared = cands.map((c) => ({ date: dates[c.k], value: c.there.value, delta: c.delta, confidence: c.there.confidence }));
+  const compared = cands.map((c) => ({ date: dates[c.k], value: c.there.value, topScore: c.there.topScore, delta: c.delta, confidence: c.there.confidence }));
   if (!best) {
     // Better by the normal threshold, but only on an uncertain forecast: say so, tentatively.
     const maybe = cands.filter((c) => c.delta >= b.threshold).sort((a, b2) => b2.delta - a.delta)[0];
     return {
       date: dates[i],
       value: here.value,
+      topScore: here.topScore,
       better: null,
       maybe: maybe
-        ? { date: dates[maybe.k], value: maybe.there.value, delta: maybe.delta, bestResort: { id: maybe.there.top.id, name: maybe.there.top.name }, note: `${dayName(dates[maybe.k])} may be better (score ${maybe.there.value} vs ${here.value}, best: ${maybe.there.top.name}), but its forecast is uncertain.` }
+        ? { date: dates[maybe.k], value: maybe.there.value, delta: maybe.delta, bestResort: { id: maybe.there.top.id, name: maybe.there.top.name }, note: `${dayName(dates[maybe.k])} may be better (best resort ${maybe.there.top.name} ${maybe.there.topScore} vs ${here.topScore} here), but its forecast is uncertain.` }
         : null,
       compared,
     };
@@ -324,6 +326,7 @@ export function bestDay(scored, i, dates, cfg, ids = null, firstUsable = 0) {
   return {
     date: dates[i],
     value: here.value,
+    topScore: here.topScore,
     better: {
       date: dates[best.k],
       value: t.value,
@@ -332,7 +335,7 @@ export function bestDay(scored, i, dates, cfg, ids = null, firstUsable = 0) {
       confidence: t.confidence,
       reasons: why,
       caveats,
-      note: `${name} looks better${why.length ? `: ${why.join(', ')}` : ''}. Score ${t.value} vs ${here.value} (best: ${t.top.name}; forecast confidence ${t.confidence}).${caveats.length ? ` Note: ${caveats.join(', ')}.` : ''}`,
+      note: `${name} looks better${why.length ? `: ${why.join(', ')}` : ''}. Best resort ${t.top.name} ${t.topScore} vs ${here.topScore} here (forecast confidence ${t.confidence}).${caveats.length ? ` Note: ${caveats.join(', ')}.` : ''}`,
     },
     compared,
   };

@@ -59,7 +59,7 @@ test('best-day note appears only when another day is clearly better', () => {
   const note = byDate['2026-12-21'].bestDay.better;
   assert.ok(note, 'expected a suggestion');
   assert.equal(note.date, '2026-12-22');
-  assert.match(note.note, /Tuesday looks better: \+\d+ cm fresh snow/);
+  assert.match(note.note, /Tuesday looks better: \+\d+ cm fresh snow.*Best resort a \d+ vs \d+ here/);
   // The reverse: from Tuesday, Monday is not suggested.
   assert.equal(byDate['2026-12-22'].bestDay.better, null);
 });
