@@ -11,6 +11,8 @@
   let error = $state(null);
   let route = $state(location.hash);
   let now = $state(Date.now());
+  let online = $state(navigator.onLine);
+  let installPrompt = $state(null);
 
   async function refresh() {
     try {
@@ -30,7 +32,18 @@
     const onVisible = () => document.visibilityState === 'visible' && refresh();
     document.addEventListener('visibilitychange', onVisible);
     const tick = setInterval(() => (now = Date.now()), 60_000);
+    const goOnline = () => { online = true; refresh(); };
+    const goOffline = () => (online = false);
+    addEventListener('online', goOnline);
+    addEventListener('offline', goOffline);
+    // Android Chrome: offer our own "Install" button.
+    const onPrompt = (e) => { e.preventDefault(); installPrompt = e; };
+    addEventListener('beforeinstallprompt', onPrompt);
+    addEventListener('appinstalled', () => (installPrompt = null));
     return () => {
+      removeEventListener('online', goOnline);
+      removeEventListener('offline', goOffline);
+      removeEventListener('beforeinstallprompt', onPrompt);
       removeEventListener('hashchange', onHash);
       document.removeEventListener('visibilitychange', onVisible);
       clearInterval(tick);
@@ -76,13 +89,18 @@
 {:else if page === 'map'}
   <main><MapView {data} {now} /></main>
 {:else}
-  {#if age === 'red' || age === 'amber'}
+  {#if !online}
+    <p class="banner">You are offline. Showing the conditions saved {ago(data.generatedAt, now)}.</p>
+  {:else if age === 'red' || age === 'amber'}
     <p class="banner">This data is from {ago(data.generatedAt, now)}. The scheduled update may have stopped: see <a href="#/status">data status</a>.</p>
   {/if}
   <Dashboard {data} {now} />
 {/if}
 
 <footer class="foot muted">
+  {#if installPrompt}
+    <button type="button" class="install" onclick={async () => { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; }}>Install the app on this device</button>
+  {/if}
   {#if data}<p>Weather data by Open-Meteo.com (CC BY 4.0). Avalanche bulletins by Météo-France. Resort reports via skiradar.fr and open-piste. <a href="#/status">Sources and data status</a></p>{/if}
 </footer>
 
@@ -164,6 +182,18 @@
   }
   .message h1 {
     font-size: 2rem;
+  }
+  .install {
+    display: block;
+    min-height: var(--tap);
+    margin-bottom: 1rem;
+    padding: 0 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    border: 0;
+    border-radius: 2px;
+    font-weight: 650;
+    cursor: pointer;
   }
   .foot {
     padding: 1.5rem var(--gap) calc(2rem + env(safe-area-inset-bottom));
