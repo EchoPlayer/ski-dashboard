@@ -34,7 +34,7 @@ async function main() {
   const stations = sr.stations.filter((s) => ['alpes-du-nord', 'alpes-du-sud'].includes(s.massif) && s.geo?.lat);
   const near = stations
     .map((s) => ({ s, km: haversineKm(home.lat, home.lon, s.geo.lat, s.geo.lng) }))
-    .filter(({ s, km }) => km <= 220 && (s.pistes?.remontees ?? 0) >= 2);
+    .filter(({ s, km }) => km <= 220 && ((s.pistes?.remontees ?? s.neige?.remonteesTotal ?? 0) >= 2 || s.neige || (s.altitudes?.sommet ?? 0) >= 1500));
   console.log(`  ${stations.length} Alpine resorts, ${near.length} within 220 km straight line`);
 
   // 2. Drive times (public OSRM demo server, no traffic) in chunks.
@@ -73,17 +73,33 @@ async function main() {
     tiles.push([s0 + ((n0 - s0) * i) / 3, w0 + ((e0 - w0) * j) / 3, s0 + ((n0 - s0) * (i + 1)) / 3, w0 + ((e0 - w0) * (j + 1)) / 3].map((x) => x.toFixed(4)).join(','));
   }
   const seen = new Set();
-  const ways = [];
-  for (const [t, bbox] of tiles.entries()) {
-    const els = await overpass(`[out:json][timeout:180];way["aerialway"](${bbox});out geom;`);
-    for (const e of els) {
-      if (e.type === 'way' && LIFT_TYPES.has(e.tags?.aerialway) && e.geometry?.length >= 2 && !seen.has(e.id)) {
-        seen.add(e.id);
-        ways.push(e);
+  let ways = [];
+  try {
+    for (const [t, bbox] of tiles.entries()) {
+      const els = await overpass(`[out:json][timeout:180];way["aerialway"](${bbox});out geom;`);
+      for (const e of els) {
+        if (e.type === 'way' && LIFT_TYPES.has(e.tags?.aerialway) && e.geometry?.length >= 2 && !seen.has(e.id)) {
+          seen.add(e.id);
+          ways.push(e);
+        }
       }
+      console.log(`  tile ${t + 1}/9: ${ways.length} lifts so far`);
+      await sleep(2000);
     }
-    console.log(`  tile ${t + 1}/9: ${ways.length} lifts so far`);
-    await sleep(2000);
+  } catch (err) {
+    // Same OpenStreetMap data, pre-processed by OpenSkiMap and served as one file.
+    console.log(`  Overpass unavailable (${String(err.message).slice(0, 80)}); using OpenSkiMap lifts.geojson`);
+    const gj = await getJson('https://tiles.skimap.org/geojson/lifts.geojson', { timeoutMs: 600_000, retries: 2 });
+    const inBox = ([lon, lat]) => lat >= s0 && lat <= n0 && lon >= w0 && lon <= e0;
+    ways = gj.features
+      .filter((f) => f.geometry?.type === 'LineString' && f.geometry.coordinates.length >= 2 && inBox(f.geometry.coordinates[0]))
+      .map((f) => ({
+        type: 'way',
+        tags: { aerialway: String(f.properties?.liftType || 'chair_lift'), name: f.properties?.name || null },
+        geometry: f.geometry.coordinates.map(([lon, lat]) => ({ lat, lon })),
+      }))
+      .filter((w) => LIFT_TYPES.has(w.tags.aerialway));
+    console.log(`  ${ways.length} lifts from OpenSkiMap`);
   }
 
   // 5. Lift end points, each given to the nearest resort centre within the radius.
@@ -95,7 +111,7 @@ async function main() {
         const d = haversineKm(p.lat, p.lon, c.s.geo.lat, c.s.geo.lng);
         if (d <= ASSIGN_RADIUS_KM && (!best || d < best.d)) best = { c, d };
       }
-      if (best) endpoints.push({ lat: p.lat, lon: p.lon, resort: best.c.s.id, lift: w.tags.name || w.tags.aerialway, type: w.tags.aerialway });
+      endpoints.push({ lat: p.lat, lon: p.lon, resort: best?.c.s.id ?? null, lift: w.tags.name || w.tags.aerialway, type: w.tags.aerialway });
     }
   }
 
@@ -127,10 +143,16 @@ async function main() {
     const bottom = s.altitudes?.bas ?? s.altitudes?.village;
     let summit = null;
     let base = null;
+    // Summit: any lift top within the radius (linked areas share lifts), the highest
+    // one not above the listed summit; base: the lowest of the resort's own lifts.
+    const around = endpoints.filter((e) => Number.isFinite(e.alt) && haversineKm(e.lat, e.lon, s.geo.lat, s.geo.lng) <= ASSIGN_RADIUS_KM);
+    const pool = around.length ? around : mine;
+    if (pool.length) {
+      const capped = top ? pool.filter((e) => e.alt <= top + 100) : mine.length ? mine : pool;
+      summit = (capped.length ? capped : pool).reduce((a, b) => (b.alt > a.alt ? b : a));
+    }
     if (mine.length) {
-      const capped = top ? mine.filter((e) => e.alt <= top + 150) : mine;
-      summit = (capped.length ? capped : mine).reduce((a, b) => (b.alt > a.alt ? b : a));
-      const floored = bottom ? mine.filter((e) => e.alt >= bottom - 200) : mine;
+      const floored = bottom ? mine.filter((e) => e.alt >= bottom - 150) : mine;
       base = (floored.length ? floored : mine).reduce((a, b) => (b.alt < a.alt ? b : a));
     }
     const village = { lat: +s.geo.lat.toFixed(5), lon: +s.geo.lng.toFixed(5), alt: s.altitudes?.village ?? null };
@@ -181,6 +203,8 @@ async function main() {
     notes.push({ id: s.id, name: s.name, minutes: c.minutes, massif: massif?.name, lifts: s.pistes?.remontees, liftsFound: mine.length / 2, summit: summitPt.alt, listedTop: top, base: basePt.alt, listedBottom: bottom, flags });
   }
 
+  await writeFile(`${OUT}/endpoints.json`, JSON.stringify(endpoints.map((e) => ({ lat: +e.lat.toFixed(5), lon: +e.lon.toFixed(5), alt: e.alt, lift: e.lift, type: e.type }))));
+  await writeFile(`${OUT}/skiradar-near.json`, JSON.stringify(kept.map((c) => ({ ...c.s, minutes: c.minutes, roadKm: c.roadKm }))));
   const header = `# Candidate resorts generated ${new Date().toISOString()} by pipeline/bootstrap-resorts.mjs.\n# Review, then copy the entries you want into resorts/resorts.yaml.\n`;
   await writeFile(`${OUT}/candidates.yaml`, header + YAML.stringify({ resorts }, { lineWidth: 0 }));
   const md = [
@@ -202,7 +226,7 @@ async function main() {
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 async function overpass(query) {
   let lastErr;
-  for (let round = 0; round < 4; round++) {
+  for (let round = 0; round < 2; round++) {
     for (const url of OVERPASS) {
       try {
         const j = await getJson(url, {
