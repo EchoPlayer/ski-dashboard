@@ -12,7 +12,7 @@ import { runSource } from './lib/sourceRun.mjs';
 import { parisDate, parisHour, addDays, hoursBetween } from './lib/time.mjs';
 import { fetchModelRuns, hasNewRun, fetchForecast, fetchEnsemble } from './sources/openmeteo.mjs';
 import { fetchBulletins, keyExpiry } from './sources/bra.mjs';
-import { fetchSkiRadar, fetchOpenPiste } from './sources/resortFeeds.mjs';
+import { fetchSkiRadar, fetchOpenPiste, fetchOpenPisteDetails } from './sources/resortFeeds.mjs';
 import { fetchHolidays } from './sources/holidays.mjs';
 import { blendPoint, ensembleDaily, packBlend } from './process/weather.mjs';
 import { buildResorts, massifsByDate } from './process/merge.mjs';
@@ -146,8 +146,13 @@ async function main() {
       const d = await fetchOpenPiste(cfg.resort_feeds.openpiste_url);
       const keep = new Set(resorts.map((r) => r.feeds?.openpiste).filter(Boolean));
       const bySlug = Object.fromEntries(Object.entries(d.bySlug).filter(([k]) => keep.has(k)));
+      // Where SkiRadar has no lift numbers, count lifts from open-piste's per-lift list.
+      const srById = sources.skiradar?.data?.byId || {};
+      const needDetail = [...new Set(resorts.filter((r) => r.feeds?.openpiste && srById[r.feeds?.skiradar]?.report?.liftsOpen == null).map((r) => r.feeds.openpiste))];
+      const details = await fetchOpenPisteDetails(cfg.resort_feeds.openpiste_url, needDetail);
+      for (const [slug, det] of Object.entries(details)) if (bySlug[slug]) bySlug[slug] = { ...bySlug[slug], ...det, fromLiftList: true };
       const newest = Object.values(bySlug).map((x) => x.reportedAt).filter(Boolean).sort().at(-1);
-      return { data: { bySlug }, sourceTime: newest ?? null, meta: { inFeed: d.count, matched: Object.keys(bySlug).length } };
+      return { data: { bySlug }, sourceTime: newest ?? null, meta: { inFeed: d.count, matched: Object.keys(bySlug).length, liftLists: Object.keys(details).length } };
     },
     prevSources.openpiste ? { ...prevSources.openpiste, data: prevCache.openpiste } : undefined,
   );

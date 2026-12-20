@@ -25,7 +25,10 @@ function resortReport(resort, skiradar, openpiste) {
   const cands = [];
   if (sr?.reportedAt) cands.push({ source: 'skiradar', ...sr });
   if (op?.reportedAt) cands.push({ source: 'openpiste', ...op });
-  cands.sort((a, b) => b.reportedAt.localeCompare(a.reportedAt));
+  // SkiRadar first: it drops operators' night-time zeros. open-piste only when
+  // SkiRadar has nothing, or is more than 36 h older.
+  const rank = (c) => new Date(c.reportedAt).getTime() + (c.source === 'skiradar' ? 36 * 3_600_000 : 0);
+  cands.sort((a, b) => rank(b) - rank(a));
   // Freshest report that actually has the numbers (a feed can be recent but empty).
   const best = cands.find((c) => c.liftsOpen != null) || null;
   const bestSnow = cands.find((c) => c.snowTopCm != null || c.snowBottomCm != null) || null;

@@ -1582,8 +1582,9 @@ resorts:
   name: Tignes
   area: Tignes – Val d'Isère
   massif:
-    id: 10
-    name: Vanoise
+    id: 6
+    name: Haute-Tarentaise
+    note: set by hand (most lift-served terrain is in this bulletin)
   drive:
     minutes: 137
     km: 129
@@ -1613,8 +1614,9 @@ resorts:
   name: Val d'Isère
   area: Tignes – Val d'Isère
   massif:
-    id: 11
-    name: Haute-Maurienne
+    id: 6
+    name: Haute-Tarentaise
+    note: set by hand (most lift-served terrain is in this bulletin)
   drive:
     minutes: 142
     km: 130

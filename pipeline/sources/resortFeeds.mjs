@@ -59,3 +59,33 @@ export async function fetchOpenPiste(baseUrl) {
   }
   return { bySlug, count: list.length };
 }
+
+/**
+ * open-piste per-resort detail, used only where SkiRadar has no lift numbers.
+ * Its first scrape is at 06:00, before lifts open, so lifts "scheduled" to open
+ * today are counted as operating.
+ */
+export async function fetchOpenPisteDetails(baseUrl, slugs) {
+  const out = {};
+  for (const slug of slugs) {
+    try {
+      const r = await getJson(`${baseUrl}/resorts/${encodeURIComponent(slug)}`, { retries: 1, timeoutMs: 30_000 });
+      const lifts = Array.isArray(r.lifts) ? r.lifts : [];
+      const pistes = Array.isArray(r.pistes) ? r.pistes.filter((p) => p.activity_type !== 'other') : [];
+      const operating = (x) => x.status === 'open' || x.status === 'scheduled';
+      if (lifts.length) {
+        out[slug] = {
+          liftsOpen: lifts.filter(operating).length,
+          liftsTotal: lifts.length,
+          pistesOpen: pistes.length ? pistes.filter(operating).length : null,
+          pistesTotal: pistes.length || null,
+          reportedAt: r.lifts_updated_at || r.weather_updated_at || null,
+        };
+      }
+    } catch {
+      /* keep the list values */
+    }
+    await new Promise((res) => setTimeout(res, 300));
+  }
+  return out;
+}
