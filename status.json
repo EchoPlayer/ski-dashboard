@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-12-26T20:12:08.500Z",
+  "avalancheKeyExpires": "2027-12-20T17:48:40.000Z",
+  "sources": {
+    "forecast": {
+      "ok": true,
+      "stale": false,
+      "reused": false,
+      "fetchedAt": "2026-12-26T20:11:32.684Z",
+      "sourceTime": "2026-12-26T15:00:00.000Z",
+      "lastSuccessAt": "2026-12-26T20:11:32.684Z",
+      "error": null
+    },
+    "ensemble": {
+      "ok": true,
+      "stale": false,
+      "reused": true,
+      "fetchedAt": "2026-12-26T16:40:18.272Z",
+      "sourceTime": "2026-12-26T06:00:00.000Z",
+      "lastSuccessAt": "2026-12-26T16:40:18.272Z",
+      "error": null
+    },
+    "avalanche": {
+      "ok": true,
+      "stale": false,
+      "reused": false,
+      "fetchedAt": "2026-12-26T20:11:59.736Z",
+      "sourceTime": "2026-12-26T15:00:00.000Z",
+      "lastSuccessAt": "2026-12-26T20:11:59.736Z",
+      "error": null
+    },
+    "skiradar": {
+      "ok": true,
+      "stale": false,
+      "reused": false,
+      "fetchedAt": "2026-12-26T20:12:01.747Z",
+      "sourceTime": "2026-12-26T20:11:59.868Z",
+      "lastSuccessAt": "2026-12-26T20:12:01.747Z",
+      "error": null
+    },
+    "openpiste": {
+      "ok": true,
+      "stale": false,
+      "reused": false,
+      "fetchedAt": "2026-12-26T20:12:08.410Z",
+      "sourceTime": "2026-12-26T14:01:19.548Z",
+      "lastSuccessAt": "2026-12-26T20:12:08.410Z",
+      "error": null
+    },
+    "holidays": {
+      "ok": true,
+      "stale": false,
+      "reused": true,
+      "fetchedAt": "2026-12-20T18:51:12.544Z",
+      "sourceTime": null,
+      "lastSuccessAt": "2026-12-20T18:51:12.544Z",
+      "error": null
+    }
+  }
+}
